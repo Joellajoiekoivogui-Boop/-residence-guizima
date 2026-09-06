@@ -1,0 +1,370 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================
+   RÉSIDENCE GUIZIMA — DESIGN SYSTEM
+   ============================ */
+
+:root {
+  --gold: #d4a853;
+  --gold-light: #e8c97a;
+  --gold-dark: #b8872a;
+  --forest: #2d5016;
+  --forest-light: #4a9635;
+  --dark: #0a0a0a;
+  --dark-surface: #141414;
+  --dark-card: #1a1a1a;
+  --light: #fafafa;
+  --light-surface: #f0f0f0;
+  --light-card: #ffffff;
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  /* Taille de base fluide : le corps de texte suit la largeur d'écran */
+  font-size: clamp(1rem, 0.95rem + 0.18vw, 1.0625rem);
+  line-height: 1.65;
+}
+
+/* Titres — Cormorant Garamond, serif éditorial élégant et contrasté */
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.15;
+}
+
+/* Cormorant Garamond a un œil plus petit : on renforce le rendu en gras */
+h1, h2, .font-display {
+  font-weight: 700;
+}
+
+/* ============================
+   SCROLLBAR STYLING
+   ============================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4a853, #b8872a);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e8c97a, #d4a853);
+}
+
+/* ============================
+   SELECTION STYLING
+   ============================ */
+::selection {
+  background: rgba(212, 168, 83, 0.3);
+  color: inherit;
+}
+
+/* ============================
+   CUSTOM UTILITIES
+   ============================ */
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300;
+  }
+
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-black/30 backdrop-blur-xl border border-white/10;
+  }
+
+  /* Rendu photo net et fidèle : on laisse le navigateur faire un
+     redimensionnement haute qualité, avec un léger gain de matière. */
+  img {
+    image-rendering: auto;
+  }
+  .photo-enhance,
+  .img-zoom img,
+  .bg-cover {
+    filter: saturate(1.06) contrast(1.04);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-500 ease-out;
+  }
+  .hover-lift:hover {
+    @apply -translate-y-2 shadow-2xl;
+  }
+
+  .section-padding {
+    @apply py-12 sm:py-16 md:py-24 lg:py-28 px-4 md:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+/* ============================
+   ANIMATION CLASSES
+   ============================ */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-on-scroll.from-left {
+  transform: translateX(-30px);
+}
+.animate-on-scroll.from-left.visible {
+  transform: translateX(0);
+}
+
+.animate-on-scroll.from-right {
+  transform: translateX(30px);
+}
+.animate-on-scroll.from-right.visible {
+  transform: translateX(0);
+}
+
+@media (max-width: 480px) {
+  .animate-on-scroll.from-left,
+  .animate-on-scroll.from-right {
+    transform: translateY(20px);
+  }
+}
+
+.animate-on-scroll.scale {
+  transform: scale(0.9);
+}
+.animate-on-scroll.scale.visible {
+  transform: scale(1);
+}
+
+/* ============================
+   PARALLAX HERO
+   ============================ */
+.hero-parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@media (max-width: 768px) {
+  .hero-parallax {
+    background-attachment: scroll;
+  }
+}
+
+/* ============================
+   GRADIENT OVERLAYS
+   ============================ */
+.overlay-gradient-bottom {
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);
+}
+
+.overlay-gradient-full {
+  background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.5) 100%);
+}
+
+/* ============================
+   GOLDEN SEPARATOR
+   ============================ */
+.golden-line {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d4a853, transparent);
+  margin: 1rem auto;
+}
+
+.golden-line-left {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #d4a853, transparent);
+  margin: 1rem 0;
+}
+
+/* ============================
+   IMAGE HOVER EFFECTS
+   ============================ */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.1);
+}
+
+/* ============================
+   BUTTON STYLES
+   ============================
+   Défini dans @layer components pour que les utilitaires Tailwind
+   (hidden, w-full, variantes responsives…) puissent les surcharger. */
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-6 sm:px-8 py-3.5
+           bg-gradient-to-r from-gold-500 to-gold-600
+           text-dark-950 font-semibold rounded-lg
+           transition-all duration-300 ease-out
+           hover:from-gold-400 hover:to-gold-500
+           hover:shadow-lg hover:shadow-gold-500/25
+           active:scale-95;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center px-6 sm:px-8 py-3.5
+           border-2 border-gold-500 text-gold-500
+           font-semibold rounded-lg
+           transition-all duration-300 ease-out
+           hover:bg-gold-500 hover:text-dark-950
+           active:scale-95;
+  }
+}
+
+/* ============================
+   LIGHTBOX STYLES
+   ============================ */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.lightbox-overlay img {
+  max-width: 95vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .lightbox-overlay img {
+    max-width: 100vw;
+    max-height: 80vh;
+    border-radius: 0;
+  }
+}
+
+/* ============================
+   FORM STYLING
+   ============================ */
+@layer components {
+  .input-luxury {
+    @apply w-full px-4 py-3 rounded-lg
+           bg-dark-800/50 border border-dark-600/50
+           text-white placeholder-dark-400
+           focus:border-gold-500 focus:ring-1 focus:ring-gold-500/50
+           transition-all duration-300 outline-none;
+  }
+}
+
+.dark .input-luxury {
+  @apply bg-dark-800/50 border-dark-600/50 text-white placeholder-dark-400;
+}
+
+/* Light mode form inputs */
+:not(.dark) .input-luxury {
+  @apply bg-white border-gray-300 text-dark-900 placeholder-gray-400
+         focus:border-gold-500 focus:ring-1 focus:ring-gold-500/50;
+}
+
+/* ============================
+   MOBILE SAFE AREA
+   ============================ */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 1.5rem);
+}
+
+/* Prevent horizontal overflow on mobile */
+@media (max-width: 640px) {
+  .btn-gold,
+  .btn-outline-gold {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  /* Better tap targets on mobile */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/* ============================
+   PULSE DOT FOR WHATSAPP
+   ============================ */
+.pulse-dot {
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  80%, 100% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+}
+
+/* ============================
+   MENU CATEGORY TABS
+   ============================ */
+@layer components {
+  .menu-tab {
+    @apply px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium
+           transition-all duration-300 cursor-pointer
+           border border-transparent;
+  }
+}
+
+.menu-tab.active {
+  @apply bg-gold-500 text-dark-950 border-gold-500 shadow-lg shadow-gold-500/20;
+}
+
+.menu-tab:not(.active) {
+  @apply text-dark-400 hover:text-gold-400 hover:border-gold-500/30;
+}
+
+:not(.dark) .menu-tab:not(.active) {
+  @apply text-dark-600 hover:text-gold-600 hover:border-gold-500/30;
+}

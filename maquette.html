@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Maquette — Complexe Résidence Guizima</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4a853;--gold-l:#e8c97a;--gold-d:#b8872a;
+  --dark:#0a0a0a;--dark2:#141414;--dark3:#1a1a1a;--dark4:#454545;--dark5:#888;
+  --white:#fff;--light:#f6f6f6;--light2:#e7e7e7;
+}
+body{font-family:'Inter',sans-serif;background:#1a1a1a;color:#fff;overflow-x:hidden}
+.display{font-family:'Playfair Display',serif}
+
+/* ── LAYOUT ── */
+.doc{max-width:1400px;margin:0 auto;padding:40px 24px}
+h1.doc-title{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);text-align:center;margin-bottom:6px}
+.doc-sub{text-align:center;color:#888;font-size:.85rem;margin-bottom:48px;letter-spacing:.1em;text-transform:uppercase}
+.divider{width:80px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 48px}
+
+/* ── SECTION TITLES ── */
+.sec-label{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.sec-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff;margin-bottom:24px}
+.section{margin-bottom:72px}
+
+/* ── COLOUR PALETTE ── */
+.palette{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.swatch{width:90px;border-radius:12px;overflow:hidden;text-align:center}
+.swatch-color{height:64px}
+.swatch-name{background:#111;font-size:.65rem;padding:6px 4px;color:#ccc}
+
+/* ── TYPOGRAPHY ── */
+.typo-row{display:flex;flex-direction:column;gap:10px;padding:24px;background:#111;border-radius:16px;margin-bottom:16px}
+.typo-meta{font-size:.65rem;color:#666;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+
+/* ── COMPONENTS ── */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.comp-card{background:#111;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.comp-label{font-size:.65rem;color:#666;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#0a0a0a;font-weight:600;border-radius:8px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:.9rem}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border:2px solid var(--gold);color:var(--gold);font-weight:600;border-radius:8px;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:.9rem}
+.input-mock{width:100%;padding:12px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(212,168,83,.3);border-radius:8px;color:#ccc;font-size:.85rem;font-family:'Inter',sans-serif}
+.badge{padding:4px 12px;border-radius:999px;font-size:.7rem;font-weight:600}
+.badge-gold{background:rgba(212,168,83,.15);color:var(--gold)}
+.badge-green{background:rgba(74,150,53,.15);color:#6bc74e}
+.card-room{background:#111;border-radius:16px;overflow:hidden;width:220px}
+.card-room-img{height:130px;background:linear-gradient(135deg,#2a2010,#1a1508);display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative}
+.card-room-price{position:absolute;top:10px;right:10px;background:var(--gold);color:#0a0a0a;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:700}
+.card-room-body{padding:14px}
+.card-room-title{font-family:'Playfair Display',serif;font-size:1rem;color:#fff;margin-bottom:6px}
+.card-room-desc{font-size:.72rem;color:#888;line-height:1.5}
+.menu-tab{padding:8px 18px;border-radius:999px;font-size:.8rem;font-weight:500;border:1px solid transparent;cursor:pointer;font-family:'Inter',sans-serif}
+.menu-tab.active{background:var(--gold);color:#0a0a0a;border-color:var(--gold)}
+.menu-tab.inactive{color:#888;border-color:rgba(212,168,83,.2);background:transparent}
+.golden-line{width:80px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px auto}
+.golden-line-left{width:80px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin:8px 0}
+
+/* ── PAGE SCREENS ── */
+.pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.screen{background:#0a0a0a;border-radius:20px;overflow:hidden;border:1px solid #2a2a2a;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.screen-label{padding:10px 16px;background:#141414;border-bottom:1px solid #2a2a2a;display:flex;align-items:center;gap:8px}
+.screen-dot{width:10px;height:10px;border-radius:50%}
+.screen-title{font-size:.75rem;color:#666;letter-spacing:.1em;text-transform:uppercase;flex:1;text-align:center}
+.screen-body{overflow:hidden}
+
+/* PAGE: HOME HERO */
+.s-hero{height:180px;background:linear-gradient(135deg,#0a0a0a 0%,#1a1208 50%,#0a0a0a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;position:relative;overflow:hidden}
+.s-hero::before{content:'';position:absolute;inset:0;background:url('/images/FB_IMG_1777395358825.jpg') center/cover no-repeat;opacity:.25}
+.s-hero-badge{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);position:relative;z-index:1}
+.s-hero-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff;line-height:1.2;position:relative;z-index:1}
+.s-hero-title span{color:var(--gold)}
+.s-hero-btns{display:flex;gap:6px;margin-top:10px;position:relative;z-index:1}
+.s-btn{padding:6px 14px;border-radius:6px;font-size:.6rem;font-weight:600;cursor:pointer}
+.s-btn-gold{background:var(--gold);color:#0a0a0a}
+.s-btn-outline{border:1px solid var(--gold);color:var(--gold);background:transparent}
+
+/* PAGE SECTIONS MINI */
+.s-section{padding:16px;background:#0d0d0d}
+.s-section-title{font-family:'Playfair Display',serif;font-size:.85rem;color:#fff;text-align:center;margin-bottom:4px}
+.s-line{width:40px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:4px auto 12px}
+.s-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.s-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.s-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.s-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.s-card{background:#141414;border-radius:8px;padding:8px 6px;text-align:center}
+.s-card-icon{font-size:1.1rem;margin-bottom:4px}
+.s-card-title{font-size:.55rem;color:#ccc;line-height:1.3}
+.s-card-price{font-family:'Playfair Display',serif;font-size:.8rem;color:var(--gold);margin-top:2px}
+.s-card-hours{font-size:.45rem;color:#666}
+.s-room-card{background:#141414;border-radius:8px;overflow:hidden}
+.s-room-img{height:70px;background:linear-gradient(135deg,#201508,#0a0a0a);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.s-room-body{padding:6px}
+.s-room-name{font-family:'Playfair Display',serif;font-size:.6rem;color:#fff}
+.s-room-price{font-size:.55rem;color:var(--gold)}
+.s-testimonial{background:#141414;border-radius:8px;padding:8px}
+.s-testi-text{font-size:.5rem;color:#888;line-height:1.5;font-style:italic}
+.s-testi-name{font-size:.5rem;color:var(--gold);margin-top:4px}
+.s-cta{height:80px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.s-cta-title{font-family:'Playfair Display',serif;font-size:.75rem;color:#fff}
+.s-tarif-mini{background:#141414;border-radius:8px;padding:6px 4px;text-align:center}
+
+/* PAGE: RESTAURANT */
+.s-menu-tabs{display:flex;gap:4px;padding:10px;justify-content:center;flex-wrap:wrap}
+.s-tab{padding:4px 10px;border-radius:999px;font-size:.5rem;cursor:pointer}
+.s-tab.a{background:var(--gold);color:#0a0a0a;font-weight:600}
+.s-tab.i{border:1px solid rgba(212,168,83,.3);color:#888}
+.s-menu-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#141414;border-radius:8px;margin:0 10px 6px}
+.s-mi-name{font-size:.6rem;color:#fff}
+.s-mi-desc{font-size:.48rem;color:#666;margin-top:1px}
+.s-mi-price{font-family:'Playfair Display',serif;font-size:.7rem;color:var(--gold)}
+.s-photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px}
+.s-photo{height:50px;background:#1a1a1a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+
+/* PAGE: ROOMS */
+.s-filter-bar{background:#141414;border-radius:8px;margin:8px;padding:8px;display:flex;gap:4px;flex-wrap:wrap}
+.s-filter-btn{padding:3px 8px;border-radius:999px;font-size:.5rem}
+.s-filter-btn.a{background:var(--gold);color:#0a0a0a}
+.s-filter-btn.i{border:1px solid rgba(212,168,83,.3);color:#888}
+
+/* PAGE: POOL */
+.s-pool-hero{height:70px;background:linear-gradient(135deg,#0a1020,#051020);display:flex;align-items:center;justify-content:center;position:relative}
+.s-pool-hero-title{font-family:'Playfair Display',serif;font-size:.9rem;color:#fff;position:relative;z-index:1;text-align:center}
+
+/* PAGE: GALLERY */
+.s-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px}
+.s-gal-img{height:60px;background:#141414;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+
+/* PAGE: BOOKING */
+.s-form{padding:10px}
+.s-input{height:22px;background:#141414;border-radius:6px;margin-bottom:6px;border:1px solid rgba(212,168,83,.2)}
+.s-summary{background:#141414;border-radius:10px;padding:8px;margin:10px}
+.s-sum-img{height:60px;background:#1a1208;border-radius:6px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.s-sum-total{font-family:'Playfair Display',serif;font-size:.9rem;color:var(--gold);text-align:right}
+
+/* PAGE: CONTACT */
+.s-map{height:60px;background:#0a1520;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:.55rem;color:#888}
+.s-contact-info{display:flex;flex-direction:column;gap:5px}
+.s-ci{display:flex;gap:6px;font-size:.55rem;color:#888;align-items:flex-start}
+.s-ci-icon{font-size:.7rem}
+
+/* NAVBAR MINI */
+.s-nav{height:36px;background:rgba(10,10,10,.9);display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid rgba(212,168,83,.1)}
+.s-nav-logo{display:flex;align-items:center;gap:4px}
+.s-nav-g{width:18px;height:18px;border-radius:4px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:#0a0a0a;font-family:'Playfair Display',serif}
+.s-nav-name{font-family:'Playfair Display',serif;font-size:.6rem;color:#fff}
+.s-nav-links{display:flex;gap:6px}
+.s-nav-link{font-size:.45rem;color:#ccc}
+.s-nav-link.active{color:var(--gold)}
+.s-nav-btn{padding:3px 8px;background:var(--gold);color:#0a0a0a;border-radius:4px;font-size:.45rem;font-weight:600}
+
+/* FOOTER MINI */
+.s-footer{background:#0a0a0a;padding:12px;border-top:1px solid rgba(212,168,83,.1)}
+.s-footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.s-footer-col-title{font-size:.5rem;color:var(--gold);margin-bottom:4px;font-weight:600}
+.s-footer-item{font-size:.42rem;color:#666;margin-bottom:2px}
+
+/* MOBILE SCREENS */
+.mobile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px;margin-bottom:48px}
+.mobile-screen{background:#0a0a0a;border-radius:28px;overflow:hidden;border:2px solid #2a2a2a;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative}
+.mobile-notch{height:20px;background:#141414;display:flex;align-items:center;justify-content:center}
+.mobile-notch-inner{width:60px;height:8px;background:#0a0a0a;border-radius:4px}
+.mobile-content{overflow:hidden}
+
+/* ── FLOW DIAGRAM ── */
+.flow{display:flex;flex-wrap:wrap;gap:0;justify-content:center;align-items:center;padding:24px;background:#111;border-radius:20px}
+.flow-node{background:#1a1a1a;border:1px solid rgba(212,168,83,.3);border-radius:12px;padding:12px 18px;text-align:center;min-width:100px}
+.flow-node.home{border-color:var(--gold);background:rgba(212,168,83,.08)}
+.flow-node-title{font-size:.75rem;color:#fff;font-weight:600;margin-bottom:2px}
+.flow-node-sub{font-size:.55rem;color:#888}
+.flow-arrow{color:var(--gold);font-size:1.2rem;padding:0 8px}
+.flow-row{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;width:100%;margin:6px 0}
+
+/* SPEC TABLE */
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table th{background:#141414;color:var(--gold);font-size:.7rem;text-align:left;padding:10px 14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.spec-table td{padding:10px 14px;font-size:.78rem;color:#ccc;border-bottom:1px solid #222}
+.spec-table tr:hover td{background:rgba(212,168,83,.03)}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:500}
+.tag-gold{background:rgba(212,168,83,.15);color:var(--gold)}
+.tag-blue{background:rgba(59,130,246,.15);color:#60a5fa}
+.tag-green{background:rgba(74,150,53,.15);color:#6bc74e}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .pages-grid{grid-template-columns:1fr}
+  .s-footer-grid{grid-template-columns:repeat(2,1fr)}
+  .s-grid-4{grid-template-columns:repeat(2,1fr)}
+  .s-grid-5{grid-template-columns:repeat(3,1fr)}
+  h1.doc-title{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- TITRE -->
+  <h1 class="doc-title">Complexe Résidence Guizima</h1>
+  <p class="doc-sub">Maquette Design — Avril 2026</p>
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════
+       1. PALETTE DE COULEURS
+  ══════════════════════════════ -->
+  <div class="section">
+    <p class="sec-label">Design System</p>
+    <h2 class="sec-title">Palette de couleurs</h2>
+    <div class="palette">
+      <div class="swatch"><div class="swatch-color" style="background:#e8c97a"></div><div class="swatch-name">Gold 300<br>#e8c97a</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#d4a853"></div><div class="swatch-name">Gold 500<br>#d4a853</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#b8872a"></div><div class="swatch-name">Gold 600<br>#b8872a</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#996624"></div><div class="swatch-name">Gold 700<br>#996624</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#f6f6f6"></div><div class="swatch-name">Dark 50<br>#f6f6f6</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#888"></div><div class="swatch-name">Dark 400<br>#888888</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#454545"></div><div class="swatch-name">Dark 800<br>#454545</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1a1a1a"></div><div class="swatch-name">Dark 900<br>#1a1a1a</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#0a0a0a"></div><div class="swatch-name">Dark 950<br>#0a0a0a</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#4a9635"></div><div class="swatch-name">Forest 500<br>#4a9635</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       2. TYPOGRAPHIE
+  ══════════════════════════════ -->
+  <div class="section">
+    <p class="sec-label">Design System</p>
+    <h2 class="sec-title">Typographie</h2>
+    <div class="typo-row">
+      <div class="typo-meta">Playfair Display — Display / Titres</div>
+      <div style="font-family:'Playfair Display',serif;font-size:2.5rem;color:#fff;line-height:1.2">Résidence Guizima</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);font-style:italic">Votre Oasis de Luxe</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#ccc">Une Expérience d'Exception — Séjour Inoubliable</div>
+    </div>
+    <div class="typo-row">
+      <div class="typo-meta">Inter — Corps de texte / UI</div>
+      <div style="font-size:1rem;color:#fff;font-weight:600">Texte semibold — Navigation, Boutons</div>
+      <div style="font-size:.9rem;color:#ccc">Texte regular — Descriptions, Paragraphes</div>
+      <div style="font-size:.8rem;color:#888">Texte small — Labels, Métadonnées, Notes</div>
+      <div style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">Uppercase Tracking — Sous-titres</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       3. COMPOSANTS
+  ══════════════════════════════ -->
+  <div class="section">
+    <p class="sec-label">Design System</p>
+    <h2 class="sec-title">Composants</h2>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-label">Boutons</div>
+        <button class="btn-gold">Réserver maintenant</button>
+        <button class="btn-outline">Découvrir →</button>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Badges</div>
+        <span class="badge badge-gold">⭐ Populaire</span>
+        <span class="badge badge-green">🌱 Végétarien</span>
+        <span class="badge badge-gold">400 000 GNF/nuit</span>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Onglets Menu</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="menu-tab active">Grillades</button>
+          <button class="menu-tab inactive">Poissons</button>
+          <button class="menu-tab inactive">Bières</button>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Formulaire</div>
+        <input class="input-mock" placeholder="Nom complet *" readonly/>
+        <input class="input-mock" placeholder="email@exemple.com" readonly/>
+        <input class="input-mock" placeholder="+224 6XX XX XX XX" readonly/>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Carte Chambre</div>
+        <div class="card-room">
+          <div class="card-room-img">🛏️<span class="card-room-price">400 000 GNF</span></div>
+          <div class="card-room-body">
+            <div class="card-room-title">Chambre Simple</div>
+            <div class="card-room-desc">Petit déjeuner inclus · 25 m² · 2 pers.</div>
+          </div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Séparateur doré</div>
+        <div>
+          <p style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;text-align:center;margin-bottom:4px">Titre de Section</p>
+          <div class="golden-line"></div>
+        </div>
+        <div>
+          <p style="font-family:'Playfair Display',serif;font-size:1rem;color:#fff;margin-bottom:4px">Titre aligné gauche</p>
+          <div class="golden-line-left"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       4. NAVIGATION
+  ══════════════════════════════ -->
+  <div class="section">
+    <p class="sec-label">Structure</p>
+    <h2 class="sec-title">Architecture de navigation</h2>
+    <div class="flow">
+      <div class="flow-row">
+        <div class="flow-node home">
+          <div class="flow-node-title">🏠 Accueil</div>
+          <div class="flow-node-sub">Hero · Services · Tarifs · Chambres · Avis · CTA</div>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-node"><div class="flow-node-title">🛏️ Chambres</div><div class="flow-node-sub">Filtres · Grille</div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node"><div class="flow-node-title">🍽️ Restaurant</div><div class="flow-node-sub">Photos · Menu · CTA</div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node"><div class="flow-node-title">🏊 Piscine</div><div class="flow-node-sub">Tarifs · Règles</div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node"><div class="flow-node-title">🌿 Plein Air</div><div class="flow-node-sub">Jardins · Terrasse</div></div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-node"><div class="flow-node-title">🖼️ Galerie</div><div class="flow-node-sub">Filtres · Lightbox</div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node"><div class="flow-node-title">📞 Contact</div><div class="flow-node-sub">Form · Carte · Info</div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node home"><div class="flow-node-title">📅 Réservation</div><div class="flow-node-sub">Form → WhatsApp</div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node"><div class="flow-node-title">ℹ️ À propos</div><div class="flow-node-sub">Histoire · Valeurs</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       5. PAGES — DESKTOP
+  ══════════════════════════════ -->
+  <div class="section">
+    <p class="sec-label">Écrans Desktop</p>
+    <h2 class="sec-title">Maquette des pages</h2>
+    <div class="pages-grid">
+
+      <!-- PAGE ACCUEIL -->
+      <div class="screen">
+        <div class="screen-label">
+          <div class="screen-dot" style="background:#ff5f57"></div>
+          <div class="screen-dot" style="background:#febc2e"></div>
+          <div class="screen-dot" style="background:#28c840"></div>
+          <span class="screen-title">🏠 Accueil</span>
+        </div>
+        <div class="screen-body">
+          <div class="s-nav">
+            <div class="s-nav-logo">
+              <div class="s-nav-g">G</div>
+              <div>
+                <div class="s-nav-name">Guizima</div>
+                <div style="font-size:.4rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase">Résidence</div>
+              </div>
+            </div>
+            <div class="s-nav-links">
+              <span class="s-nav-link active">Accueil</span>
+              <span class="s-nav-link">Chambres</span>
+              <span class="s-nav-link">Restaurant</span>
+              <span class="s-nav-link">Piscine</span>
+              <span class="s-nav-link">Galerie</span>
+            </div>
+            <div class="s-nav-btn">Réserver</div>
+          </div>
+          <div class="s-hero">
+            <div class="s-hero-badge">Bienvenue à la</div>
+            <div class="s-hero-title">Résidence <span>Guizima</span></div>
+            <div style="font-size:.55rem;color:rgba(255,255,255,.7);margin-top:4px;position:relative;z-index:1">Votre Résidence de luxe au cœur de la Guinée</div>
+            <div class="s-hero-btns">
+              <div class="s-btn s-btn-gold">Réserver maintenant</div>
+              <div class="s-btn s-btn-outline">Nos Chambres</div>
+            </div>
+          </div>
+          <div class="s-section">
+            <div style="font-size:.5rem;color:var(--gold);text-align:center;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2px">Nos Services</div>
+            <div class="s-section-title">Une Expérience d'Exception</div>
+            <div class="s-line"></div>
+            <div class="s-grid-4">
+              <div class="s-card"><div class="s-card-icon">🛏️</div><div class="s-card-title">Chambres Luxe</div></div>
+              <div class="s-card"><div class="s-card-icon">🍽️</div><div class="s-card-title">Restaurant</div></div>
+              <div class="s-card"><div class="s-card-icon">🏊</div><div class="s-card-title">Piscine</div></div>
+              <div class="s-card"><div class="s-card-icon">🌿</div><div class="s-card-title">Plein Air</div></div>
+            </div>
+          </div>
+          <div class="s-section" style="background:#0d0d0d;padding:12px">
+            <div class="s-section-title" style="font-size:.75rem">Tarifs Piscine</div>
+            <div class="s-line"></div>
+            <div class="s-grid-5">
+              <div class="s-tarif-mini"><div style="font-size:.8rem">☀️</div><div style="font-size:.42rem;color:#ccc">Journée</div><div style="font-size:.55rem;color:var(--gold);font-weight:700">50K FG</div></div>
+              <div class="s-tarif-mini"><div style="font-size:.8rem">🌙</div><div style="font-size:.42rem;color:#ccc">Nuit</div><div style="font-size:.55rem;color:var(--gold);font-weight:700">75K FG</div></div>
+              <div class="s-tarif-mini"><div style="font-size:.8rem">🎂</div><div style="font-size:.42rem;color:#ccc">Anniv.</div><div style="font-size:.55rem;color:var(--gold);font-weight:700">500K</div></div>
+              <div class="s-tarif-mini"><div style="font-size:.8rem">🎉</div><div style="font-size:.42rem;color:#ccc">Cérémo.</div><div style="font-size:.55rem;color:var(--gold);font-weight:700">700K</div></div>
+              <div class="s-tarif-mini"><div style="font-size:.8rem">💨</div><div style="font-size:.42rem;color:#ccc">Chicha</div><div style="font-size:.55rem;color:var(--gold);font-weight:700">60K FG</div></div>
+            </div>
+          </div>
+          <div class="s-section">
+            <div class="s-section-title" style="font-size:.75rem">Nos Chambres d'Exception</div>
+            <div class="s-line"></div>
+            <div class="s-grid-2">
+              <div class="s-room-card"><div class="s-room-img">🛏️</div><div class="s-room-body"><div class="s-room-name">Chambre Simple</div><div class="s-room-price">400 000 GNF/nuit</div></div></div>
+              <div class="s-room-card"><div class="s-room-img">🛋️</div><div class="s-room-body"><div class="s-room-name">Chambre Salon</div><div class="s-room-price">600 000 GNF/nuit</div></div></div>
+            </div>
+          </div>
+          <div class="s-section">
+            <div class="s-section-title" style="font-size:.75rem">Ce Que Disent Nos Clients</div>
+            <div class="s-line"></div>
+            <div class="s-grid-3">
+              <div class="s-testimonial"><div class="s-testi-text">"Un séjour exceptionnel ! L'accueil chaleureux, les chambres impeccables..."</div><div class="s-testi-name">— Amadou D., Conakry</div></div>
+              <div class="s-testimonial"><div class="s-testi-text">"Nous avons passé des vacances inoubliables. La piscine est magnifique..."</div><div class="s-testi-name">— Marie D., Paris</div></div>
+              <div class="s-testimonial"><div class="s-testi-text">"Excellent pour les voyages d'affaires. Restaurant de qualité..."</div><div class="s-testi-name">— Ibrahim S., Dakar</div></div>
+            </div>
+          </div>
+          <div class="s-cta">
+            <div class="s-cta-title">Prêt pour un Séjour <span style="color:var(--gold)">Inoubliable</span> ?</div>
+            <div class="s-btn s-btn-gold" style="font-size:.55rem">Réserver maintenant</div>
+          </div>
+          <div class="s-footer">
+            <div class="s-footer-grid">
+              <div><div class="s-footer-col-title">Guizima</div><div class="s-footer-item">Votre oasis de luxe</div><div class="s-footer-item">📘 Instagram Twitter</div></div>
+              <div><div class="s-footer-col-title">Navigation</div><div class="s-footer-item">Accueil · À propos</div><div class="s-footer-item">Chambres · Restaurant</div><div class="s-footer-item">Piscine · Galerie</div></div>
+              <div><div class="s-footer-col-title">Services</div><div class="s-footer-item">🛏️ Chambres luxe</div><div class="s-footer-item">🍽️ Restaurant</div><div class="s-footer-item">🏊 Piscine · 💨 Chicha</div></div>
+              <div><div class="s-footer-col-title">Contact</div><div class="s-footer-item">📍 Dapomba, Conakry</div><div class="s-footer-item">📞 +224 621 997 257</div><div class="s-footer-item">💬 WhatsApp</div><div class="s-footer-item">✉️ guizima2021@gmail.com</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE CHAMBRES -->
+      <div class="screen">
+        <div class="screen-label">
+          <div class="screen-dot" style="background:#ff5f57"></div><div class="screen-dot" style="background:#febc2e"></div><div class="screen-dot" style="background:#28c840"></div>
+          <span class="screen-title">🛏️ Chambres</span>
+        </div>
+        <div class="screen-body">
+          <div class="s-nav"><div class="s-nav-logo"><div class="s-nav-g">G</div><div class="s-nav-name" style="font-family:'Playfair Display',serif;font-size:.6rem;color:#fff">Guizima</div></div><div class="s-nav-link" style="font-size:.45rem;color:var(--gold)">Chambres</div><div class="s-nav-btn">Réserver</div></div>
+          <div style="height:60px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-size:.5rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase">Hébergement</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#fff">Nos Chambres</div>
+          </div>
+          <div class="s-section">
+            <div class="s-filter-bar">
+              <span class="s-filter-btn a">Toutes</span>
+              <span class="s-filter-btn i">Chambre Simple</span>
+              <span class="s-filter-btn i">Chambre Salon</span>
+            </div>
+            <div style="font-size:.5rem;color:#666;padding:4px 8px;margin-bottom:6px">2 chambre(s) trouvée(s)</div>
+            <div class="s-grid-2">
+              <div class="s-room-card">
+                <div class="s-room-img" style="height:80px;position:relative">🛏️<span style="position:absolute;top:6px;right:6px;background:var(--gold);color:#0a0a0a;font-size:.45rem;padding:2px 6px;border-radius:999px;font-weight:700">400 000 GNF</span></div>
+                <div class="s-room-body"><div class="s-room-name">Chambre Simple</div><div class="s-room-price">Petit-déjeuner inclus</div><div style="font-size:.48rem;color:#666;margin-top:2px">👤 2 pers. · 📐 25m²</div></div>
+              </div>
+              <div class="s-room-card">
+                <div class="s-room-img" style="height:80px;position:relative">🛋️<span style="position:absolute;top:6px;right:6px;background:var(--gold);color:#0a0a0a;font-size:.45rem;padding:2px 6px;border-radius:999px;font-weight:700">600 000 GNF</span></div>
+                <div class="s-room-body"><div class="s-room-name">Chambre Salon</div><div class="s-room-price">Petit-déjeuner inclus</div><div style="font-size:.48rem;color:#666;margin-top:2px">👤 3 pers. · 📐 45m²</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE RESTAURANT -->
+      <div class="screen">
+        <div class="screen-label">
+          <div class="screen-dot" style="background:#ff5f57"></div><div class="screen-dot" style="background:#febc2e"></div><div class="screen-dot" style="background:#28c840"></div>
+          <span class="screen-title">🍽️ Restaurant</span>
+        </div>
+        <div class="screen-body">
+          <div class="s-nav"><div class="s-nav-logo"><div class="s-nav-g">G</div><div class="s-nav-name" style="font-family:'Playfair Display',serif;font-size:.6rem;color:#fff">Guizima</div></div><div class="s-nav-link" style="font-size:.45rem;color:var(--gold)">Restaurant</div><div class="s-nav-btn">Réserver</div></div>
+          <div style="height:60px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-size:.5rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase">Gastronomie</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#fff">Notre Restaurant</div>
+          </div>
+          <div class="s-photo-grid">
+            <div class="s-photo">🍖</div><div class="s-photo">🐟</div><div class="s-photo">🍺</div><div class="s-photo">🥤</div>
+          </div>
+          <div class="s-section">
+            <div class="s-menu-tabs">
+              <span class="s-tab a">🔥 Grillades</span>
+              <span class="s-tab i">🐟 Poissons</span>
+              <span class="s-tab i">🍺 Bières</span>
+              <span class="s-tab i">🥤 Softs</span>
+              <span class="s-tab i">🍷 Alcools</span>
+              <span class="s-tab i">💨 Chicha</span>
+            </div>
+            <div style="background:rgba(212,168,83,.05);border:1px solid rgba(212,168,83,.2);border-radius:8px;padding:6px 10px;margin:0 10px 8px;text-align:center">
+              <div style="font-size:.5rem;color:var(--gold);font-weight:600">⚠️ Consommation obligatoire</div>
+              <div style="font-size:.45rem;color:#888">Pas de remboursement après réservation</div>
+            </div>
+            <div class="s-menu-item"><div><div class="s-mi-name">Poulet entier grillé</div><div class="s-mi-desc">Mariné aux épices africaines</div></div><div class="s-mi-price">150 000 GNF</div></div>
+            <div class="s-menu-item"><div><div class="s-mi-name">Côtes de porc grillées</div><div class="s-mi-desc">Au feu de bois, sauce locale</div></div><div class="s-mi-price">120 000 GNF</div></div>
+            <div class="s-menu-item"><div><div class="s-mi-name">Brochettes mixtes</div><div class="s-mi-desc">Bœuf, poulet, agneau</div></div><div class="s-mi-price">100 000 GNF</div></div>
+          </div>
+          <div style="height:50px;background:linear-gradient(90deg,var(--gold),var(--gold-d));display:flex;align-items:center;justify-content:center;gap:6px">
+            <div style="font-size:.6rem;font-weight:700;color:#0a0a0a">📱 Réserver sur WhatsApp</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE PISCINE -->
+      <div class="screen">
+        <div class="screen-label">
+          <div class="screen-dot" style="background:#ff5f57"></div><div class="screen-dot" style="background:#febc2e"></div><div class="screen-dot" style="background:#28c840"></div>
+          <span class="screen-title">🏊 Piscine</span>
+        </div>
+        <div class="screen-body">
+          <div class="s-nav"><div class="s-nav-logo"><div class="s-nav-g">G</div><div class="s-nav-name" style="font-family:'Playfair Display',serif;font-size:.6rem;color:#fff">Guizima</div></div><div class="s-nav-link" style="font-size:.45rem;color:var(--gold)">Piscine</div><div class="s-nav-btn">Réserver</div></div>
+          <div style="height:60px;background:linear-gradient(135deg,#0a1020,#051020);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-size:.5rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase">Détente & Loisirs</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#fff">Notre Piscine</div>
+          </div>
+          <div class="s-section">
+            <div class="s-grid-2" style="margin-bottom:10px">
+              <div style="background:#0a1520;border-radius:8px;height:70px;display:flex;align-items:center;justify-content:center;font-size:1.5rem">🏊</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+                <div style="background:#0a1520;border-radius:6px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.8rem">🌙</div>
+                <div style="background:#0a1520;border-radius:6px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.8rem">💦</div>
+                <div style="background:#0a1520;border-radius:6px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.8rem">🌴</div>
+                <div style="background:#0a1520;border-radius:6px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.8rem">💨</div>
+              </div>
+            </div>
+            <div style="font-size:.65rem;color:#fff;font-family:'Playfair Display',serif;text-align:center;margin-bottom:4px">Tarifs</div>
+            <div class="s-line"></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px">
+              <div class="s-card"><div class="s-card-icon">☀️</div><div class="s-card-title">Journée</div><div style="font-size:.45rem;color:#666">10h–18h</div><div class="s-card-price">50 000</div></div>
+              <div class="s-card"><div class="s-card-icon">🌙</div><div class="s-card-title">Nuit</div><div style="font-size:.45rem;color:#666">19h–01h</div><div class="s-card-price">75 000</div></div>
+              <div class="s-card"><div class="s-card-icon">💨</div><div class="s-card-title">Chicha</div><div style="font-size:.45rem;color:#666">Disponible</div><div class="s-card-price">60 000</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px">
+              <div class="s-card"><div class="s-card-icon">🎂</div><div class="s-card-title">Anniversaire</div><div class="s-card-price">500 000</div></div>
+              <div class="s-card"><div class="s-card-icon">🎉</div><div class="s-card-title">Cérémonie</div><div class="s-card-price">700 000</div></div>
+            </div>
+            <div style="background:#141414;border:1px solid rgba(212,168,83,.2);border-radius:8px;padding:8px;margin-top:8px">
+              <div style="font-size:.55rem;color:#fff;font-weight:600;margin-bottom:4px">Règlement d'accès</div>
+              <div style="font-size:.48rem;color:#888;line-height:1.8">✓ Être logé(e) à la Résidence<br>✓ Paiement avant l'accès<br>✓ Maillot obligatoire<br>✓ Enfants accompagnés</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE GALERIE -->
+      <div class="screen">
+        <div class="screen-label">
+          <div class="screen-dot" style="background:#ff5f57"></div><div class="screen-dot" style="background:#febc2e"></div><div class="screen-dot" style="background:#28c840"></div>
+          <span class="screen-title">🖼️ Galerie</span>
+        </div>
+        <div class="screen-body">
+          <div class="s-nav"><div class="s-nav-logo"><div class="s-nav-g">G</div><div class="s-nav-name" style="font-family:'Playfair Display',serif;font-size:.6rem;color:#fff">Guizima</div></div><div class="s-nav-link" style="font-size:.45rem;color:var(--gold)">Galerie</div><div class="s-nav-btn">Réserver</div></div>
+          <div style="height:60px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-size:.5rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase">Découvrez</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#fff">Notre Galerie</div>
+          </div>
+          <div class="s-section">
+            <div class="s-menu-tabs" style="margin-bottom:8px">
+              <span class="s-tab a">Tout</span>
+              <span class="s-tab i">Hôtel</span>
+              <span class="s-tab i">Chambres</span>
+              <span class="s-tab i">Piscine</span>
+              <span class="s-tab i">Restaurant</span>
+            </div>
+            <div class="s-gallery-grid">
+              <div class="s-gal-img">🏨</div><div class="s-gal-img">🏊</div><div class="s-gal-img">🌿</div>
+              <div class="s-gal-img">🛏️</div><div class="s-gal-img">🍽️</div><div class="s-gal-img">🌴</div>
+              <div class="s-gal-img">🌙</div><div class="s-gal-img">🛋️</div><div class="s-gal-img">🍖</div>
+            </div>
+            <div style="font-size:.5rem;color:#666;text-align:center;margin-top:6px">Cliquez sur une image pour l'agrandir (lightbox)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE RESERVATION -->
+      <div class="screen">
+        <div class="screen-label">
+          <div class="screen-dot" style="background:#ff5f57"></div><div class="screen-dot" style="background:#febc2e"></div><div class="screen-dot" style="background:#28c840"></div>
+          <span class="screen-title">📅 Réservation</span>
+        </div>
+        <div class="screen-body">
+          <div class="s-nav"><div class="s-nav-logo"><div class="s-nav-g">G</div><div class="s-nav-name" style="font-family:'Playfair Display',serif;font-size:.6rem;color:#fff">Guizima</div></div><div class="s-nav-link" style="font-size:.45rem;color:var(--gold)">Réservation</div><div class="s-nav-btn">Réserver</div></div>
+          <div style="height:55px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-family:'Playfair Display',serif;font-size:.9rem;color:#fff">Réservation</div>
+          </div>
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:8px">
+            <div>
+              <div style="font-size:.6rem;color:#fff;font-weight:600;margin-bottom:6px">Informations</div>
+              <div class="s-input"></div><div class="s-input"></div><div class="s-input"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+                <div class="s-input"></div><div class="s-input"></div>
+              </div>
+              <div class="s-input" style="margin-bottom:4px"></div>
+              <div class="s-input" style="height:36px;margin-bottom:8px"></div>
+              <div style="height:22px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:700;color:#0a0a0a">✓ Confirmer la réservation</div>
+            </div>
+            <div class="s-summary">
+              <div style="font-size:.55rem;color:#fff;font-weight:600;margin-bottom:4px">Récapitulatif</div>
+              <div class="s-sum-img">🛋️</div>
+              <div style="font-size:.5rem;color:#fff;font-weight:600">Chambre Salon</div>
+              <div style="font-size:.45rem;color:#888;margin-bottom:4px">600 000 GNF/nuit</div>
+              <div style="border-top:1px solid #333;padding-top:4px">
+                <div style="display:flex;justify-content:space-between;font-size:.45rem;color:#888;margin-bottom:2px"><span>Nuits</span><span style="color:#fff">3</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:.45rem;color:#888"><span>Total</span></div>
+                <div class="s-sum-total">1 800 000 GNF</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE CONTACT -->
+      <div class="screen">
+        <div class="screen-label">
+          <div class="screen-dot" style="background:#ff5f57"></div><div class="screen-dot" style="background:#febc2e"></div><div class="screen-dot" style="background:#28c840"></div>
+          <span class="screen-title">📞 Contact</span>
+        </div>
+        <div class="screen-body">
+          <div class="s-nav"><div class="s-nav-logo"><div class="s-nav-g">G</div><div class="s-nav-name" style="font-family:'Playfair Display',serif;font-size:.6rem;color:#fff">Guizima</div></div><div class="s-nav-link" style="font-size:.45rem;color:var(--gold)">Contact</div><div class="s-nav-btn">Réserver</div></div>
+          <div style="height:55px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-family:'Playfair Display',serif;font-size:.9rem;color:#fff">Contactez-nous</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px">
+            <div>
+              <div class="s-map">📍 Google Maps — Dapomba, Conakry</div>
+              <div class="s-contact-info">
+                <div class="s-ci"><span class="s-ci-icon">📍</span><span>Dapomba, Conakry, Guinée</span></div>
+                <div class="s-ci"><span class="s-ci-icon">📞</span><span>+224 621 997 257</span></div>
+                <div class="s-ci"><span class="s-ci-icon">💬</span><span>WhatsApp : +224 621 997 257</span></div>
+                <div class="s-ci"><span class="s-ci-icon">✉️</span><span>guizima2021@gmail.com</span></div>
+                <div class="s-ci"><span class="s-ci-icon">🕐</span><span>24h/24 — 7j/7</span></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:.55rem;color:#fff;font-weight:600;margin-bottom:6px">Envoyez-nous un message</div>
+              <div class="s-input"></div><div class="s-input"></div><div class="s-input"></div>
+              <div class="s-input" style="height:40px;margin-bottom:6px"></div>
+              <div style="height:20px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.48rem;font-weight:700;color:#0a0a0a">Envoyer le message</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE A PROPOS -->
+      <div class="screen">
+        <div class="screen-label">
+          <div class="screen-dot" style="background:#ff5f57"></div><div class="screen-dot" style="background:#febc2e"></div><div class="screen-dot" style="background:#28c840"></div>
+          <span class="screen-title">ℹ️ À propos</span>
+        </div>
+        <div class="screen-body">
+          <div class="s-nav"><div class="s-nav-logo"><div class="s-nav-g">G</div><div class="s-nav-name" style="font-family:'Playfair Display',serif;font-size:.6rem;color:#fff">Guizima</div></div><div class="s-nav-link" style="font-size:.45rem;color:var(--gold)">À propos</div><div class="s-nav-btn">Réserver</div></div>
+          <div style="height:55px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-family:'Playfair Display',serif;font-size:.9rem;color:#fff">À Propos</div>
+          </div>
+          <div class="s-section">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+              <div>
+                <div style="font-size:.55rem;color:var(--gold);margin-bottom:2px">Notre Vision</div>
+                <div style="font-size:.5rem;color:#ccc;line-height:1.6">Fondée avec la passion de l'hospitalité africaine, la Résidence Guizima incarne l'alliance parfaite entre tradition et modernité...</div>
+              </div>
+              <div class="s-grid-2" style="gap:3px">
+                <div style="height:50px;background:#1a1208;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem">🌴</div>
+                <div style="height:50px;background:#1a1208;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-top:8px">🏊</div>
+                <div style="height:50px;background:#1a1208;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem">🌿</div>
+                <div style="height:50px;background:#1a1208;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-top:8px">🍽️</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:linear-gradient(90deg,var(--gold),var(--gold-d));border-radius:8px;padding:8px;margin-bottom:8px">
+              <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:.9rem;color:#0a0a0a;font-weight:700">10+</div><div style="font-size:.42rem;color:#1a1208">Années</div></div>
+              <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:.9rem;color:#0a0a0a;font-weight:700">5000+</div><div style="font-size:.42rem;color:#1a1208">Clients</div></div>
+              <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:.9rem;color:#0a0a0a;font-weight:700">50+</div><div style="font-size:.42rem;color:#1a1208">Chambres</div></div>
+              <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:.9rem;color:#0a0a0a;font-weight:700">4.8★</div><div style="font-size:.42rem;color:#1a1208">Note</div></div>
+            </div>
+            <div class="s-grid-3" style="gap:4px">
+              <div class="s-card"><div class="s-card-icon">✨</div><div class="s-card-title">Excellence</div></div>
+              <div class="s-card"><div class="s-card-icon">🤝</div><div class="s-card-title">Hospitalité</div></div>
+              <div class="s-card"><div class="s-card-icon">🌍</div><div class="s-card-title">Authenticité</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pages-grid -->
+  </div>
+
+  <!-- ══════════════════════════════
+       6. VUE MOBILE
+  ══════════════════════════════ -->
+  <div class="section">
+    <p class="sec-label">Responsive</p>
+    <h2 class="sec-title">Vues Mobile (375px)</h2>
+    <div class="mobile-grid">
+
+      <!-- MOBILE ACCUEIL -->
+      <div class="mobile-screen">
+        <div class="mobile-notch"><div class="mobile-notch-inner"></div></div>
+        <div class="mobile-content">
+          <div style="height:28px;background:rgba(10,10,10,.95);display:flex;align-items:center;justify-content:space-between;padding:0 10px">
+            <div style="display:flex;align-items:center;gap:4px">
+              <div style="width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));display:flex;align-items:center;justify-content:center;font-size:.4rem;font-weight:700;color:#0a0a0a">G</div>
+              <span style="font-family:'Playfair Display',serif;font-size:.5rem;color:#fff">Guizima</span>
+            </div>
+            <div style="display:flex;gap:4px;align-items:center">
+              <div style="font-size:.6rem;color:#fff">☀️</div>
+              <div style="display:flex;flex-direction:column;gap:2px;width:14px">
+                <div style="height:1px;background:#fff;border-radius:1px"></div>
+                <div style="height:1px;background:#fff;border-radius:1px"></div>
+                <div style="height:1px;background:#fff;border-radius:1px"></div>
+              </div>
+            </div>
+          </div>
+          <div style="height:120px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px">
+            <div style="font-size:.45rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase">Bienvenue à la</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;line-height:1.2">Résidence<br><span style="color:var(--gold)">Guizima</span></div>
+            <div style="display:flex;gap:4px;margin-top:8px">
+              <div style="padding:4px 10px;background:var(--gold);color:#0a0a0a;border-radius:4px;font-size:.45rem;font-weight:600">Réserver</div>
+              <div style="padding:4px 10px;border:1px solid var(--gold);color:var(--gold);border-radius:4px;font-size:.45rem">Chambres</div>
+            </div>
+          </div>
+          <div style="padding:8px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:8px">
+              <div class="s-card"><div class="s-card-icon">🛏️</div><div class="s-card-title">Chambres</div></div>
+              <div class="s-card"><div class="s-card-icon">🍽️</div><div class="s-card-title">Restaurant</div></div>
+              <div class="s-card"><div class="s-card-icon">🏊</div><div class="s-card-title">Piscine</div></div>
+              <div class="s-card"><div class="s-card-icon">🌿</div><div class="s-card-title">Plein Air</div></div>
+            </div>
+            <div style="background:#0d0d0d;border-radius:8px;padding:8px;margin-bottom:8px">
+              <div style="font-size:.55rem;color:#fff;font-family:'Playfair Display',serif;text-align:center;margin-bottom:4px">Tarifs Piscine</div>
+              <div class="s-line" style="margin-bottom:8px"></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">
+                <div class="s-tarif-mini"><div style="font-size:.7rem">☀️</div><div style="font-size:.4rem;color:#ccc">Journée</div><div style="font-size:.5rem;color:var(--gold);font-weight:700">50K</div></div>
+                <div class="s-tarif-mini"><div style="font-size:.7rem">🌙</div><div style="font-size:.4rem;color:#ccc">Nuit</div><div style="font-size:.5rem;color:var(--gold);font-weight:700">75K</div></div>
+                <div class="s-tarif-mini"><div style="font-size:.7rem">💨</div><div style="font-size:.4rem;color:#ccc">Chicha</div><div style="font-size:.5rem;color:var(--gold);font-weight:700">60K</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE MENU OUVERT -->
+      <div class="mobile-screen">
+        <div class="mobile-notch"><div class="mobile-notch-inner"></div></div>
+        <div style="height:28px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px">
+          <div style="display:flex;align-items:center;gap:4px">
+            <div style="width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));display:flex;align-items:center;justify-content:center;font-size:.4rem;font-weight:700;color:#0a0a0a">G</div>
+            <span style="font-family:'Playfair Display',serif;font-size:.5rem;color:#0a0a0a">Guizima</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px;width:14px;align-items:center">
+            <div style="width:14px;height:1px;background:#0a0a0a;border-radius:1px;transform:rotate(45deg) translateY(4px)"></div>
+            <div style="width:14px;height:1px;background:#0a0a0a;border-radius:1px;transform:rotate(-45deg) translateY(-2px)"></div>
+          </div>
+        </div>
+        <div style="background:#fff;padding:10px">
+          <div style="font-size:.5rem;color:#0a0a0a;letter-spacing:.05em;margin-bottom:2px;border-bottom:1px solid #f0f0f0;padding-bottom:4px">Menu</div>
+          <div style="display:flex;flex-direction:column;gap:1px">
+            <div style="padding:6px 8px;border-radius:6px;font-size:.55rem;color:var(--gold);background:rgba(212,168,83,.08);font-weight:600">🏠 Accueil</div>
+            <div style="padding:6px 8px;border-radius:6px;font-size:.55rem;color:#444">ℹ️ À propos</div>
+            <div style="padding:6px 8px;border-radius:6px;font-size:.55rem;color:#444">🛏️ Chambres</div>
+            <div style="padding:6px 8px;border-radius:6px;font-size:.55rem;color:#444">🍽️ Restaurant</div>
+            <div style="padding:6px 8px;border-radius:6px;font-size:.55rem;color:#444">🌿 Plein Air</div>
+            <div style="padding:6px 8px;border-radius:6px;font-size:.55rem;color:#444">🏊 Piscine</div>
+            <div style="padding:6px 8px;border-radius:6px;font-size:.55rem;color:#444">🖼️ Galerie</div>
+            <div style="padding:6px 8px;border-radius:6px;font-size:.55rem;color:#444">📞 Contact</div>
+            <div style="margin-top:8px;padding:7px;background:var(--gold);border-radius:6px;font-size:.55rem;font-weight:700;color:#0a0a0a;text-align:center">Réserver maintenant</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE RESTAURANT -->
+      <div class="mobile-screen">
+        <div class="mobile-notch"><div class="mobile-notch-inner"></div></div>
+        <div>
+          <div style="height:28px;background:rgba(10,10,10,.95);display:flex;align-items:center;justify-content:space-between;padding:0 10px">
+            <div style="font-family:'Playfair Display',serif;font-size:.5rem;color:#fff">Guizima</div>
+            <div style="font-size:.45rem;color:var(--gold)">Restaurant</div>
+          </div>
+          <div style="height:70px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-family:'Playfair Display',serif;font-size:.8rem;color:#fff">Notre Restaurant</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px">
+            <div style="height:45px;background:#1a1208;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem">🍖</div>
+            <div style="height:45px;background:#1a1208;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem">🐟</div>
+          </div>
+          <div style="padding:4px 6px;display:flex;gap:3px;flex-wrap:wrap">
+            <div class="s-tab a" style="font-size:.42rem;padding:3px 7px">🔥 Grillades</div>
+            <div class="s-tab i" style="font-size:.42rem;padding:3px 7px">🐟 Poissons</div>
+            <div class="s-tab i" style="font-size:.42rem;padding:3px 7px">🍺 Bières</div>
+          </div>
+          <div style="padding:4px 6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px;background:#141414;border-radius:6px;margin-bottom:3px">
+              <div><div style="font-size:.5rem;color:#fff">Poulet entier</div><div style="font-size:.42rem;color:#666">Épices africaines</div></div>
+              <div style="font-size:.55rem;color:var(--gold);font-weight:600">150K</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px;background:#141414;border-radius:6px">
+              <div><div style="font-size:.5rem;color:#fff">Côtes de porc</div><div style="font-size:.42rem;color:#666">Au feu de bois</div></div>
+              <div style="font-size:.55rem;color:var(--gold);font-weight:600">120K</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE RESERVATION -->
+      <div class="mobile-screen">
+        <div class="mobile-notch"><div class="mobile-notch-inner"></div></div>
+        <div>
+          <div style="height:28px;background:rgba(10,10,10,.95);display:flex;align-items:center;justify-content:space-between;padding:0 10px">
+            <div style="font-family:'Playfair Display',serif;font-size:.5rem;color:#fff">Guizima</div>
+            <div style="font-size:.45rem;color:var(--gold)">Réservation</div>
+          </div>
+          <div style="height:50px;background:linear-gradient(135deg,#1a1208,#0a0a0a);display:flex;align-items:center;justify-content:center">
+            <div style="font-family:'Playfair Display',serif;font-size:.8rem;color:#fff">Réservation</div>
+          </div>
+          <div style="padding:8px">
+            <div style="font-size:.55rem;color:#fff;font-weight:600;margin-bottom:5px">Informations</div>
+            <div class="s-input"></div><div class="s-input"></div><div class="s-input"></div><div class="s-input"></div>
+            <div style="font-size:.55rem;color:#fff;font-weight:600;margin:5px 0">Chambre & Dates</div>
+            <div class="s-input"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px"><div class="s-input"></div><div class="s-input"></div></div>
+            <div style="background:#141414;border-radius:8px;padding:8px;margin:6px 0">
+              <div style="font-size:.5rem;color:#fff;font-weight:600;margin-bottom:4px">Récapitulatif</div>
+              <div style="height:45px;background:#1a1208;border-radius:6px;margin-bottom:4px"></div>
+              <div style="display:flex;justify-content:space-between;font-size:.45rem;color:#888"><span>Total</span></div>
+              <div style="font-family:'Playfair Display',serif;font-size:.75rem;color:var(--gold);text-align:right">600 000 GNF</div>
+            </div>
+            <div style="height:24px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:700;color:#0a0a0a">✓ Confirmer → WhatsApp</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       7. SPEC TECHNIQUE
+  ══════════════════════════════ -->
+  <div class="section">
+    <p class="sec-label">Technique</p>
+    <h2 class="sec-title">Spécifications</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Élément</th>
+          <th>Technologie / Valeur</th>
+          <th>Rôle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Framework</td><td><span class="tag tag-blue">React 19</span> + <span class="tag tag-blue">Vite</span></td><td>Rendu SPA</td></tr>
+        <tr><td>Styles</td><td><span class="tag tag-blue">Tailwind CSS v3</span></td><td>Utilitaires responsive</td></tr>
+        <tr><td>Routing</td><td><span class="tag tag-blue">React Router v7</span></td><td>Navigation entre pages</td></tr>
+        <tr><td>Hébergement</td><td><span class="tag tag-green">Netlify</span></td><td>complexe-residence-guizima.netlify.app</td></tr>
+        <tr><td>Réservations</td><td><span class="tag tag-green">WhatsApp API</span></td><td>wa.me/224621997257</td></tr>
+        <tr><td>Notifications</td><td><span class="tag tag-gold">VAPID Web Push</span></td><td>Notifications navigateur</td></tr>
+        <tr><td>Stockage</td><td><span class="tag tag-gold">Netlify Blobs</span></td><td>Abonnés push</td></tr>
+        <tr><td>Fonction cron</td><td><span class="tag tag-gold">Netlify Scheduled</span></td><td>Notifications / 1 min</td></tr>
+        <tr><td>Police titres</td><td><span class="tag tag-blue">Playfair Display</span></td><td>Élégance, serif</td></tr>
+        <tr><td>Police corps</td><td><span class="tag tag-blue">Inter</span></td><td>Lisibilité, sans-serif</td></tr>
+        <tr><td>Couleur principale</td><td><span class="tag tag-gold">Gold #d4a853</span></td><td>Identité luxe dorée</td></tr>
+        <tr><td>Contact email</td><td>guizima2021@gmail.com</td><td>Footer + page Contact</td></tr>
+        <tr><td>Facebook</td><td>facebook.com/share/p/1E3Ji7NJ2s/</td><td>Icône footer</td></tr>
+        <tr><td>Breakpoints</td><td>sm:640px · md:768px · lg:1024px · xl:1280px</td><td>Responsive</td></tr>
+        <tr><td>Pages</td><td>8 pages + détail chambre</td><td>Accueil, Chambres, Restaurant, Piscine, Plein Air, Galerie, Contact, Réservation</td></div></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align:center;padding:40px 0 20px;border-top:1px solid #222;margin-top:40px">
+    <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);margin-bottom:4px">Complexe Résidence Guizima</div>
+    <div style="font-size:.7rem;color:#555;letter-spacing:.1em;text-transform:uppercase">Maquette Design — Dapomba, Conakry, Guinée — Avril 2026</div>
+    <div style="width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto 0"></div>
+  </div>
+
+</div>
+</body>
+</html>
