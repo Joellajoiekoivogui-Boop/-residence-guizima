@@ -4,10 +4,13 @@
 
    {
      id: 'mariage-exemple',                       // unique, sans espace ni accent
-     type: 'Mariage',                             // Mariage, Anniversaire, Cérémonie, Concert ou Événement
+     type: 'Mariage',                             // Mariage, Anniversaire, Cérémonie, Concert, Formation…
      name: "Nom affiché en grand",
      date: '2027-01-23',                          // année-mois-jour
+     endDate: '2027-01-25',                       // facultatif : dernier jour, si l'événement dure plusieurs jours
      time: '16:00',                               // facultatif
+     place: 'Lieu, Ville',                        // OBLIGATOIRE si l'événement n'a pas lieu au complexe
+     organizer: 'Nom',                            // facultatif : organisateur extérieur
      description: 'Texte de présentation.',
      poster: '/images/evenements/affiche.jpg',    // affiche déjà prête (fichier dans public/images/evenements)
      photo: '/images/evenements/photo.jpg',       // OU une simple photo : le site dessine l'affiche lui-même
@@ -15,13 +18,25 @@
 
    Sans `poster` ni `photo`, l'affiche est dessinée avec une photo de la piscine.
    Sur une affiche dessinée par le site, garder la description à 140 caractères au plus.
-   Un événement passé disparaît tout seul le lendemain de sa date. */
-export const events = [];
+   Un événement passé disparaît tout seul le lendemain de son dernier jour. */
+export const events = [
+  {
+    id: 'formation-skills-ia',
+    type: 'Formation',
+    name: 'Création de skills IA',
+    date: '2027-01-12',
+    endDate: '2027-01-28',
+    place: 'Station IA, Institut français de Guinée',
+    organizer: 'Institut français de Guinée et Efficience Globale',
+    description: "Apprenez à créer des «\u00a0skills\u00a0»\u00a0: des instructions réutilisables, étape par étape, qui guident une intelligence artificielle dans vos tâches.\n\nFormation certifiante, 6 heures par semaine.",
+    poster: '/images/evenements/formation-skills-ia.jpg',
+  },
+];
 
 export const eventTypes = ['Mariage', 'Anniversaire', 'Cérémonie', 'Concert', 'Événement'];
 
 /* La Guinée est à l'heure UTC toute l'année. */
 export const upcomingEvents = () => {
   const today = new Date().toISOString().split('T')[0];
-  return events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  return events.filter((e) => (e.endDate ?? e.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
 };

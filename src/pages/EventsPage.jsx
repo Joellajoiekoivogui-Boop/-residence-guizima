@@ -36,7 +36,7 @@ export default function EventsPage() {
 
   return (
     <main>
-      <PageHero image="/images/nabele/terrasse-lounge.jpg" title="Nos" accent="événements" text="Mariages, anniversaires, cérémonies et concerts au complexe." />
+      <PageHero image="/images/nabele/terrasse-lounge.jpg" title="Nos" accent="événements" text="Les événements à venir, et le vôtre à réserver au complexe." />
 
       <section className="section-padding bg-white">
         <div className="container-custom">

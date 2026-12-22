@@ -28,6 +28,17 @@ export function dateParts(value) {
   return { weekday: get({ weekday: 'long' }), day: String(d.getDate()), month: get({ month: 'long' }), year: String(d.getFullYear()) };
 }
 
+/* Date complète en une ligne : « Samedi 23 janvier 2027 à 16h » ou « Du 12 au 28 janvier 2027 ». */
+export function dateText({ date, endDate, time }) {
+  const d = dateParts(date);
+  const end = dateParts(endDate);
+  const hour = time ? ` à ${formatTime(time)}` : '';
+  if (!end) return `${d.weekday[0].toUpperCase()}${d.weekday.slice(1)} ${d.day} ${d.month} ${d.year}${hour}`;
+  const year = d.year === end.year ? '' : ` ${d.year}`;
+  const month = !year && d.month === end.month ? '' : ` ${d.month}`;
+  return `Du ${d.day}${month}${year} au ${end.day} ${end.month} ${end.year}${hour}`;
+}
+
 export const formatTime = (value) => (value ? value.replace(':', 'h').replace(/h00$/, 'h').replace(/^0(\d)/, '$1') : '');
 
 function wrap(ctx, text, maxWidth) {
@@ -67,7 +78,7 @@ function box(ctx, x, y, w, h, r, fill) {
   ctx.fill();
 }
 
-export async function drawPoster(canvas, { type, name, date, time, description, photo, focusY }) {
+export async function drawPoster(canvas, { type, name, date, endDate, time, place, description, photo, focusY }) {
   // Réseau instable : sans logo ou sans police, l'affiche se fait quand même. Seule la photo est indispensable.
   const [img, logo] = await Promise.all([
     loadImage(photo),
@@ -125,9 +136,10 @@ export async function drawPoster(canvas, { type, name, date, time, description, 
 
   // La date, en très grand
   const d = dateParts(date);
+  const end = dateParts(endDate);
   const dayText = d ? d.day : '--';
   const side = d
-    ? [[d.weekday, 62, '#0a5ae0'], [d.month, 128, NAVY], [[d.year, time && `à ${formatTime(time)}`].filter(Boolean).join(' '), 78, '#0a5ae0']]
+    ? [[end ? 'du' : d.weekday, 62, '#0a5ae0'], [d.month, 128, NAVY], [[end ? `au ${end.day} ${end.month} ${end.year}` : d.year, time && `à ${formatTime(time)}`].filter(Boolean).join(' '), 78, '#0a5ae0']]
     : [['Choisissez', 62, '#0a5ae0'], ['la date', 128, NAVY], ['', 78, NAVY]];
   const upper = side.map(([s, size, color], i) => [i === 2 ? s : s.toLocaleUpperCase('fr-FR'), size, color]);
   ctx.font = title(330);
@@ -168,7 +180,7 @@ export async function drawPoster(canvas, { type, name, date, time, description, 
   ctx.fillRect(0, 1700, POSTER_W, POSTER_H - 1700);
   ctx.fillStyle = '#ffffff';
   ctx.font = body(42, 600);
-  ctx.fillText(site.address, cx, 1764);
+  ctx.fillText(place ?? site.address, cx, 1764);
   ctx.fillStyle = '#1fe3ff';
   ctx.font = body(42, 600);
   ctx.fillText(`WhatsApp ${site.whatsappDisplay}`, cx, 1822);
@@ -180,13 +192,10 @@ export async function drawPoster(canvas, { type, name, date, time, description, 
   };
 }
 
-export function posterText({ type, name, date, time, description }) {
-  const d = dateParts(date);
-  const when = d && `${d.weekday} ${d.day} ${d.month} ${d.year}${time ? ` à ${formatTime(time)}` : ''}`;
-  return [
-    `*${type} : ${name.trim()}*`,
-    when && when[0].toUpperCase() + when.slice(1),
-    `${site.name}, ${site.address}`,
-    description.trim(),
-  ].filter(Boolean).join('\n');
-}
+export const posterText = (event) => [
+  `*${event.type} : ${event.name}*`,
+  dateText(event),
+  event.place ?? `${site.name}, ${site.address}`,
+  event.organizer && `Organisation : ${event.organizer}`,
+  event.description,
+].filter(Boolean).join('\n');
