@@ -27,14 +27,14 @@ export default function ContactPage() {
 
   return (
     <main>
-      <PageHero image="/images/nabele/entree.jpg" title="Contact" text="Une question, un événement ? Écrivez-nous." position="center 35%" />
+      <PageHero image="/images/nabele/entree.jpg" title="Nous" accent="contacter" text="Une question, un événement ? Écrivez-nous." position="center 35%" />
 
       <section className="section-padding bg-white">
         <div className="container-custom mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Info */}
             <div className="animate-on-scroll from-left">
-              <h2 className="font-display text-3xl font-bold text-dark-900 mb-4">Nos coordonnées</h2>
+              <h2 className="section-title mb-4">Nos <span>coordonnées</span></h2>
               <p className="text-dark-600 leading-relaxed mb-8">
                 Une question, une réservation, un événement ? Notre équipe vous répond.
               </p>
@@ -48,15 +48,15 @@ export default function ContactPage() {
                   { icon: Clock, title: "Horaires", detail: `Restaurant ouvert tous les jours, ${site.hours}` },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center shrink-0">
-                      <item.icon className="w-5 h-5 text-brand-600" strokeWidth={1.75} />
+                    <div className="w-12 h-12 rounded-full bg-brand-700 flex items-center justify-center shrink-0">
+                      <item.icon className="w-5 h-5 text-white" strokeWidth={2} />
                     </div>
                     <div>
-                      <p className="font-semibold text-dark-900 text-sm">{item.title}</p>
+                      <p className="font-semibold text-dark-900">{item.title}</p>
                       {item.href ? (
-                        <a href={item.href} className="text-dark-600 text-sm hover:text-brand-500 transition-colors">{item.detail}</a>
+                        <a href={item.href} className="text-dark-600 hover:text-brand-500 transition-colors">{item.detail}</a>
                       ) : (
-                        <p className="text-dark-600 text-sm">{item.detail}</p>
+                        <p className="text-dark-600">{item.detail}</p>
                       )}
                     </div>
                   </div>
@@ -64,7 +64,7 @@ export default function ContactPage() {
               </div>
 
               {/* Google Maps */}
-              {site.mapEmbed && <div className="rounded-xl overflow-hidden h-64 shadow-lg">
+              {site.mapEmbed && <div className="frame h-64 shadow-lg">
                 <iframe
                   title="Complexe Nabélé Plus — Localisation"
                   src={site.mapEmbed}
@@ -92,7 +92,7 @@ export default function ContactPage() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="p-6 md:p-8 rounded-xl border border-dark-200 bg-white space-y-5">
+                <form onSubmit={handleSubmit} className="p-6 md:p-8 panel space-y-5">
                   <h3 className="font-display text-xl font-semibold text-dark-900 mb-2">Envoyez-nous un message</h3>
                   <div>
                     <label className="block text-sm font-medium text-dark-700 mb-1.5">Nom complet *</label>

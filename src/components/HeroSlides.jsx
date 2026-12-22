@@ -39,7 +39,7 @@ export default function HeroSlides() {
       <span className="hero-light hero-light-a" aria-hidden="true" />
       <span className="hero-light hero-light-b" aria-hidden="true" />
 
-      <div className="absolute inset-x-3 bottom-3 md:inset-x-4 md:bottom-4 flex items-end justify-between gap-3">
+      <div className="absolute inset-x-3 top-3 md:inset-x-4 md:top-4 flex items-start justify-between gap-3">
         <div className="flex items-center gap-1 rounded-full bg-white/95 p-1 pr-3 shadow-sm">
           <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Mettre le diaporama en pause' : 'Lancer le diaporama'}
             className="w-9 h-9 rounded-full flex items-center justify-center text-dark-900 hover:bg-dark-100">

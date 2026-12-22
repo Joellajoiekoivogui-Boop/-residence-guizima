@@ -43,5 +43,6 @@ export const stays = [
   { id: 'nuitee-piscine', name: 'Nuitée avec piscine', detail: 'Autres chambres, accès piscine pour le couple', price: 350000, perNight: true },
 ];
 
-export const gnf = (n) => `${n.toLocaleString('fr-FR')} GNF`;
+// Espace insécable normale : l'espace fine de fr-FR est illisible en gras penché.
+export const gnf = (n) => `${n.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}\u00a0GNF`;
 export const nightFrom = `Nuitée dès ${gnf(Math.min(...stays.filter((s) => s.perNight).map((s) => s.price)))}`;

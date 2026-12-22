@@ -1,21 +1,23 @@
 import { useEffect } from 'react';
 import { site } from '../data/site';
 
-/* Bandeau commun aux pages intérieures : photo pleine largeur, titre en bas à gauche. */
-export default function PageHero({ image, title, text, position = 'center' }) {
+/* En-tête commun aux pages intérieures : photo encadrée et plaque bleue, comme sur les affiches.
+   `accent` est la partie du titre écrite en turquoise. */
+export default function PageHero({ image, title, accent, text, position = 'center' }) {
+  const full = [title, accent].filter(Boolean).join(' ');
   useEffect(() => {
-    document.title = `${title} — ${site.name}`;
-  }, [title]);
+    document.title = `${full} — ${site.name}`;
+  }, [full]);
 
   return (
-    <section className="bg-white pt-28 md:pt-36 px-4 md:px-8">
+    <section className="bg-white pt-24 px-4 md:px-8">
       <div className="container-custom">
-        <div className="lg:flex items-end justify-between gap-12">
-          <h1 className="hero-rise font-display text-5xl md:text-7xl text-dark-900">{title}</h1>
-          {text && <p className="hero-rise mt-4 lg:mt-0 lg:pb-2 text-lg text-dark-600 max-w-md">{text}</p>}
-        </div>
-        <div className="page-photo mt-8 md:mt-10 overflow-hidden rounded-xl h-[38vh] min-h-[240px] md:h-[52vh] md:max-h-[520px]">
+        <div className="page-photo frame h-[34vh] min-h-[230px] md:h-[48vh] md:max-h-[460px]">
           <img src={image} alt="" fetchPriority="high" className="parallax w-full h-full object-cover" style={{ objectPosition: position }} />
+        </div>
+        <div className="plate w-[92%] max-w-3xl -mt-14 md:-mt-20 px-5 py-6 md:py-8">
+          <h1 className="font-display uppercase text-4xl md:text-6xl">{title}{accent && <span className="text-glow"> {accent}</span>}</h1>
+          {text && <p className="mt-3 text-lg">{text}</p>}
         </div>
       </div>
     </section>

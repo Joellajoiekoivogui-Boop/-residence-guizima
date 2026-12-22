@@ -1,13 +1,22 @@
 @font-face {
-  font-family: 'Bricolage';
-  src: url('/fonts/bricolage.woff2') format('woff2');
-  font-weight: 200 800;
+  font-family: 'Kanit';
+  src: url('/fonts/kanit-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Figtree';
-  src: url('/fonts/figtree.woff2') format('woff2');
-  font-weight: 300 900;
+  font-family: 'Kanit';
+  src: url('/fonts/kanit-600-normal.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kanit';
+  src: url('/fonts/kanit-800-italic.woff2') format('woff2');
+  font-weight: 700 800;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -48,7 +57,7 @@ html {
 }
 
 body {
-  font-family: 'Figtree', system-ui, sans-serif;
+  font-family: 'Kanit', system-ui, sans-serif;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -60,17 +69,18 @@ body {
   line-height: 1.65;
 }
 
-/* Titres : Bricolage Grotesque, large et franche comme une enseigne */
+/* Titres : Kanit très gras et penché, comme sur les affiches du complexe */
 h1, h2, h3, h4, .font-display {
-  font-family: 'Bricolage', system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+  font-family: 'Kanit', system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
 :focus-visible {
-  outline: 3px solid #0a76c4;
+  outline: 3px solid #1277f5;
   outline-offset: 3px;
 }
 
@@ -84,11 +94,11 @@ h1, h2, h3, h4, .font-display {
   background: #e2eaf2;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #1594e6, #0a76c4);
+  background: linear-gradient(180deg, #1277f5, #0a36c9);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #35b4fb, #1594e6);
+  background: linear-gradient(180deg, #3b96ff, #1277f5);
 }
 
 /* ============================
@@ -190,10 +200,9 @@ h1, h2, h3, h4, .font-display {
    PHOTOS EN TÊTE DE PAGE
    ============================ */
 .hero-name {
-  font-size: clamp(3.4rem, 14.2vw, 11.5rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
+  font-size: clamp(3.1rem, 9.4vw, 7.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.02;
 }
 
 /* ============================
@@ -202,12 +211,12 @@ h1, h2, h3, h4, .font-display {
    le texte qui monte, les lumières de boîte sur l'accueil.
    ============================ */
 .hero-stage {
-  @apply relative overflow-hidden rounded-xl h-[40svh] min-h-[260px] md:h-[52svh] md:max-h-[560px] bg-dark-100;
+  @apply relative overflow-hidden rounded-[28px] border-4 border-brand-700 h-[44svh] min-h-[300px] md:h-[60svh] md:max-h-[600px] bg-dark-100;
   animation: open-up 1.1s var(--ease) both;
 }
 @keyframes open-up {
-  from { clip-path: inset(0 0 100% 0 round 12px); }
-  to { clip-path: inset(0 0 0 0 round 12px); }
+  from { clip-path: inset(0 0 100% 0 round 28px); }
+  to { clip-path: inset(0 0 0 0 round 28px); }
 }
 .hero-slide {
   @apply absolute inset-0 w-full h-full object-cover;
@@ -236,7 +245,7 @@ h1, h2, h3, h4, .font-display {
 .hero-progress {
   position: absolute;
   inset: 0;
-  background: #0a76c4;
+  background: #0a36c9;
   transform-origin: left;
   animation: fill linear both;
 }
@@ -244,8 +253,10 @@ h1, h2, h3, h4, .font-display {
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hero-caption { animation: rise 0.6s var(--ease) backwards; }
 
-.hero-letter { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.12em 0.03em 0.06em; margin: -0.12em -0.03em -0.06em; }
+.hero-letter { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.2em 0.09em 0.1em; margin: -0.2em -0.09em -0.1em; }
 .hero-letter > span { display: inline-block; animation: letter 0.9s var(--ease) backwards; }
+@keyframes plate-in { from { opacity: 0; transform: translateY(40px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes plate-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes letter { from { transform: translateY(115%) rotate(8deg); } to { transform: none; } }
 
 .hero-rise { animation: rise 0.9s var(--ease) 0.15s backwards; }
@@ -316,17 +327,45 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
 @layer components {
   .btn-brand, .btn-outline-brand {
     @apply inline-flex items-center justify-center px-6 sm:px-7 py-3.5 min-h-[48px]
-           font-semibold rounded-lg transition-colors duration-200 active:scale-[0.98];
+           font-display text-lg rounded-full text-center transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97];
   }
   .btn-brand { @apply bg-sun-400 text-dark-950 hover:bg-sun-300; }
   .btn-outline-brand {
-    @apply border-2 border-brand-600 text-brand-700 hover:bg-brand-600 hover:text-white
-;
+    @apply border-[3px] border-brand-700 text-brand-700 hover:bg-brand-700 hover:text-white;
   }
 
-  .section-title { @apply font-display text-4xl md:text-5xl text-dark-900; }
+  .section-title { @apply font-display uppercase text-4xl md:text-5xl text-dark-900; }
+  .section-title span { @apply text-brand-500; }
+
+  /* Cadres et plaques des affiches */
+  .frame { @apply overflow-hidden rounded-[24px] border-4 border-brand-700; }
+  .panel { @apply rounded-[28px] border-4 border-brand-700 bg-white; }
+  .board { @apply rounded-[28px] border-4 border-brand-700 bg-white px-4 md:px-8; }
+  .board > * + * { @apply border-t-[3px] border-dotted border-brand-300; }
+  .card { @apply flex flex-col overflow-hidden rounded-[24px] border-4 border-brand-700 bg-white; }
+  .card-label {
+    @apply block px-3 py-2.5 text-center text-xl md:text-2xl font-display text-white;
+    background: linear-gradient(#0b2fb0, #050f4d);
+  }
+  .price-pill { @apply inline-block shrink-0 whitespace-nowrap rounded-full bg-sun-400 px-4 md:px-6 py-2 font-display text-base md:text-xl text-dark-900 transition-colors; }
+  .plate {
+    @apply relative mx-auto overflow-hidden rounded-[32px] md:rounded-[44px] border-4 border-white text-center text-white;
+    background: linear-gradient(#0b2fb0, #050f4d);
+    box-shadow: 0 0 0 4px #1277f5;
+    animation: plate-in 0.8s var(--ease) 0.25s backwards;
+  }
+  /* Reflet qui traverse la plaque une seule fois */
+  .plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 42%, rgba(31, 227, 255, 0.35) 50%, transparent 58%);
+    transform: translateX(-100%);
+    animation: plate-shine 1.4s ease-in-out 1.1s;
+  }
   .stay-option {
-    @apply flex items-start gap-3 rounded-lg border border-dark-300 p-4 cursor-pointer transition-colors
+    @apply flex items-start gap-3 rounded-2xl border-[3px] border-brand-200 p-4 cursor-pointer transition-colors
            hover:border-brand-500 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50;
   }
   .link-arrow { @apply inline-flex items-center gap-2 font-semibold text-brand-600 underline-offset-4 hover:underline; }
@@ -365,7 +404,7 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
   max-width: 95vw;
   max-height: 85vh;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 24px;
 }
 
 @media (max-width: 640px) {
@@ -381,8 +420,8 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
    ============================ */
 @layer components {
   .input-luxury {
-    @apply w-full px-4 py-3 rounded-lg outline-none transition-colors
-           bg-white border border-dark-300 text-dark-900 placeholder-dark-500
+    @apply w-full min-h-[54px] px-4 py-3 rounded-2xl outline-none transition-colors
+           bg-white border-2 border-brand-300 text-dark-900 placeholder-dark-500
            focus:border-brand-600 focus:ring-2 focus:ring-brand-500/40
 
 ;
@@ -434,9 +473,8 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
    ============================ */
 @layer components {
   .menu-tab {
-    @apply shrink-0 px-5 py-2.5 min-h-[44px] rounded-full font-medium transition-colors
-           text-dark-700 bg-dark-100 hover:bg-dark-200
-;
+    @apply shrink-0 px-5 py-2.5 min-h-[44px] rounded-full font-display text-lg transition-colors
+           text-brand-700 bg-brand-100 hover:bg-brand-200;
   }
   .menu-tab.active {
     @apply bg-brand-700 text-white;

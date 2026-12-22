@@ -42,13 +42,13 @@ export default function RoomDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Images */}
             <div className="animate-on-scroll from-left">
-              <div className="rounded-xl overflow-hidden mb-4 img-zoom">
+              <div className="frame mb-4 img-zoom">
                 <img src={room.images[activeImg]} alt={room.name} className="w-full aspect-[4/3] object-cover" />
               </div>
               {room.images.length > 1 && <div className="grid grid-cols-3 gap-3">
                 {room.images.map((img, i) => (
                   <button key={i} onClick={() => setActiveImg(i)}
-                    className={`rounded-xl overflow-hidden h-24 border-2 transition-all ${i === activeImg ? 'border-brand-500 shadow-lg shadow-brand-500/20' : 'border-transparent opacity-60 hover:opacity-100'}`}>
+                    className={`frame h-24 border-2 transition-all ${i === activeImg ? 'border-brand-500 shadow-lg shadow-brand-500/20' : 'border-transparent opacity-60 hover:opacity-100'}`}>
                     <img src={img} alt="" className="w-full h-full object-cover" />
                   </button>
                 ))}
@@ -57,10 +57,10 @@ export default function RoomDetailPage() {
 
             {/* Details */}
             <div className="animate-on-scroll from-right">
-              <h1 className="section-title mb-4">{room.name}</h1>
+              <h1 className="section-title mb-4">{room.name.split(' ')[0]} <span>{room.name.split(' ').slice(1).join(' ')}</span></h1>
 
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="font-display text-3xl font-bold text-brand-600">{nightFrom}</span>
+                <span className="price-pill">{nightFrom}</span>
               </div>
 
               <p className="text-dark-600 leading-relaxed mb-8">{room.description}</p>
@@ -74,7 +74,7 @@ export default function RoomDetailPage() {
                 <h3 className="font-display text-lg font-semibold text-dark-900 mb-4">Équipements</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {room.amenities.map(a => (
-                    <div key={a} className="flex items-center gap-2 text-sm text-dark-600">
+                    <div key={a} className="flex items-center gap-2 text-dark-600">
                       <Check className="w-4 h-4 text-brand-600 shrink-0" strokeWidth={2.25} />
                       <span>{a}</span>
                     </div>

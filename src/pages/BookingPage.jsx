@@ -18,8 +18,11 @@ export default function BookingPage() {
   const [params] = useSearchParams();
   const preselected = rooms.find(r => r.slug === params.get('chambre'))?.id ?? '';
   const firstStay = stays.find(s => s.id === params.get('formule'))?.id ?? '';
+  const today = new Date().toISOString().split('T')[0];
+  const dateParam = params.get('date') ?? '';
+  const firstDate = /^\d{4}-\d{2}-\d{2}$/.test(dateParam) && dateParam >= today ? dateParam : '';
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', stayId: firstStay, roomId: preselected, checkIn: '', checkOut: '', guests: 1, notes: ''
+    name: '', email: '', phone: '', stayId: firstStay, roomId: preselected, checkIn: firstDate, checkOut: '', guests: 1, notes: ''
   });
   const [submitted, setSubmitted] = useState(false);
 
@@ -79,7 +82,7 @@ export default function BookingPage() {
             Merci {form.name}. Votre demande est prête : appuyez sur « Envoyer » dans WhatsApp pour nous la transmettre.
           </p>
           {stay && (
-            <div className="border border-dark-200 rounded-xl p-6 max-w-sm mx-auto mb-8 text-left">
+            <div className="panel p-6 max-w-sm mx-auto mb-8 text-left">
               <p className="text-dark-900 font-semibold">{stay.name}</p>
               <p className="text-sm text-dark-600">{stay.perNight ? `${form.checkIn} → ${form.checkOut} (${nights} nuit${nights > 1 ? 's' : ''})` : form.checkIn}</p>
               <p className="text-brand-700 font-display text-xl mt-2">{gnf(total)}</p>
@@ -100,11 +103,11 @@ export default function BookingPage() {
   return (
     <main>
       {/* Hero */}
-      <PageHero image="/images/nabele/chambre-orange.jpg" title="Réservation" text="Remplissez le formulaire : votre demande part sur notre WhatsApp." />
+      <PageHero image="/images/nabele/chambre-orange.jpg" title="Votre" accent="réservation" text="Remplissez le formulaire : votre demande part sur notre WhatsApp." />
 
       {/* Form */}
       <section className="section-padding bg-white">
-        <div className="container-custom mx-auto max-w-4xl">
+        <div className="container-custom mx-auto max-w-6xl">
           <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Left — Form fields */}
             <div className="lg:col-span-2 space-y-6 animate-on-scroll">
@@ -179,15 +182,15 @@ export default function BookingPage() {
 
             {/* Right — Summary */}
             <div className="animate-on-scroll from-right">
-              <div className="sticky top-28 p-6 rounded-xl bg-white border border-dark-200">
+              <div className="sticky top-28 p-6 panel">
                 <h3 className="font-display text-lg font-semibold text-dark-900 mb-4">Récapitulatif</h3>
-                {selectedRoom && <img src={selectedRoom.image} alt={selectedRoom.name} className="w-full h-40 object-cover rounded-xl mb-4" />}
+                {selectedRoom && <img src={selectedRoom.image} alt={selectedRoom.name} className="w-full h-40 object-cover frame mb-4" />}
                 {stay ? (
                   <dl className="space-y-2 text-sm">
                     <div className="flex justify-between gap-4"><dt className="text-dark-600">Formule</dt><dd className="text-right font-medium text-dark-900">{stay.name}</dd></div>
                     {selectedRoom && <div className="flex justify-between gap-4"><dt className="text-dark-600">Chambre</dt><dd className="font-medium text-dark-900">{selectedRoom.name}</dd></div>}
                     {stay.perNight && <div className="flex justify-between gap-4"><dt className="text-dark-600">Nuits</dt><dd className="font-medium text-dark-900">{nights || 'Choisissez vos dates'}</dd></div>}
-                    <div className="flex justify-between items-baseline gap-4 border-t border-dark-200 pt-3">
+                    <div className="flex justify-between items-baseline gap-4 border-t-[3px] border-dotted border-brand-300 pt-3">
                       <dt className="font-semibold text-dark-900">Total</dt>
                       <dd key={total} className="total-pop font-display text-2xl text-brand-700">{total ? gnf(total) : `${gnf(stay.price)} / nuit`}</dd>
                     </div>

@@ -2,19 +2,22 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle, MapPin, Phone } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScroll';
-import { rooms } from '../data/rooms';
+import { rooms, gnf } from '../data/rooms';
 import { menuItems } from '../data/menuItems';
 import { site, whatsappLink } from '../data/site';
 import HeroSlides from '../components/HeroSlides';
 import DayTimeline from '../components/DayTimeline';
+import QuickBooking from '../components/QuickBooking';
+import StayPrices from '../components/StayPrices';
 import RoomCard from '../components/RoomCard';
 
 const dir = '/images/nabele';
 
-const places = [
-  { to: '/lounge', title: 'La boîte américaine', text: 'Piste, bar et salons privés', img: 'club-salle', cls: 'md:col-span-7 md:row-span-2 min-h-[350px] md:min-h-[620px]' },
-  { to: '/piscine', title: 'La piscine', text: 'De jour comme de nuit', img: 'piscine-vue-ensemble', cls: 'md:col-span-5 min-h-[290px]', pos: 'center 65%' },
-  { to: '/restaurant', title: 'Le restaurant', text: 'Poisson braisé, poulet, shawarma', img: 'poisson-braise', cls: 'md:col-span-5 min-h-[290px]' },
+const services = [
+  { to: '/chambres', title: 'Hôtel', img: 'chambre-orange' },
+  { to: '/restaurant', title: 'Restaurant', img: 'poisson-braise' },
+  { to: '/piscine', title: 'Piscine', img: 'piscine-vue-ensemble', pos: 'center 65%' },
+  { to: '/lounge', title: 'Boîte', img: 'club-salle' },
 ];
 
 const salons = [
@@ -37,132 +40,120 @@ export default function HomePage() {
   return (
     <main>
       {/* Accueil */}
-      <section id="hero" className="bg-white pt-20 px-4 md:px-8">
+      <section id="hero" className="bg-white pt-24 px-4 md:px-8">
         <div className="container-custom">
           <HeroSlides />
-          <h1 className="font-display text-dark-900 mt-6 md:mt-8">
-            <span className="block text-xl md:text-2xl font-medium text-brand-600">Complexe</span>
-            <span className="block hero-name" aria-label="Nabélé Plus">
-              {[...'Nabélé\u00a0Plus'].map((c, i) => (
-                <span key={i} className="hero-letter" aria-hidden="true"><span style={{ animationDelay: `${250 + i * 55}ms` }}>{c}</span></span>
-              ))}
-            </span>
-          </h1>
-          <div className="hero-rise mt-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-7">
-            <p className="text-lg md:text-xl text-dark-600 max-w-xl">
-              Un hôtel, un restaurant, une piscine et une boîte américaine réunis en un seul lieu.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link to="/reservation" className="btn-brand gap-2">Réserver <ArrowRight className="w-5 h-5" strokeWidth={2} /></Link>
-              <a href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-outline-brand gap-2">
-                <MessageCircle className="w-5 h-5" strokeWidth={2} /> Écrire sur WhatsApp
-              </a>
-            </div>
+          <div className="plate w-[94%] max-w-4xl -mt-14 md:-mt-24 px-4 pt-5 pb-7 md:pb-9">
+            <h1 className="font-display uppercase">
+              <span className="block mb-1 md:mb-4 text-xl md:text-3xl">Complexe</span>
+              <span className="block hero-name" aria-label="Nabélé Plus">
+                {['Nabélé', 'Plus'].map((word, w) => (
+                  <span key={word} className={`inline-block whitespace-nowrap ${w ? 'text-glow' : 'mr-[0.22em]'}`} aria-hidden="true">
+                    {[...word].map((c, i) => (
+                      <span key={i} className="hero-letter"><span style={{ animationDelay: `${450 + (w * 6 + i) * 55}ms` }}>{c}</span></span>
+                    ))}
+                  </span>
+                ))}
+              </span>
+            </h1>
+            <p className="mt-2 mb-6 text-lg md:text-xl">Hôtel, restaurant, piscine et boîte américaine</p>
+            <a href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2">
+              <MessageCircle className="w-5 h-5" strokeWidth={2.5} /> Écrire sur WhatsApp
+            </a>
           </div>
+          <QuickBooking />
         </div>
       </section>
 
-      {/* Les lieux */}
+      {/* Services */}
       <section className="section-padding bg-white">
         <div className="container-custom">
-          <h2 className="section-title animate-on-scroll">Choisissez votre moment</h2>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-4 gap-y-8 mt-8 md:mt-12">
-            {places.map((p) => (
-              <Link key={p.to} to={p.to} className={`group flex flex-col ${p.cls}`}>
-                <span className="curtain relative block flex-1 overflow-hidden rounded-xl img-zoom">
-                  <img src={`${dir}/${p.img}.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: p.pos }} loading="lazy" />
+          <h2 className="section-title text-center animate-on-scroll">Nos <span>services</span></h2>
+          <div className="stagger grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mt-8 md:mt-10">
+            {services.map((p) => (
+              <Link key={p.to} to={p.to} className="card animate-on-scroll group">
+                <span className="curtain img-zoom block overflow-hidden aspect-[5/4]">
+                  <img src={`${dir}/${p.img}.jpg`} alt="" className="w-full h-full object-cover" style={{ objectPosition: p.pos }} loading="lazy" />
                 </span>
-                <span className="block mt-3 font-display text-2xl text-dark-900 group-hover:text-brand-600 transition-colors">{p.title}</span>
-                <span className="block text-dark-600">{p.text}</span>
+                <span className="card-label">{p.title}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* La journée */}
-      <section className="section-padding bg-white">
-        <div className="container-custom grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <div className="lg:col-span-4">
-            <h2 className="section-title animate-on-scroll">De 10h du matin à 4h du matin</h2>
-            <p className="mt-4 text-dark-600">
-              Baignade l'après-midi, dîner au restaurant, puis bain de nuit sous les lumières.
-            </p>
-            <Link to="/piscine" className="link-arrow mt-6">Voir les tarifs de la piscine <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
+      {/* Chambres */}
+      <section className="section-padding bg-white !pt-0">
+        <div className="container-custom">
+          <h2 className="section-title text-center animate-on-scroll">Nos <span>chambres</span></h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8 md:mt-10">
+            {rooms.map((room) => <RoomCard key={room.id} room={room} />)}
           </div>
-          <div className="lg:col-span-8"><DayTimeline /></div>
+          <div className="mt-8 md:mt-10"><StayPrices /></div>
         </div>
       </section>
 
-      {/* Chambres */}
-      <section className="section-padding bg-white">
+      {/* La journée */}
+      <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
-            <h2 className="section-title animate-on-scroll">Des chambres hautes en couleur</h2>
-            <Link to="/chambres" className="link-arrow">Voir les chambres <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6">
-            {rooms.map((room) => <RoomCard key={room.id} room={room} />)}
-          </div>
+          <h2 className="section-title text-center animate-on-scroll">De 10h du matin <span>à 4h du matin</span></h2>
+          <div className="panel mt-8 md:mt-10 p-5 md:p-10"><DayTimeline /></div>
+          <p className="mt-6 text-center"><Link to="/piscine" className="link-arrow">Voir les tarifs de la piscine <ArrowRight className="w-4 h-4" strokeWidth={2.5} /></Link></p>
         </div>
       </section>
 
       {/* Salons */}
-      <section className="py-12 md:py-20 bg-white overflow-hidden">
-        <div className="container-custom px-4 md:px-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="section-title animate-on-scroll">Un salon pour chaque soirée</h2>
-            <p className="mt-3 text-dark-600 max-w-lg">Des espaces capitonnés, chacun avec sa couleur et ses lumières.</p>
-          </div>
-          <Link to="/lounge" className="link-arrow">Voir la boîte et les salons <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
-        </div>
-        <ul className="snap-row animate-on-scroll mt-8 md:mt-12" tabIndex={0} aria-label="Photos des salons">
+      <section className="pb-12 md:pb-24 bg-white overflow-hidden">
+        <h2 className="section-title text-center px-4 animate-on-scroll">Nos <span>salons</span></h2>
+        <ul className="snap-row animate-on-scroll mt-8 md:mt-10" tabIndex={0} aria-label="Photos des salons">
           {salons.map(([file, label]) => (
-            <li key={file} className="snap-start shrink-0 w-[78vw] sm:w-[420px]">
-              <img src={`${dir}/${file}.jpg`} alt={label} className="w-full aspect-[4/3] object-cover rounded-xl" loading="lazy" />
-              <p className="mt-3 text-dark-900 font-medium">{label}</p>
+            <li key={file} className="card snap-start shrink-0 w-[78vw] sm:w-[400px]">
+              <img src={`${dir}/${file}.jpg`} alt="" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+              <p className="card-label">{label}</p>
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-center"><Link to="/lounge" className="link-arrow">Voir la boîte et les salons <ArrowRight className="w-4 h-4" strokeWidth={2.5} /></Link></p>
       </section>
 
       {/* Restaurant */}
-      <section className="section-padding bg-white">
-        <div className="container-custom grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-          <div className="animate-on-scroll grid grid-cols-2 gap-3 md:gap-4">
-            <img src={`${dir}/poulet.jpg`} alt="Poulet et attiéké" className="col-span-2 w-full aspect-[2/1] object-cover rounded-xl" loading="lazy" />
-            <img src={`${dir}/poisson-braise.jpg`} alt="Poisson braisé et frites" className="w-full aspect-square object-cover rounded-xl" loading="lazy" />
-            <img src={`${dir}/shawarma.jpg`} alt="Shawarma" className="w-full aspect-square object-cover rounded-xl" loading="lazy" />
-          </div>
-          <div>
-            <h2 className="section-title animate-on-scroll">À table jusqu'à 4h du matin</h2>
-            <ul className="stagger mt-8 divide-y divide-dark-200">
-              {dishes.map((d) => (
-                <li key={d.id} className="animate-on-scroll flex items-baseline justify-between gap-6 py-4">
-                  <span className="font-display text-xl text-dark-900">{d.name}</span>
-                  <span className="shrink-0 tabular-nums text-dark-700">
-                    {d.prices && <span className="text-sm">dès </span>}{d.price.toLocaleString('fr-FR')} GNF
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <Link to="/restaurant" className="btn-outline-brand mt-8 gap-2">Voir toute la carte <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
+      <section className="section-padding bg-white !pt-0">
+        <div className="container-custom">
+          <h2 className="section-title text-center animate-on-scroll">Notre <span>restaurant</span></h2>
+          <div className="mt-8 md:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-8 items-center">
+            <div className="animate-on-scroll grid grid-cols-2 gap-3 md:gap-4">
+              <img src={`${dir}/poulet.jpg`} alt="Poulet et attiéké" className="col-span-2 w-full aspect-[2/1] object-cover frame" loading="lazy" />
+              <img src={`${dir}/poisson-braise.jpg`} alt="Poisson braisé et frites" className="w-full aspect-square object-cover frame" loading="lazy" />
+              <img src={`${dir}/shawarma.jpg`} alt="Shawarma" className="w-full aspect-square object-cover frame" loading="lazy" />
+            </div>
+            <div className="text-center">
+              <ul className="board stagger text-left">
+                {dishes.map((d) => (
+                  <li key={d.id} className="animate-on-scroll flex items-center justify-between gap-4 py-4 md:py-5">
+                    <span className="font-display text-xl md:text-2xl text-dark-900">{d.name}</span>
+                    <span className="price-pill">{d.prices && "Dès "}{gnf(d.price)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-dark-600">Ouvert tous les jours, de 12h à 4h du matin.</p>
+              <Link to="/restaurant" className="btn-outline-brand mt-4">Voir toute la carte</Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Venir */}
-      <section className="section-padding bg-white">
-        <div className="container-custom grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-          <div className="curtain lg:order-2 rounded-xl overflow-hidden aspect-[5/4]"><img src={`${dir}/entree.jpg`} alt="Entrée du Complexe Nabélé Plus avec son enseigne lumineuse" className="w-full h-full object-cover object-[center_35%]" loading="lazy" /></div>
-          <div>
-            <h2 className="section-title animate-on-scroll">On vous attend à l'entrée</h2>
-            <div className="mt-6 space-y-3 text-lg text-dark-700">
-              <p className="flex items-center gap-3"><MapPin className="w-5 h-5 text-brand-600 shrink-0" strokeWidth={1.75} /> {site.address}</p>
-              <p className="flex items-center gap-3"><Phone className="w-5 h-5 text-brand-600 shrink-0" strokeWidth={1.75} /> <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:underline">{site.phone}</a></p>
-              <p className="flex items-center gap-3"><MessageCircle className="w-5 h-5 text-brand-600 shrink-0" strokeWidth={1.75} /> <a href={whatsappLink('Bonjour !')} target="_blank" rel="noopener noreferrer" className="hover:underline">{site.whatsappDisplay}</a></p>
+      <section className="section-padding bg-white !pt-0">
+        <div className="container-custom">
+          <h2 className="section-title text-center animate-on-scroll">Venez <span>nous voir</span></h2>
+          <div className="mt-8 md:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-8 items-stretch">
+            <div className="curtain frame aspect-[5/4]"><img src={`${dir}/entree.jpg`} alt="Entrée du Complexe Nabélé Plus avec son enseigne lumineuse" className="w-full h-full object-cover object-[center_35%]" loading="lazy" /></div>
+            <div className="plate w-full flex flex-col items-center justify-center gap-5 px-5 py-10 text-lg md:text-xl">
+              <p className="flex items-center gap-3"><MapPin className="w-6 h-6 text-glow shrink-0" strokeWidth={2} /> {site.address}</p>
+              <p className="flex items-center gap-3"><Phone className="w-6 h-6 text-glow shrink-0" strokeWidth={2} /> <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:underline">{site.phone}</a></p>
+              <p className="flex items-center gap-3"><MessageCircle className="w-6 h-6 text-glow shrink-0" strokeWidth={2} /> <a href={whatsappLink('Bonjour !')} target="_blank" rel="noopener noreferrer" className="hover:underline">{site.whatsappDisplay}</a></p>
+              <Link to="/reservation" className="btn-brand mt-3">Réserver</Link>
             </div>
-            <Link to="/reservation" className="btn-brand mt-8 gap-2">Réserver <ArrowRight className="w-5 h-5" strokeWidth={2} /></Link>
           </div>
         </div>
       </section>

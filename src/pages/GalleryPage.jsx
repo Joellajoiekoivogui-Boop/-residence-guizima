@@ -31,11 +31,11 @@ export default function GalleryPage() {
 
   return (
     <main>
-      <PageHero image="/images/nabele/salon-lounge.jpg" title="La galerie" text="Le complexe en photos. Touchez une image pour l'agrandir." />
+      <PageHero image="/images/nabele/salon-lounge.jpg" title="La" accent="galerie" text="Le complexe en photos. Touchez une image pour l'agrandir." />
 
       <section className="section-padding bg-white">
         <div className="container-custom">
-          <div className="tab-row mb-8">
+          <div className="tab-row mb-8 md:justify-center">
             {galleryCategories.map((cat) => (
               <button key={cat.id} onClick={() => setFilter(cat.id)} aria-pressed={filter === cat.id}
                 className={`menu-tab ${filter === cat.id ? 'active' : ''}`}>
@@ -47,7 +47,7 @@ export default function GalleryPage() {
           <div key={filter} className="gallery-in columns-2 lg:columns-3 gap-3 md:gap-4">
             {images.map((img, i) => (
               <button key={img.id} onClick={() => setIndex(i)} aria-label={`Agrandir : ${img.alt}`}
-                className="block w-full mb-3 md:mb-4 rounded-xl overflow-hidden img-zoom break-inside-avoid">
+                className="block w-full mb-3 md:mb-4 frame img-zoom break-inside-avoid">
                 <img src={img.src} alt={img.alt} className="w-full h-auto" loading="lazy" />
               </button>
             ))}

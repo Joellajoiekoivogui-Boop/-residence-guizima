@@ -49,7 +49,7 @@ export default function Navbar({ onSubscribe }) {
                   <span className={`font-display text-[17px] sm:text-[20px] leading-none transition-colors truncate text-dark-900`}>
                     Nabélé Plus
                   </span>
-                  <span className={`order-first text-xs font-medium leading-none transition-colors text-brand-600`}>
+                  <span className={`order-first text-xs font-semibold leading-none transition-colors text-brand-600`}>
                     Complexe
                   </span>
                 </span>
@@ -57,14 +57,14 @@ export default function Navbar({ onSubscribe }) {
             </div>
 
             {/* Liens — zone centrale (centrée) */}
-            <div className="hidden lg:flex items-center gap-1 shrink-0">
+            <div className="hidden xl:flex items-center gap-1 shrink-0">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-3 py-2 rounded-full text-sm font-medium leading-none transition-colors duration-300 ${
+                  className={`px-3 py-2 rounded-full text-[15px] font-semibold leading-none transition-colors duration-300 ${
                     location.pathname === link.path
-                      ? 'text-brand-700 bg-brand-50'
+                      ? 'text-brand-700 bg-brand-100'
                       : 'text-dark-700 hover:text-brand-600'
                   }`}
                 >
@@ -81,7 +81,7 @@ export default function Navbar({ onSubscribe }) {
 
               <Link
                 to="/reservation"
-                className="hidden md:inline-flex items-center gap-1.5 btn-brand text-sm !px-5 !py-2.5 ml-1"
+                className="hidden md:inline-flex items-center gap-1.5 btn-brand !text-base !px-5 !py-2.5 ml-1"
               >
                 Réserver
                 <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -91,7 +91,7 @@ export default function Navbar({ onSubscribe }) {
               <button
                 id="mobile-menu-toggle"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors text-dark-900`}
+                className={`xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors text-dark-900`}
                 aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
                 aria-expanded={isMenuOpen}
               >
@@ -106,7 +106,7 @@ export default function Navbar({ onSubscribe }) {
 
       {/* Menu mobile — hors du header pour éviter le containing-block du backdrop-filter */}
       <div
-        className={`lg:hidden fixed left-0 right-0 z-40 bg-white transition-all duration-300 overflow-y-auto ${
+        className={`xl:hidden fixed left-0 right-0 z-40 bg-white transition-all duration-300 overflow-y-auto ${
           isMenuOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-4 pointer-events-none'
@@ -119,7 +119,7 @@ export default function Navbar({ onSubscribe }) {
             <Link
               key={link.path}
               to={link.path}
-              className={`px-4 py-3 rounded-lg font-display text-2xl transition-colors duration-200 ${
+              className={`px-4 py-3 rounded-full font-display text-2xl transition-colors duration-200 ${
                 location.pathname === link.path
                   ? 'text-brand-500 bg-brand-500/10'
                   : 'text-dark-700 hover:text-brand-500 hover:bg-brand-500/5 active:bg-brand-500/10'
@@ -146,7 +146,7 @@ export default function Navbar({ onSubscribe }) {
 
       {/* Fond du menu mobile */}
       <div
-        className={`lg:hidden fixed inset-0 z-30 bg-dark-950/50 transition-opacity duration-300 ${
+        className={`xl:hidden fixed inset-0 z-30 bg-dark-950/50 transition-opacity duration-300 ${
           isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         style={{ top: '80px' }}

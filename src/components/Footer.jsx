@@ -15,7 +15,7 @@ const services = [
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-dark-200 pt-16 pb-8">
+    <footer className="bg-white border-t-4 border-brand-700 pt-14 pb-8">
       <div className="container-custom mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
@@ -41,7 +41,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="font-display text-lg text-dark-900 mb-4">Navigation</h3>
+            <h3 className="font-display text-xl text-dark-900 mb-4">Navigation</h3>
             <ul className="space-y-2.5">
               {[
                 { to: '/', l: 'Accueil' },
@@ -54,7 +54,7 @@ export default function Footer() {
                 { to: '/contact', l: 'Contact' },
               ].map(({ to, l }) => (
                 <li key={to}>
-                  <Link to={to} className="text-dark-600 hover:text-brand-600 transition-colors text-sm">{l}</Link>
+                  <Link to={to} className="text-dark-600 hover:text-brand-600 transition-colors">{l}</Link>
                 </li>
               ))}
             </ul>
@@ -62,8 +62,8 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="font-display text-lg text-dark-900 mb-4">Services</h3>
-            <ul className="space-y-3 text-sm text-dark-600">
+            <h3 className="font-display text-xl text-dark-900 mb-4">Services</h3>
+            <ul className="space-y-3 text-dark-600">
               {services.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5">
                   <Icon className="w-4 h-4 text-brand-600 shrink-0" strokeWidth={1.75} />
@@ -75,8 +75,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-display text-lg text-dark-900 mb-4">Contact</h3>
-            <ul className="space-y-3 text-sm text-dark-600">
+            <h3 className="font-display text-xl text-dark-900 mb-4">Contact</h3>
+            <ul className="space-y-3 text-dark-600">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 mt-0.5 text-brand-600 shrink-0" strokeWidth={1.75} />
                 <span>{site.address}</span>

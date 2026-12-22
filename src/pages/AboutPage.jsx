@@ -8,7 +8,7 @@ export default function AboutPage() {
   return (
     <main>
       {/* Hero */}
-      <PageHero image="/images/nabele/piscine-vue-ensemble.jpg" title="À propos" text="Une maison Massagui et Fils." position="center 65%" />
+      <PageHero image="/images/nabele/piscine-vue-ensemble.jpg" title="À" accent="propos" text="Une maison Massagui et Fils." position="center 65%" />
 
       {/* Story */}
       <section className="section-padding bg-white">
@@ -16,7 +16,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="animate-on-scroll from-left">
               <h2 className="section-title mb-4">
-                Quatre envies, une seule adresse
+                Quatre envies, <span>une seule adresse</span>
               </h2>
               <p className="text-dark-600 leading-relaxed mb-4">
                 Le Complexe Nabélé Plus, de Massagui et Fils, réunit au même endroit un hôtel, un restaurant,
@@ -30,16 +30,16 @@ export default function AboutPage() {
             </div>
             <div className="animate-on-scroll from-right">
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-xl overflow-hidden h-64 img-zoom">
+                <div className="frame h-64 img-zoom">
                   <img src="/images/nabele/piscine-nuit.jpg" alt="Piscine de nuit" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
-                <div className="rounded-xl overflow-hidden h-64 mt-8 img-zoom">
+                <div className="frame h-64 mt-8 img-zoom">
                   <img src="/images/nabele/salon-vip.jpg" alt="Salon capitonné" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
-                <div className="rounded-xl overflow-hidden h-64 img-zoom">
+                <div className="frame h-64 img-zoom">
                   <img src="/images/nabele/club-piste.jpg" alt="Boîte américaine" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
-                <div className="rounded-xl overflow-hidden h-64 mt-8 img-zoom">
+                <div className="frame h-64 mt-8 img-zoom">
                   <img src="/images/nabele/terrasse-lounge.jpg" alt="Terrasse couverte" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
               </div>
@@ -50,13 +50,13 @@ export default function AboutPage() {
 
       {/* Repères */}
       <section className="bg-white px-4 md:px-8">
-        <dl className="container-custom grid grid-cols-1 sm:grid-cols-3 gap-8 border-y border-dark-200 py-10 md:py-12 sm:divide-x divide-dark-200">
+        <dl className="container-custom grid grid-cols-1 sm:grid-cols-3 gap-6 panel p-6 md:p-10 text-center">
           {[
             ["Restaurant", "12h à 4h, 7j/7"],
             ["WhatsApp", site.whatsappDisplay],
             ["Code marchand Mobile Money", site.merchantCode],
-          ].map(([label, value], i) => (
-            <div key={label} className={i ? 'sm:pl-8' : ''}>
+          ].map(([label, value]) => (
+            <div key={label} >
               <dt className="text-dark-600">{label}</dt>
               <dd className="font-display text-2xl md:text-3xl mt-1 text-dark-900">{value}</dd>
             </div>
@@ -67,18 +67,18 @@ export default function AboutPage() {
       {/* Values */}
       <section className="section-padding bg-white">
         <div className="container-custom mx-auto">
-          <div className="mb-8 md:mb-12 animate-on-scroll">
-            <h2 className="section-title">Ce qui nous définit</h2>
+          <div className="mb-8 md:mb-12 text-center animate-on-scroll">
+            <h2 className="section-title">Ce qui <span>nous définit</span></h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               { title: "Qualité", desc: "Fraîcheur, saveur et qualité, de la cuisine au service." },
               { title: "Hospitalité", desc: "Une équipe qui vous accueille et vous répond." },
               { title: "Authenticité", desc: "Une carte aux saveurs d'ici : poisson braisé, attiéké, foufou banane." },
             ].map((value, i) => (
-              <div key={i} className="animate-on-scroll" style={{ animationDelay: `${i * 150}ms` }}>
-                <h3 className="font-display text-xl font-semibold text-dark-900 mb-2">{value.title}</h3>
-                <p className="text-dark-600 ">{value.desc}</p>
+              <div key={i} className="card animate-on-scroll">
+                <h3 className="card-label">{value.title}</h3>
+                <p className="p-5 text-center text-dark-600">{value.desc}</p>
               </div>
             ))}
           </div>

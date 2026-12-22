@@ -38,7 +38,7 @@ export default function PoolPage() {
 
   return (
     <main>
-      <PageHero image="/images/nabele/piscine-facade.jpg" title="La piscine" text="Baignade en journée de 10h à 18h, bain de nuit de 19h à 1h." position="center 72%" />
+      <PageHero image="/images/nabele/piscine-facade.jpg" title="La" accent="piscine" text="Baignade en journée de 10h à 18h, bain de nuit de 19h à 1h." position="center 72%" />
 
       {/* Intro + images */}
       <section className="section-padding bg-white">
@@ -46,7 +46,7 @@ export default function PoolPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
             <div className="animate-on-scroll from-left">
               <h2 className="section-title mb-4">
-                Plongez, de jour comme de nuit
+                Plongez, <span>de jour comme de nuit</span>
               </h2>
               <p className="text-dark-600 leading-relaxed mb-6">
                 Au cœur du Complexe Nabélé Plus, la piscine s'illumine à la tombée de la nuit : bassin bleu profond,
@@ -55,13 +55,13 @@ export default function PoolPage() {
               <Link to="/reservation" className="btn-brand gap-2">Réserver un séjour <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
             </div>
             <div className="animate-on-scroll from-right grid grid-cols-2 gap-4">
-              <div className="rounded-xl overflow-hidden h-80 img-zoom col-span-2">
+              <div className="frame h-80 img-zoom col-span-2">
                 <img src="/images/nabele/piscine-vue-ensemble.jpg" alt="Vue d'ensemble de la piscine" className="w-full h-full object-cover object-[center_65%]" loading="lazy" />
               </div>
-              <div className="rounded-xl overflow-hidden h-48 img-zoom">
+              <div className="frame h-48 img-zoom">
                 <img src="/images/nabele/piscine-nuit.jpg" alt="Piscine de nuit" className="w-full h-full object-cover" loading="lazy" />
               </div>
-              <div className="rounded-xl overflow-hidden h-48 img-zoom">
+              <div className="frame h-48 img-zoom">
                 <img src="/images/nabele/piscine-reflets.jpg" alt="Détente piscine" className="w-full h-full object-cover" loading="lazy" />
               </div>
             </div>
@@ -70,15 +70,15 @@ export default function PoolPage() {
           <div className="grid lg:grid-cols-12 gap-14 lg:gap-20">
             <div className="lg:col-span-7">
               <h2 className="section-title">Tarifs</h2>
-              <ul className="stagger mt-6 divide-y divide-dark-200 border-y border-dark-200">
+              <ul className="board stagger mt-6">
                 {tarifs.map((t) => (
-                  <li key={t.label} className="animate-on-scroll flex items-center gap-4 py-5">
-                    <t.icon className="w-6 h-6 shrink-0 text-brand-600" strokeWidth={1.75} />
+                  <li key={t.label} className="animate-on-scroll flex items-center gap-3 sm:gap-4 py-4 md:py-5">
+                    <t.icon className="hidden sm:block w-7 h-7 shrink-0 text-brand-500" strokeWidth={2} />
                     <span className="flex-1">
                       <span className="block font-display text-xl text-dark-900">{t.label}</span>
                       <span className="text-dark-600">{t.hours}</span>
                     </span>
-                    <span className="shrink-0 font-display text-xl md:text-2xl tabular-nums text-dark-900">{t.price}</span>
+                    <span className="price-pill">{t.price}</span>
                   </li>
                 ))}
               </ul>
@@ -97,16 +97,16 @@ export default function PoolPage() {
           </div>
 
           <div className="mt-16 md:mt-24">
-            <h2 className="section-title animate-on-scroll">Quelle tenue pour la baignade&nbsp;?</h2>
-            <p className="mt-4 text-lg text-dark-600 max-w-2xl">Pour des raisons d'hygiène et de sécurité, seules les tenues adaptées à la baignade sont autorisées.</p>
-            <div className="mt-8 grid md:grid-cols-2 gap-x-16 gap-y-10">
+            <h2 className="section-title text-center animate-on-scroll">Quelle tenue <span>pour la baignade&nbsp;?</span></h2>
+            <p className="mt-4 text-lg text-dark-600 max-w-2xl mx-auto text-center">Pour des raisons d'hygiène et de sécurité, seules les tenues adaptées à la baignade sont autorisées.</p>
+            <div className="mt-8 grid md:grid-cols-2 gap-5">
               {[
-                { title: 'Autorisées', list: allowed, Icon: Check, tone: 'bg-forest-600' },
-                { title: 'Interdites', list: forbidden, Icon: X, tone: 'bg-red-600' },
-              ].map(({ title, list, Icon, tone }) => (
-                <div key={title}>
-                  <h3 className="font-display text-2xl text-dark-900">{title}</h3>
-                  <ul className="stagger mt-4 space-y-4">
+                { title: 'Autorisées', list: allowed, Icon: Check, tone: 'bg-forest-600', head: 'bg-forest-600', edge: '!border-forest-600' },
+                { title: 'Interdites', list: forbidden, Icon: X, tone: 'bg-red-600', head: 'bg-red-600', edge: '!border-red-600' },
+              ].map(({ title, list, Icon, tone, head, edge }) => (
+                <div key={title} className={`card ${edge}`}>
+                  <h3 className={`px-4 py-3 text-center font-display text-2xl text-white ${head}`}>{title}</h3>
+                  <ul className="stagger space-y-4 p-5 md:p-7">
                     {list.map((item) => (
                       <li key={item} className="animate-on-scroll flex items-start gap-3 text-dark-700">
                         <span className={`pop w-6 h-6 shrink-0 rounded-full text-white flex items-center justify-center ${tone}`}><Icon className="w-4 h-4" strokeWidth={3} /></span>

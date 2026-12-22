@@ -3,6 +3,7 @@ import { Info, MessageCircle } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { useScrollAnimation } from '../hooks/useScroll';
 import { site, whatsappLink } from '../data/site';
+import { gnf } from '../data/rooms';
 import { menuCategories, menuItems } from '../data/menuItems';
 
 export default function RestaurantPage() {
@@ -14,13 +15,13 @@ export default function RestaurantPage() {
   return (
     <main>
       {/* Hero */}
-      <PageHero image="/images/nabele/terrasse-lounge.jpg" title="Le restaurant" text="Ouvert tous les jours, de 12h à 4h du matin." />
+      <PageHero image="/images/nabele/terrasse-lounge.jpg" title="Le" accent="restaurant" text="Ouvert tous les jours, de 12h à 4h du matin." />
 
       {/* Intro */}
       <section className="section-padding bg-white">
-        <div className="container-custom grid lg:grid-cols-2 gap-4 lg:gap-20 items-start animate-on-scroll">
+        <div className="container-custom max-w-3xl text-center animate-on-scroll">
           <h2 className="section-title mb-4">
-            Poissons, poulets et grignotages
+            Poissons, poulets <span>et grignotages</span>
           </h2>
           <p className="text-dark-600 text-lg">
             Poisson braisé, poulet, shawarma ou foufou banane : retrouvez toute notre carte ci-dessous,
@@ -38,7 +39,7 @@ export default function RestaurantPage() {
               { src: "/images/nabele/poulet.jpg", alt: "Poulet et attiéké" },
               { src: "/images/nabele/shawarma.jpg", alt: "Shawarma" },
             ].map((img, i) => (
-              <div key={i} className="animate-on-scroll rounded-xl overflow-hidden h-32 sm:h-60 group" style={{ animationDelay: `${i * 80}ms` }}>
+              <div key={i} className="animate-on-scroll frame h-32 sm:h-60 group" style={{ animationDelay: `${i * 80}ms` }}>
                 <img src={img.src} alt={img.alt} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
               </div>
             ))}
@@ -50,7 +51,7 @@ export default function RestaurantPage() {
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom mx-auto">
 
-          <p className="mb-8 flex items-start gap-3 text-dark-700">
+          <p className="mb-8 max-w-3xl mx-auto flex items-start gap-3 text-dark-700">
             <Info className="w-5 h-5 mt-0.5 shrink-0 text-brand-600" strokeWidth={2} />
             <span>
               Consommation obligatoire, pas de remboursement après réservation.
@@ -59,7 +60,7 @@ export default function RestaurantPage() {
           </p>
 
           {/* Category tabs */}
-          <div className="tab-row mb-6">
+          <div className="tab-row mb-6 md:justify-center">
             {menuCategories.map(cat => (
               <button
                 key={cat.id}
@@ -72,15 +73,15 @@ export default function RestaurantPage() {
           </div>
 
           {/* Menu items */}
-          <div key={activeCategory} className="list-in max-w-4xl divide-y divide-dark-200 border-t border-dark-200">
+          <div key={activeCategory} className="list-in board">
             {filtered.map((item) => (
               <div
                 key={item.id}
-                className="flex items-start justify-between py-5"
+                className="flex items-center justify-between gap-4 py-4 md:py-5"
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-display text-lg font-semibold text-dark-900 group-hover:text-brand-500 transition-colors">
+                    <h3 className="font-display text-xl md:text-2xl text-dark-900">
                       {item.name}
                     </h3>
                   </div>
@@ -88,16 +89,12 @@ export default function RestaurantPage() {
                   {item.prices && (
                     <div className="flex flex-wrap gap-2 mt-3">
                       {item.prices.map(p => (
-                        <span key={p} className="text-xs px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-600 font-semibold">{p.toLocaleString('fr-FR')} GNF</span>
+                        <span key={p} className="text-xs px-2.5 py-1 rounded-full bg-brand-100 text-brand-700 font-semibold">{gnf(p)}</span>
                       ))}
                     </div>
                   )}
                 </div>
-                <div className="ml-4 text-right shrink-0">
-                  {item.prices && <span className="text-dark-500 text-xs block">à partir de</span>}
-                  <span className="font-display text-xl font-bold text-brand-600">{item.price.toLocaleString('fr-FR')}</span>
-                  <span className="text-dark-500 text-xs block">GNF</span>
-                </div>
+                <span className="price-pill">{item.prices && 'Dès '}{gnf(item.price)}</span>
               </div>
             ))}
           </div>
@@ -106,9 +103,9 @@ export default function RestaurantPage() {
 
       {/* Reservation CTA */}
       <section className="px-4 md:px-8 pb-16 md:pb-24 bg-white">
-        <div className="container-custom border-t border-dark-200 pt-10 md:pt-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <div><h2 className="section-title mb-3">Réservez votre table</h2>
-          <p className="text-dark-600 max-w-lg">
+        <div className="plate container-custom px-6 py-9 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
+          <div><h2 className="font-display uppercase text-3xl md:text-4xl mb-3">Réservez <span className="text-glow">votre table</span></h2>
+          <p className="max-w-lg text-lg">
             Réservez votre table dès maintenant par WhatsApp ou par téléphone.
           </p></div>
           <a href={whatsappLink('Bonjour, je souhaite réserver une table au Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer"

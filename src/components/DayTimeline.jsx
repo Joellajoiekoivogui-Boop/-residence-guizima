@@ -6,7 +6,7 @@ const START = 10;
 const END = 28;
 const TICKS = [10, 13, 16, 19, 22, 25, 28];
 const slots = [
-  { label: 'Piscine', from: 10, to: 18, hours: '10h à 18h', to_: '/piscine', bar: 'bg-brand-400' },
+  { label: 'Piscine', from: 10, to: 18, hours: '10h à 18h', to_: '/piscine', bar: 'bg-brand-500' },
   { label: 'Restaurant', from: 12, to: 28, hours: '12h à 4h', to_: '/restaurant', bar: 'bg-sun-400' },
   { label: 'Bain de nuit', from: 19, to: 25, hours: '19h à 1h', to_: '/piscine', bar: 'bg-gradient-to-r from-violet-400 to-fuchsia-500' },
 ];
@@ -47,7 +47,7 @@ export default function DayTimeline() {
                   <span className="text-sm text-dark-600">{s.hours}</span>
                 </span>
               </span>
-              <span className="block h-3 rounded-full bg-dark-100">
+              <span className="block h-4 rounded-full bg-brand-100">
                 <span className={`day-bar block h-full rounded-full ${s.bar} group-hover:brightness-95`} style={{ marginLeft: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%` }} />
               </span>
             </Link>
