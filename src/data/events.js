@@ -21,6 +21,16 @@
    Un événement passé disparaît tout seul le lendemain de son dernier jour. */
 export const events = [
   {
+    id: 'inauguration-nabele-plus',
+    type: 'Inauguration',
+    name: 'Complexe Nabélé Plus',
+    date: '2026-12-31',
+    time: '16:00',
+    place: 'Kassogna Chinoiya Carrefour',
+    description: "Une nouvelle ère, un espace d'excellence pour tous\u00a0!\n\nVenez découvrir le Complexe Nabélé Plus\u00a0: hôtellerie, restaurant et prestations de services divers. Présenté par DJ Souza et DJ Baya. Réservé aux 18\u00a0ans et plus.",
+    poster: '/images/evenements/inauguration-nabele-plus.jpg',
+  },
+  {
     id: 'formation-skills-ia',
     type: 'Formation',
     name: 'Création de skills IA',
