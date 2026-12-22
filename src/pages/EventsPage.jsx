@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CalendarPlus, MessageCircle, X } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import EventCard from '../components/EventCard';
 import { eventTypes, upcomingEvents } from '../data/events';
@@ -12,10 +12,16 @@ const today = () => new Date().toISOString().split('T')[0];
 export default function EventsPage() {
   const [form, setForm] = useState(empty);
   const [sent, setSent] = useState('');
+  const [asking, setAsking] = useState(false);
+  const formRef = useRef(null);
   const events = upcomingEvents();
   useEffect(() => {
     document.title = `Événements à venir — ${site.name}`;
   }, []);
+  // Le formulaire s'ouvre sous le bouton : on l'amène à l'écran.
+  useEffect(() => {
+    if (asking) formRef.current?.scrollIntoView({ block: 'start' });
+  }, [asking]);
   const field = (key) => ({ value: form[key], onChange: (e) => setForm((f) => ({ ...f, [key]: e.target.value })) });
 
   const submit = (e) => {
@@ -62,7 +68,15 @@ export default function EventsPage() {
             Envoyez-nous votre demande sur WhatsApp. Nous préparons l'affiche, puis nous la publions sur ce site et sur notre page Facebook.
           </p>
 
-          {sent ? (
+          {!asking && (
+            <div className="mt-6 text-center">
+              <button type="button" onClick={() => setAsking(true)} aria-expanded="false" className="btn-brand gap-2">
+                <CalendarPlus className="w-5 h-5" strokeWidth={2.5} /> Demander un événement
+              </button>
+            </div>
+          )}
+
+          {asking && (sent ? (
             <div className="panel mt-8 p-6 md:p-10 text-center">
               <h3 className="font-display text-2xl md:text-3xl text-dark-900">Dernière étape dans WhatsApp</h3>
               <p className="mt-3 mb-6 text-lg text-dark-600">Appuyez sur « Envoyer » dans WhatsApp, puis joignez vos photos pour l'affiche.</p>
@@ -72,7 +86,13 @@ export default function EventsPage() {
               </div>
             </div>
           ) : (
-            <form onSubmit={submit} className="panel mt-8 p-5 md:p-10 space-y-5">
+            <form ref={formRef} onSubmit={submit} className="hero-rise panel mt-8 scroll-mt-28 p-5 md:p-10 space-y-5">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="font-display text-2xl md:text-3xl text-dark-900">Votre demande</h3>
+                <button type="button" onClick={() => setAsking(false)} aria-label="Fermer le formulaire" className="flex w-11 h-11 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700 hover:bg-brand-200">
+                  <X className="w-6 h-6" strokeWidth={2.5} />
+                </button>
+              </div>
               <fieldset>
                 <legend className="mb-2 font-semibold text-dark-900">Type d'événement</legend>
                 <div className="flex flex-wrap gap-2">
@@ -96,7 +116,7 @@ export default function EventsPage() {
               </div>
               <button type="submit" className="btn-brand w-full gap-2"><MessageCircle className="w-5 h-5" strokeWidth={2.5} /> Réserver sur WhatsApp</button>
             </form>
-          )}
+          ))}
         </div>
       </section>
     </main>

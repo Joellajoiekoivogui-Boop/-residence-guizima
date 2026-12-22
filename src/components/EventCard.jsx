@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MapPin, Share2 } from 'lucide-react';
+import { ChevronDown, MapPin, Share2 } from 'lucide-react';
 import { daysLeft } from '../data/events';
 import { site } from '../data/site';
 import { dateParts, dateText, drawPoster, formatTime, posterText } from '../lib/poster';
@@ -76,8 +76,7 @@ export default function EventCard({ event }) {
         <p className="flex items-start gap-2 text-lg font-semibold text-dark-900">
           <MapPin className="w-6 h-6 shrink-0 text-brand-500" strokeWidth={2.5} aria-hidden="true" /> {event.place ?? site.address}
         </p>
-        <p className="text-lg text-dark-700 whitespace-pre-line">{event.description}</p>
-        {event.organizer && <p className="text-dark-600">Organisation : {event.organizer}</p>}
+        <Description event={event} />
         <button type="button" onClick={share} disabled={!file} className="btn-brand gap-2 disabled:opacity-60">
           <Share2 className="w-5 h-5" strokeWidth={2.5} /> Partager l'affiche
         </button>
@@ -107,6 +106,30 @@ function Countdown({ event }) {
         </>
       )}
     </header>
+  );
+}
+
+/* Début de la description, puis le texte complet avec « Voir plus ». */
+function Description({ event }) {
+  const [open, setOpen] = useState(false);
+  const flat = event.description.replace(/\s*\n+\s*/g, ' ');
+  // Une première phrase courte se suffit ; sinon on coupe entre deux mots.
+  const sentence = flat.match(/^.{20,80}?[.!?](?=\s)/)?.[0];
+  const short = flat.length > 80 ? sentence ?? `${flat.slice(0, 70).replace(/[\s,;:.]+\S*$/, '')}…` : flat;
+  const hasMore = short !== flat || Boolean(event.organizer);
+
+  return (
+    <div className="text-lg text-dark-700">
+      <p className="whitespace-pre-line">{open ? event.description : short}</p>
+      {open && event.organizer && <p className="mt-3 text-base text-dark-600">Organisation : {event.organizer}</p>}
+      {hasMore && (
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+          className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-900">
+          {open ? 'Voir moins' : 'Voir plus'}
+          <ChevronDown className={`w-5 h-5 transition-transform ${open ? 'rotate-180' : ''}`} strokeWidth={2.5} aria-hidden="true" />
+        </button>
+      )}
+    </div>
   );
 }
 
