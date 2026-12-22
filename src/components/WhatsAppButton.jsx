@@ -1,13 +1,19 @@
 import { whatsappLink } from '../data/site';
+import { useScrollPosition } from '../hooks/useScroll';
 
 export default function WhatsAppButton() {
+  const { scrollY } = useScrollPosition();
+  const visible = scrollY > 200;
+
   return (
     <a
       id="whatsapp-button"
-      href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabele Plus.')}
+      href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabélé Plus.')}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:scale-110 hover:shadow-xl hover:shadow-[#25D366]/40 transition-all duration-300 pulse-dot"
+      tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible}
+      className={`${visible ? '' : 'opacity-0 pointer-events-none'} fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:scale-110 hover:shadow-xl hover:shadow-[#25D366]/40 transition-all duration-300 pulse-dot`}
       aria-label="Contacter sur WhatsApp"
     >
       <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">

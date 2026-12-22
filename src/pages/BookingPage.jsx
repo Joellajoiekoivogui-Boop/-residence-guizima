@@ -1,13 +1,17 @@
 import { useState } from 'react';
-import { PartyPopper, Check } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { MessageCircle, Check } from 'lucide-react';
+import PageHero from '../components/PageHero';
 import { useScrollAnimation } from '../hooks/useScroll';
 import { whatsappLink } from '../data/site';
 import { rooms, formatPrice } from '../data/rooms';
 
 export default function BookingPage() {
   useScrollAnimation();
+  const [params] = useSearchParams();
+  const preselected = rooms.find(r => r.slug === params.get('chambre'))?.id ?? '';
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', roomId: '', checkIn: '', checkOut: '', guests: 1, notes: ''
+    name: '', email: '', phone: '', roomId: preselected, checkIn: '', checkOut: '', guests: 1, notes: ''
   });
   const [submitted, setSubmitted] = useState(false);
 
@@ -31,7 +35,7 @@ export default function BookingPage() {
     const totalStr = selectedRoom?.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer';
 
     const message =
-      `🏨 *Nouvelle Réservation — Complexe Nabele Plus*\n\n` +
+      `🏨 *Nouvelle Réservation — Complexe Nabélé Plus*\n\n` +
       `👤 *Nom :* ${form.name}\n` +
       `📧 *Email :* ${form.email}\n` +
       `📞 *Téléphone :* ${form.phone}\n` +
@@ -43,40 +47,39 @@ export default function BookingPage() {
       `💰 *Total estimé :* ${totalStr}\n` +
       (form.notes ? `📝 *Notes :* ${form.notes}\n` : '');
 
-    window.open(
-      whatsappLink(message),
-      '_blank'
-    );
-
-    setSubmitted(true);
+    const url = whatsappLink(message);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setSubmitted(url);
   };
 
   const update = (key, val) => setForm(prev => ({ ...prev, [key]: val }));
 
   if (submitted) {
     return (
-      <main className="pt-20 min-h-screen flex items-center justify-center bg-white dark:bg-dark-950">
-        <div className="text-center px-4 animate-on-scroll">
+      <main className="pt-28 pb-16 min-h-screen flex items-center justify-center bg-white dark:bg-dark-950">
+        <div className="text-center px-4">
           <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-brand-500/15 flex items-center justify-center">
-            <PartyPopper className="w-10 h-10 text-brand-500" strokeWidth={1.5} />
+            <MessageCircle className="w-10 h-10 text-brand-600 dark:text-brand-400" strokeWidth={1.5} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl font-bold text-dark-900 dark:text-white mb-4">
-            Réservation Envoyée !
+          <h1 className="section-title mb-4">
+            Dernière étape dans WhatsApp
           </h1>
-          <p className="text-dark-500 dark:text-dark-400 max-w-md mx-auto mb-4">
-            Merci <strong className="text-brand-500">{form.name}</strong> ! Votre demande de réservation a été envoyée avec succès.
+          <p className="text-dark-600 dark:text-dark-300 max-w-md mx-auto mb-4">
+            Merci {form.name}. Votre demande est prête : appuyez sur « Envoyer » dans WhatsApp pour nous la transmettre.
           </p>
           {selectedRoom && (
-            <div className="bg-dark-50 dark:bg-dark-900 rounded-2xl p-6 max-w-sm mx-auto mb-8 text-left">
-              <p className="text-sm text-dark-400 mb-2">Récapitulatif :</p>
+            <div className="bg-dark-50 dark:bg-dark-900 rounded-xl p-6 max-w-sm mx-auto mb-8 text-left">
+              <p className="text-sm text-dark-500 dark:text-dark-300 mb-2">Récapitulatif :</p>
               <p className="text-dark-900 dark:text-white font-semibold">{selectedRoom.name}</p>
               <p className="text-sm text-dark-500">{form.checkIn} → {form.checkOut} ({nights} nuit{nights > 1 ? 's' : ''})</p>
-              <p className="text-brand-500 font-display text-xl font-bold mt-2">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</p>
+              <p className="text-brand-600 dark:text-brand-400 font-display text-xl font-bold mt-2">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</p>
             </div>
           )}
-          <p className="text-dark-400 text-sm mb-6">
-            Nous vous contacterons par email ou téléphone pour confirmer votre réservation.
+          <p className="text-dark-500 dark:text-dark-300 text-sm mb-6">
+            La réservation est confirmée quand nous vous répondons.
           </p>
+          <a href={submitted} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2 mb-4">Ouvrir WhatsApp</a>
+          <br />
           <button onClick={() => { setSubmitted(false); setForm({ name: '', email: '', phone: '', roomId: '', checkIn: '', checkOut: '', guests: 1, notes: '' }); }}
             className="btn-outline-brand">Nouvelle réservation</button>
         </div>
@@ -87,15 +90,7 @@ export default function BookingPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="relative h-[40vh] min-h-[350px] flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/nabele/piscine-facade.jpg')" }} />
-        <div className="absolute inset-0 bg-dark-950/60" />
-        <div className="relative z-10 text-center px-4">
-          <p className="text-brand-400 uppercase tracking-[0.3em] text-sm mb-3">Votre Séjour</p>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white">Réservation</h1>
-          <div className="branden-line mt-4" />
-        </div>
-      </section>
+      <PageHero image="/images/nabele/chambre-orange.jpg" title="Réservation" text="Remplissez le formulaire : votre demande part sur notre WhatsApp." />
 
       {/* Form */}
       <section className="section-padding bg-white dark:bg-dark-950">
@@ -152,19 +147,19 @@ export default function BookingPage() {
 
               <button type="submit" className="btn-brand w-full gap-2 text-lg py-4">
                 <Check className="w-5 h-5" strokeWidth={2.25} />
-                Confirmer la réservation
+                Envoyer sur WhatsApp
               </button>
             </div>
 
             {/* Right — Summary */}
             <div className="animate-on-scroll from-right">
-              <div className="sticky top-28 p-6 rounded-2xl bg-dark-50 dark:bg-dark-900 border border-dark-200 dark:border-dark-700">
+              <div className="sticky top-28 p-6 rounded-xl bg-dark-50 dark:bg-dark-900 border border-dark-200 dark:border-dark-700">
                 <h3 className="font-display text-lg font-semibold text-dark-900 dark:text-white mb-4">Récapitulatif</h3>
                 {selectedRoom ? (
                   <>
                     <img src={selectedRoom.image} alt={selectedRoom.name} className="w-full h-40 object-cover rounded-xl mb-4" />
                     <p className="font-semibold text-dark-900 dark:text-white">{selectedRoom.name}</p>
-                    <p className="text-sm text-dark-400 mb-4">{formatPrice(selectedRoom)}</p>
+                    <p className="text-sm text-dark-500 dark:text-dark-300 mb-4">{formatPrice(selectedRoom)}</p>
                     <div className="border-t border-dark-200 dark:border-dark-700 pt-4 space-y-2">
                       <div className="flex justify-between text-sm">
                         <span className="text-dark-500">Nuits</span>
@@ -176,12 +171,12 @@ export default function BookingPage() {
                       </div>
                       <div className="border-t border-dark-200 dark:border-dark-700 pt-3 flex justify-between">
                         <span className="font-semibold text-dark-900 dark:text-white">Total</span>
-                        <span className="font-display text-xl font-bold text-brand-500">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</span>
+                        <span className="font-display text-xl font-bold text-brand-600 dark:text-brand-400">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</span>
                       </div>
                     </div>
                   </>
                 ) : (
-                  <p className="text-dark-400 text-sm">Sélectionnez une chambre pour voir le récapitulatif.</p>
+                  <p className="text-dark-500 dark:text-dark-300 text-sm">Sélectionnez une chambre pour voir le récapitulatif.</p>
                 )}
               </div>
             </div>

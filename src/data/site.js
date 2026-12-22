@@ -3,7 +3,7 @@
    Une valeur vide ('') masque l'élément correspondant du site.
    ========================================================== */
 export const site = {
-  name: 'Complexe Nabele Plus',
+  name: 'Complexe Nabélé Plus',
   company: 'Massagui et Fils',
 
   // Email et adresse À CONFIRMER : repris de l'ancien site.

@@ -1,9 +1,22 @@
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/bricolage.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ============================
-   COMPLEXE NABELE PLUS — DESIGN SYSTEM
+   COMPLEXE NABÉLÉ PLUS — DESIGN SYSTEM
    ============================ */
 
 :root {
@@ -34,7 +47,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Figtree', system-ui, sans-serif;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -46,18 +59,18 @@ body {
   line-height: 1.65;
 }
 
-/* Titres — Cormorant Garamond, serif éditorial élégant et contrasté */
-h1, h2, h3, h4, h5, h6, .font-display {
-  font-family: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
-  font-optical-sizing: auto;
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  line-height: 1.15;
+/* Titres : Bricolage Grotesque, large et franche comme une enseigne */
+h1, h2, h3, h4, .font-display {
+  font-family: 'Bricolage', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-/* Cormorant Garamond a un œil plus petit : on renforce le rendu en gras */
-h1, h2, .font-display {
-  font-weight: 700;
+:focus-visible {
+  outline: 3px solid #ffbe2e;
+  outline-offset: 3px;
 }
 
 /* ============================
@@ -67,7 +80,7 @@ h1, h2, .font-display {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #0d1d30;
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #1594e6, #0a76c4);
@@ -173,47 +186,25 @@ h1, h2, .font-display {
 }
 
 /* ============================
-   PARALLAX HERO
+   PHOTOS EN TÊTE DE PAGE
    ============================ */
-.hero-parallax {
-  background-attachment: fixed;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+.hero-shade {
+  background:
+    linear-gradient(to top, rgba(7,18,31,0.94) 0%, rgba(7,18,31,0.62) 32%, rgba(7,18,31,0.08) 68%),
+    linear-gradient(to bottom, rgba(7,18,31,0.6) 0%, transparent 22%);
 }
-
-@media (max-width: 768px) {
-  .hero-parallax {
-    background-attachment: scroll;
-  }
+.hero-name {
+  font-size: clamp(3.4rem, 14.2vw, 11.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
-
-/* ============================
-   GRADIENT OVERLAYS
-   ============================ */
-.overlay-gradient-bottom {
-  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);
+.hero-drift {
+  animation: drift 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
 }
-
-.overlay-gradient-full {
-  background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.5) 100%);
-}
-
-/* ============================
-   GOLDEN SEPARATOR
-   ============================ */
-.branden-line {
-  width: 80px;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #1594e6, transparent);
-  margin: 1rem auto;
-}
-
-.branden-line-left {
-  width: 80px;
-  height: 3px;
-  background: linear-gradient(90deg, #1594e6, transparent);
-  margin: 1rem 0;
+@keyframes drift {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
 }
 
 /* ============================
@@ -226,7 +217,7 @@ h1, h2, .font-display {
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .img-zoom:hover img {
-  transform: scale(1.1);
+  transform: scale(1.04);
 }
 
 /* ============================
@@ -235,23 +226,40 @@ h1, h2, .font-display {
    Défini dans @layer components pour que les utilitaires Tailwind
    (hidden, w-full, variantes responsives…) puissent les surcharger. */
 @layer components {
-  .btn-brand {
-    @apply inline-flex items-center justify-center px-6 sm:px-8 py-3.5
-           bg-gradient-to-r from-brand-500 to-brand-600
-           text-dark-950 font-semibold rounded-lg
-           transition-all duration-300 ease-out
-           hover:from-brand-400 hover:to-brand-500
-           hover:shadow-lg hover:shadow-brand-500/25
-           active:scale-95;
+  .btn-brand, .btn-outline-brand, .btn-light {
+    @apply inline-flex items-center justify-center px-6 sm:px-7 py-3.5 min-h-[48px]
+           font-semibold rounded-lg transition-colors duration-200 active:scale-[0.98];
+  }
+  .btn-brand { @apply bg-sun-400 text-dark-950 hover:bg-sun-300; }
+  .btn-light { @apply bg-white/15 text-white backdrop-blur-md border border-white/40 hover:bg-white hover:text-dark-950; }
+  .btn-outline-brand {
+    @apply border-2 border-brand-600 text-brand-700 hover:bg-brand-600 hover:text-white
+           dark:border-brand-400 dark:text-brand-300 dark:hover:bg-brand-400 dark:hover:text-dark-950;
   }
 
-  .btn-outline-brand {
-    @apply inline-flex items-center justify-center px-6 sm:px-8 py-3.5
-           border-2 border-brand-500 text-brand-500
-           font-semibold rounded-lg
-           transition-all duration-300 ease-out
-           hover:bg-brand-500 hover:text-dark-950
-           active:scale-95;
+  .section-title { @apply font-display text-4xl md:text-5xl text-dark-900 dark:text-white; }
+  .link-arrow { @apply inline-flex items-center gap-2 font-semibold text-brand-600 dark:text-brand-300 underline-offset-4 hover:underline; }
+
+  .photo-tile {
+    @apply relative isolate flex items-end overflow-hidden rounded-xl p-5 md:p-7 bg-dark-900;
+  }
+  .photo-tile img { @apply transition-transform duration-700; }
+  .photo-tile:hover img { transform: scale(1.04); }
+  .photo-tile-shade { @apply absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/25 to-transparent; }
+
+  /* Rangée de photos à faire glisser, alignée sur la grille de la page */
+  .snap-row {
+    @apply flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4;
+    padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+    scroll-padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+    scrollbar-width: thin;
+    scrollbar-color: #2a3d52 transparent;
+  }
+
+  /* Onglets : une seule ligne qui glisse sur téléphone */
+  .tab-row {
+    @apply flex gap-2 overflow-x-auto -mx-4 px-4 py-2 md:mx-0 md:px-0 md:flex-wrap;
+    scrollbar-width: none;
   }
 }
 
@@ -289,29 +297,21 @@ h1, h2, .font-display {
    ============================ */
 @layer components {
   .input-luxury {
-    @apply w-full px-4 py-3 rounded-lg
-           bg-dark-800/50 border border-dark-600/50
-           text-white placeholder-dark-400
-           focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50
-           transition-all duration-300 outline-none;
+    @apply w-full px-4 py-3 rounded-lg outline-none transition-colors
+           bg-white border border-dark-300 text-dark-900 placeholder-dark-500
+           focus:border-brand-600 focus:ring-2 focus:ring-brand-500/40
+           dark:bg-dark-800 dark:border-dark-600 dark:text-white dark:placeholder-dark-300
+           dark:focus:border-brand-400;
+    color-scheme: light;
   }
-}
-
-.dark .input-luxury {
-  @apply bg-dark-800/50 border-dark-600/50 text-white placeholder-dark-400;
-}
-
-/* Light mode form inputs */
-:not(.dark) .input-luxury {
-  @apply bg-white border-gray-300 text-dark-900 placeholder-gray-400
-         focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50;
+  .dark .input-luxury { color-scheme: dark; }
 }
 
 /* ============================
    MOBILE SAFE AREA
    ============================ */
 .pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 1.5rem);
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
 }
 
 /* Prevent horizontal overflow on mobile */
@@ -347,24 +347,21 @@ h1, h2, .font-display {
 }
 
 /* ============================
-   MENU CATEGORY TABS
+   ONGLETS (carte, galerie)
    ============================ */
 @layer components {
   .menu-tab {
-    @apply px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium
-           transition-all duration-300 cursor-pointer
-           border border-transparent;
+    @apply shrink-0 px-5 py-2.5 min-h-[44px] rounded-full font-medium transition-colors
+           text-dark-700 bg-dark-100 hover:bg-dark-200
+           dark:text-dark-100 dark:bg-dark-800 dark:hover:bg-dark-700;
+  }
+  .menu-tab.active {
+    @apply bg-brand-700 text-white dark:bg-brand-400 dark:text-dark-950;
   }
 }
 
-.menu-tab.active {
-  @apply bg-brand-500 text-dark-950 border-brand-500 shadow-lg shadow-brand-500/20;
-}
-
-.menu-tab:not(.active) {
-  @apply text-dark-400 hover:text-brand-400 hover:border-brand-500/30;
-}
-
-:not(.dark) .menu-tab:not(.active) {
-  @apply text-dark-600 hover:text-brand-600 hover:border-brand-500/30;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .animate-on-scroll { opacity: 1; transform: none; }
 }

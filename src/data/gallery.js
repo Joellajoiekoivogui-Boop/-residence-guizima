@@ -18,7 +18,6 @@ export const galleryImages = [
   { id: 15, src: `${dir}/club-salon-blanc.jpg`, alt: 'Banquettes et jeux de laser', category: 'boite' },
   { id: 16, src: `${dir}/bar-comptoir.jpg`, alt: 'Le comptoir du bar', category: 'boite' },
   { id: 17, src: `${dir}/bar-bouteilles.jpg`, alt: 'Les étagères du bar', category: 'boite' },
-  { id: 18, src: `${dir}/chicha.jpg`, alt: 'Le coin chicha', category: 'boite' },
   { id: 19, src: `${dir}/salon-labe.jpg`, alt: 'Salon Labé (Fouta)', category: 'lounge' },
   { id: 20, src: `${dir}/salon-home.jpg`, alt: 'Salon bleu capitonné', category: 'lounge' },
   { id: 21, src: `${dir}/salon-dore.jpg`, alt: 'Salon vert et doré', category: 'lounge' },

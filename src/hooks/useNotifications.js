@@ -1,4 +1,4 @@
-/* Notifications — Complexe Nabele Plus */
+/* Notifications — Complexe Nabélé Plus */
 
 /* Clé publique VAPID (générée et stockée dans Netlify env) */
 export const VAPID_PUBLIC_KEY =
@@ -7,10 +7,10 @@ export const VAPID_PUBLIC_KEY =
 const INTERVAL_MS = 60 * 1000; // 1 minute
 
 const MESSAGES = [
-  { title: 'Complexe Nabele Plus', body: 'Hôtel, restaurant, piscine et lounge réunis en un seul lieu.' },
-  { title: 'Restaurant Nabele Plus', body: 'Ouvert tous les jours de 12h à 4h. Découvrez notre carte !' },
+  { title: 'Complexe Nabélé Plus', body: 'Hôtel, restaurant, piscine et lounge réunis en un seul lieu.' },
+  { title: 'Restaurant Nabélé Plus', body: 'Ouvert tous les jours de 12h à 4h. Découvrez notre carte !' },
   { title: 'Poisson braisé', body: 'À partir de 80 000 GNF, avec salade, frites ou attiéké.' },
-  { title: 'Piscine Nabele Plus', body: 'Venez profiter de notre piscine, de jour comme de nuit.' },
+  { title: 'Piscine Nabélé Plus', body: 'Venez profiter de notre piscine, de jour comme de nuit.' },
   { title: 'Lounge & Bar', body: 'Nos salons vous accueillent en soirée.' },
 ];
 

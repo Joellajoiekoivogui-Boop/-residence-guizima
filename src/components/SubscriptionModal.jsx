@@ -135,13 +135,13 @@ export default function SubscriptionModal({ onClose }) {
           <h3 className="font-display text-2xl font-bold text-dark-900 dark:text-white mb-3">
             Vous êtes abonné(e) !
           </h3>
-          <p className="text-dark-500 dark:text-dark-400 text-sm mb-2">
-            Vous recevrez une notification toutes les <strong className="text-brand-500">1 minute</strong>.
+          <p className="text-dark-600 dark:text-dark-300 text-sm mb-2">
+            Vous recevrez une notification toutes les <strong className="text-brand-600 dark:text-brand-400">1 minute</strong>.
           </p>
-          <p className="text-dark-400 text-xs mb-6">
+          <p className="text-dark-500 dark:text-dark-300 text-xs mb-6">
             Un email & un message WhatsApp de confirmation ont été envoyés.
           </p>
-          <div className="flex flex-col gap-2.5 text-xs text-dark-400 bg-dark-50 dark:bg-dark-800 rounded-xl p-4 mb-6 text-left">
+          <div className="flex flex-col gap-2.5 text-xs text-dark-500 dark:text-dark-300 bg-dark-50 dark:bg-dark-800 rounded-xl p-4 mb-6 text-left">
             <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>Navigateur / téléphone</strong> — notifications push activées</span></p>
             <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>Email</strong> — bienvenue envoyé</span></p>
             <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>WhatsApp</strong> — confirmation envoyée</span></p>
@@ -157,15 +157,15 @@ export default function SubscriptionModal({ onClose }) {
       <Overlay onClose={onClose}>
         <div className="text-center py-4">
           <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-brand-500/15 flex items-center justify-center">
-            <TriangleAlert className="w-8 h-8 text-brand-500" strokeWidth={1.5} />
+            <TriangleAlert className="w-8 h-8 text-brand-600 dark:text-brand-400" strokeWidth={1.5} />
           </div>
           <h3 className="font-display text-xl font-bold text-dark-900 dark:text-white mb-3">
             Notifications bloquées
           </h3>
-          <p className="text-dark-500 dark:text-dark-400 text-sm mb-4">
+          <p className="text-dark-600 dark:text-dark-300 text-sm mb-4">
             Vous avez refusé les notifications. Pour les activer :
           </p>
-          <ol className="text-sm text-dark-500 dark:text-dark-400 text-left space-y-2 mb-6 bg-dark-50 dark:bg-dark-800 rounded-xl p-4">
+          <ol className="text-sm text-dark-600 dark:text-dark-300 text-left space-y-2 mb-6 bg-dark-50 dark:bg-dark-800 rounded-xl p-4">
             <li>1. Cliquez sur 🔒 dans la barre d'adresse</li>
             <li>2. Autorisez les <strong>Notifications</strong></li>
             <li>3. Rechargez la page et réessayez</li>
@@ -180,7 +180,7 @@ export default function SubscriptionModal({ onClose }) {
     <Overlay onClose={onClose}>
       {/* Icône */}
       <div className="flex justify-center mb-5">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30">
+        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30">
           <Bell className="w-7 h-7 text-dark-950" strokeWidth={1.75} />
         </div>
       </div>
@@ -190,7 +190,7 @@ export default function SubscriptionModal({ onClose }) {
         <h3 className="font-display text-2xl font-bold text-dark-900 dark:text-white mb-1">
           Restez Informé(e)
         </h3>
-        <p className="text-dark-500 dark:text-dark-400 text-sm">
+        <p className="text-dark-600 dark:text-dark-300 text-sm">
           Recevez nos offres exclusives et actualités en temps réel
         </p>
       </div>
@@ -204,9 +204,9 @@ export default function SubscriptionModal({ onClose }) {
         ].map(({ icon: Icon, label }) => (
           <div key={label} className="flex flex-col items-center gap-1">
             <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center">
-              <Icon className="w-5 h-5 text-brand-500" strokeWidth={1.75} />
+              <Icon className="w-5 h-5 text-brand-600 dark:text-brand-400" strokeWidth={1.75} />
             </div>
-            <span className="text-[10px] text-dark-400 font-medium">{label}</span>
+            <span className="text-[10px] text-dark-500 dark:text-dark-300 font-medium">{label}</span>
           </div>
         ))}
       </div>
@@ -240,7 +240,7 @@ export default function SubscriptionModal({ onClose }) {
           />
         </div>
 
-        <p className="text-[11px] text-dark-400 text-center">
+        <p className="text-[11px] text-dark-500 dark:text-dark-300 text-center">
           En vous abonnant, vous acceptez de recevoir des notifications du {site.name}.
         </p>
 
@@ -273,11 +273,11 @@ function Overlay({ children, onClose }) {
         className="absolute inset-0 bg-dark-950/70 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative z-10 bg-white dark:bg-dark-900 rounded-2xl p-8 w-full max-w-md shadow-2xl border border-dark-100 dark:border-dark-700">
+      <div className="relative z-10 bg-white dark:bg-dark-900 rounded-xl p-8 w-full max-w-md shadow-2xl border border-dark-100 dark:border-dark-700">
         {/* Bouton fermer */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-lg text-dark-400 hover:text-dark-700 dark:hover:text-white hover:bg-dark-100 dark:hover:bg-dark-800 transition-all"
+          className="absolute top-4 right-4 p-2 rounded-lg text-dark-500 dark:text-dark-300 hover:text-dark-700 dark:hover:text-white hover:bg-dark-100 dark:hover:bg-dark-800 transition-all"
           aria-label="Fermer"
         >
           <X className="w-5 h-5" strokeWidth={2} />

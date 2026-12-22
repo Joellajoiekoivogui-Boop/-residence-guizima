@@ -21,9 +21,9 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Link to="/" className="inline-block mb-4">
-              <img src="/images/nabele/logo.png" alt="Massagui et Fils — Nabele Plus / Nabele" className="w-56 h-auto" loading="lazy" />
+              <img src="/images/nabele/logo.png" alt="Massagui et Fils — Nabélé Plus" className="w-56 h-auto" loading="lazy" />
             </Link>
-            <p className="text-dark-400 text-sm leading-relaxed mb-4">
+            <p className="text-dark-200 text-sm leading-relaxed mb-4">
               Hôtel, restaurant, piscine et boîte américaine réunis en un seul lieu, par Massagui et Fils.
             </p>
             {site.facebook && (
@@ -41,7 +41,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="font-display font-semibold text-brand-400 mb-4">Navigation</h3>
+            <h3 className="font-display text-lg text-white mb-4">Navigation</h3>
             <ul className="space-y-2.5">
               {[
                 { to: '/', l: 'Accueil' },
@@ -54,7 +54,7 @@ export default function Footer() {
                 { to: '/contact', l: 'Contact' },
               ].map(({ to, l }) => (
                 <li key={to}>
-                  <Link to={to} className="text-dark-400 hover:text-brand-400 transition-colors text-sm">{l}</Link>
+                  <Link to={to} className="text-dark-200 hover:text-brand-400 transition-colors text-sm">{l}</Link>
                 </li>
               ))}
             </ul>
@@ -62,8 +62,8 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="font-display font-semibold text-brand-400 mb-4">Services</h3>
-            <ul className="space-y-3 text-sm text-dark-400">
+            <h3 className="font-display text-lg text-white mb-4">Services</h3>
+            <ul className="space-y-3 text-sm text-dark-200">
               {services.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5">
                   <Icon className="w-4 h-4 text-brand-500 shrink-0" strokeWidth={1.75} />
@@ -75,8 +75,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-display font-semibold text-brand-400 mb-4">Contact</h3>
-            <ul className="space-y-3 text-sm text-dark-400">
+            <h3 className="font-display text-lg text-white mb-4">Contact</h3>
+            <ul className="space-y-3 text-sm text-dark-200">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 mt-0.5 text-brand-500 shrink-0" strokeWidth={1.75} />
                 <span>{site.address}</span>
@@ -103,13 +103,9 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-dark-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-dark-500 text-sm">
+          <p className="text-dark-300 text-sm">
             © {new Date().getFullYear()} {site.name}. Tous droits réservés.
           </p>
-          <div className="flex gap-6 text-sm text-dark-500">
-            <a href="#" className="hover:text-brand-400 transition-colors">Politique de confidentialité</a>
-            <a href="#" className="hover:text-brand-400 transition-colors">Conditions d'utilisation</a>
-          </div>
         </div>
       </div>
     </footer>

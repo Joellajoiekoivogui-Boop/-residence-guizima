@@ -1,4 +1,4 @@
-/* Service Worker — Complexe Nabele Plus */
+/* Service Worker — Complexe Nabélé Plus */
 const HOTEL_ORIGIN = self.location.origin;
 
 self.addEventListener('install',  () => self.skipWaiting());
@@ -6,7 +6,7 @@ self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
 
 /* ── Push depuis le serveur (VAPID) ─────────────────────────── */
 self.addEventListener('push', (event) => {
-  let data = { title: 'Complexe Nabele Plus', body: 'Hôtel, restaurant, piscine et lounge.', url: HOTEL_ORIGIN };
+  let data = { title: 'Complexe Nabélé Plus', body: 'Hôtel, restaurant, piscine et lounge.', url: HOTEL_ORIGIN };
   try { data = { ...data, ...event.data.json() }; } catch {}
 
   event.waitUntil(

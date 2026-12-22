@@ -1,4 +1,4 @@
-// Chambres du Complexe Nabele Plus.
+// Chambres du Complexe Nabélé Plus.
 // price : tarif par nuit en GNF. Laisser null affiche « Tarif sur demande ».
 const dir = '/images/nabele';
 

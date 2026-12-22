@@ -16,8 +16,9 @@ const navLinks = [
 
 export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isScrolled } = useScrollPosition();
+  const { isScrolled: scrolled } = useScrollPosition();
   const location = useLocation();
+  const isScrolled = scrolled || isMenuOpen || /^\/chambres\/./.test(location.pathname);
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -54,12 +55,12 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
                   <img src="/images/nabele/logo-mk.png" alt="" className="h-9 sm:h-12 w-auto" />
                 </span>
                 <span className="flex flex-col justify-center gap-[3px] min-w-0">
-                  <span className={`font-display font-semibold text-[15px] sm:text-[17px] leading-none tracking-tight transition-colors truncate ${
+                  <span className={`font-display text-[17px] sm:text-[20px] leading-none transition-colors truncate ${
                     isScrolled ? 'text-dark-900 dark:text-white' : 'text-white'
                   }`}>
-                    Nabele Plus
+                    Nabélé Plus
                   </span>
-                  <span className={`text-[9px] font-semibold uppercase tracking-[0.24em] leading-none transition-colors ${
+                  <span className={`order-first text-xs font-medium leading-none transition-colors ${
                     isScrolled ? 'text-brand-600 dark:text-brand-400' : 'text-brand-300'
                   }`}>
                     Complexe
@@ -76,10 +77,10 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
                   to={link.path}
                   className={`px-3 py-2 rounded-full text-sm font-medium leading-none transition-colors duration-300 ${
                     location.pathname === link.path
-                      ? 'text-brand-500 bg-brand-500/10'
+                      ? isScrolled ? 'text-brand-700 bg-brand-500/10 dark:text-brand-300' : 'text-dark-950 bg-white'
                       : isScrolled
                       ? 'text-dark-600 dark:text-dark-300 hover:text-brand-500 dark:hover:text-brand-400'
-                      : 'text-white/85 hover:text-white'
+                      : 'text-white hover:bg-white/15'
                   }`}
                 >
                   {link.label}
@@ -141,7 +142,7 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
             <Link
               key={link.path}
               to={link.path}
-              className={`px-4 py-3.5 rounded-xl text-lg font-medium transition-colors duration-200 ${
+              className={`px-4 py-3 rounded-lg font-display text-2xl transition-colors duration-200 ${
                 location.pathname === link.path
                   ? 'text-brand-500 bg-brand-500/10'
                   : 'text-dark-700 dark:text-dark-200 hover:text-brand-500 hover:bg-brand-500/5 active:bg-brand-500/10'

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { site, whatsappLink } from '../data/site';
+import PageHero from '../components/PageHero';
 import { useScrollAnimation } from '../hooks/useScroll';
 
 export default function ContactPage() {
@@ -9,7 +10,7 @@ export default function ContactPage() {
   const [sent, setSent] = useState(false);
 
   const link = whatsappLink(
-    `✉️ *Nouveau message — Complexe Nabele Plus*\n\n` +
+    `✉️ *Nouveau message — Complexe Nabélé Plus*\n\n` +
     `👤 *Nom :* ${form.name}\n` +
     `📧 *Email :* ${form.email}\n` +
     `📌 *Sujet :* ${form.subject}\n\n` +
@@ -26,24 +27,14 @@ export default function ContactPage() {
 
   return (
     <main>
-      <section className="relative h-[40vh] min-h-[350px] flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/nabele/piscine-reflets.jpg')" }} />
-        <div className="absolute inset-0 bg-dark-950/60" />
-        <div className="relative z-10 text-center px-4">
-          <p className="text-brand-400 uppercase tracking-[0.3em] text-sm mb-3">Parlons ensemble</p>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white">Contactez-nous</h1>
-          <div className="branden-line mt-4" />
-        </div>
-      </section>
+      <PageHero image="/images/nabele/entree.jpg" title="Contact" text="Une question, un événement ? Écrivez-nous." position="center 35%" />
 
       <section className="section-padding bg-white dark:bg-dark-950">
         <div className="container-custom mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Info */}
             <div className="animate-on-scroll from-left">
-              <p className="text-brand-500 uppercase tracking-[0.2em] text-sm font-medium mb-3">Informations</p>
-              <h2 className="font-display text-3xl font-bold text-dark-900 dark:text-white mb-4">Restons en Contact</h2>
-              <div className="branden-line-left" />
+              <h2 className="font-display text-3xl font-bold text-dark-900 dark:text-white mb-4">Nos coordonnées</h2>
               <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-8">
                 Une question, une réservation, un événement ? Notre équipe vous répond.
               </p>
@@ -57,14 +48,14 @@ export default function ContactPage() {
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center shrink-0">
-                      <item.icon className="w-5 h-5 text-brand-500" strokeWidth={1.75} />
+                      <item.icon className="w-5 h-5 text-brand-600 dark:text-brand-400" strokeWidth={1.75} />
                     </div>
                     <div>
                       <p className="font-semibold text-dark-900 dark:text-white text-sm">{item.title}</p>
                       {item.href ? (
-                        <a href={item.href} className="text-dark-500 dark:text-dark-400 text-sm hover:text-brand-500 transition-colors">{item.detail}</a>
+                        <a href={item.href} className="text-dark-600 dark:text-dark-300 text-sm hover:text-brand-500 transition-colors">{item.detail}</a>
                       ) : (
-                        <p className="text-dark-500 dark:text-dark-400 text-sm">{item.detail}</p>
+                        <p className="text-dark-600 dark:text-dark-300 text-sm">{item.detail}</p>
                       )}
                     </div>
                   </div>
@@ -72,9 +63,9 @@ export default function ContactPage() {
               </div>
 
               {/* Google Maps */}
-              {site.mapEmbed && <div className="rounded-2xl overflow-hidden h-64 shadow-lg">
+              {site.mapEmbed && <div className="rounded-xl overflow-hidden h-64 shadow-lg">
                 <iframe
-                  title="Complexe Nabele Plus — Localisation"
+                  title="Complexe Nabélé Plus — Localisation"
                   src={site.mapEmbed}
                   width="100%" height="100%" style={{ border: 0 }} allowFullScreen="" loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -90,7 +81,7 @@ export default function ContactPage() {
                     <CheckCircle2 className="w-8 h-8 text-forest-500" strokeWidth={1.75} />
                   </div>
                   <h3 className="font-display text-2xl font-bold text-dark-900 dark:text-white mb-4">Dernière étape dans WhatsApp</h3>
-                  <p className="text-dark-500 dark:text-dark-400 mb-6">Votre message est prêt : appuyez sur « Envoyer » dans WhatsApp pour nous le transmettre.</p>
+                  <p className="text-dark-600 dark:text-dark-300 mb-6">Votre message est prêt : appuyez sur « Envoyer » dans WhatsApp pour nous le transmettre.</p>
                   <a href={link} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2 mb-4">
                     Ouvrir WhatsApp <Send className="w-4 h-4" strokeWidth={2} />
                   </a>
@@ -100,7 +91,7 @@ export default function ContactPage() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="p-8 rounded-2xl bg-dark-50 dark:bg-dark-900 space-y-5">
+                <form onSubmit={handleSubmit} className="p-8 rounded-xl bg-dark-50 dark:bg-dark-900 space-y-5">
                   <h3 className="font-display text-xl font-semibold text-dark-900 dark:text-white mb-2">Envoyez-nous un message</h3>
                   <div>
                     <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Nom complet *</label>

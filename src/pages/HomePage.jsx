@@ -1,261 +1,165 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  BedDouble, UtensilsCrossed, Waves, Martini, Users,
-  Sun, Moon, Cake, PartyPopper, Wind, ArrowRight,
-} from 'lucide-react';
+import { ArrowRight, MessageCircle, MapPin, Phone } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScroll';
-import { rooms, formatPrice } from '../data/rooms';
+import { rooms } from '../data/rooms';
+import { menuItems } from '../data/menuItems';
+import { site, whatsappLink } from '../data/site';
+import DayTimeline from '../components/DayTimeline';
+import RoomCard from '../components/RoomCard';
+
+const dir = '/images/nabele';
+
+const places = [
+  { to: '/lounge', title: 'La boîte américaine', text: 'Piste, bar et salons privés', img: 'club-salle', cls: 'md:col-span-7 md:row-span-2 min-h-[300px] md:min-h-[560px]' },
+  { to: '/piscine', title: 'La piscine', text: 'De jour comme de nuit', img: 'piscine-vue-ensemble', cls: 'md:col-span-5 min-h-[240px]', pos: 'center 65%' },
+  { to: '/restaurant', title: 'Le restaurant', text: 'Poisson braisé, poulet, shawarma', img: 'poisson-braise', cls: 'md:col-span-5 min-h-[240px]' },
+];
+
+const salons = [
+  ['salon-labe', 'Salon Labé (Fouta)'],
+  ['salon-dore', 'Salon vert et doré'],
+  ['salon-bordeaux', 'Salon bordeaux'],
+  ['salon-home', 'Salon bleu'],
+  ['salon-vip', 'Salon en U'],
+];
+
+const dishes = ['Poisson braisé', 'Poulet entier', 'Shawarma viande', 'Foufou banane']
+  .map((name) => menuItems.find((m) => m.name === name));
 
 export default function HomePage() {
   useScrollAnimation();
+  useEffect(() => {
+    document.title = `${site.name} — Hôtel, restaurant, piscine et boîte américaine`;
+  }, []);
 
   return (
     <main>
-      {/* ========== HERO ========== */}
-      <section id="hero" className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-[center_68%] bg-no-repeat"
-          style={{ backgroundImage: "url('/images/nabele/piscine-nuit.jpg')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent" />
-
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <p className="text-brand-400 font-body text-sm md:text-base uppercase tracking-[0.3em] mb-4 animate-fade-in">
-            Bienvenue au
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            Complexe <span className="text-gradient-brand whitespace-nowrap">Nabele Plus</span>
+      {/* Accueil */}
+      <section id="hero" className="relative isolate flex items-end min-h-[640px] h-[100svh] max-h-[980px] bg-dark-950 overflow-hidden">
+        <img src={`${dir}/piscine-nuit.jpg`} alt="" fetchPriority="high" className="absolute inset-0 -z-10 w-full h-full object-cover object-[center_68%] hero-drift" />
+        <div className="absolute inset-0 -z-10 hero-shade" />
+        <div className="container-custom w-full px-4 md:px-8 pb-12 md:pb-16">
+          <h1 className="font-display text-white">
+            <span className="block text-2xl md:text-3xl font-medium text-white/90">Complexe</span>
+            <span className="block hero-name">Nabélé&nbsp;Plus</span>
           </h1>
-          <p className="text-white/80 text-lg md:text-xl max-w-2xl mx-auto mb-10 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            Hôtel, restaurant, piscine et boîte américaine réunis en un seul lieu.
-            Restaurant ouvert tous les jours de 12h à 4h.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-            <Link to="/reservation" className="btn-brand gap-2 text-base sm:text-lg px-7 sm:px-10 py-3.5 sm:py-4">
-              Réserver maintenant
-              <ArrowRight className="w-5 h-5" strokeWidth={2} />
-            </Link>
-            <Link to="/chambres" className="btn-outline-brand !text-white text-base sm:text-lg px-7 sm:px-10 py-3.5 sm:py-4">
-              Découvrir nos chambres
-            </Link>
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center pt-2">
-            <div className="w-1.5 h-3 bg-brand-400 rounded-full animate-pulse" />
+          <div className="mt-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-7">
+            <p className="text-lg md:text-xl text-white/90 max-w-xl">
+              Un hôtel, un restaurant, une piscine et une boîte américaine réunis en un seul lieu.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link to="/reservation" className="btn-brand gap-2">Réserver <ArrowRight className="w-5 h-5" strokeWidth={2} /></Link>
+              <a href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-light gap-2">
+                <MessageCircle className="w-5 h-5" strokeWidth={2} /> Écrire sur WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ========== SERVICES HIGHLIGHTS ========== */}
+      {/* Les lieux */}
       <section className="section-padding bg-white dark:bg-dark-950">
-        <div className="container-custom mx-auto">
-          <div className="text-center mb-16 animate-on-scroll">
-            <p className="text-brand-500 uppercase tracking-[0.2em] text-sm font-medium mb-3">Nos Services</p>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-dark-900 dark:text-white mb-4">
-              Tout sur Place
-            </h2>
-            <div className="branden-line" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: BedDouble, title: "Hôtel", desc: "Des chambres colorées avec lit double", link: "/chambres" },
-              { icon: UtensilsCrossed, title: "Restaurant", desc: "Poisson braisé, poulet, shawarma et foufou banane", link: "/restaurant" },
-              { icon: Waves, title: "Piscine", desc: "Un bassin illuminé, de jour comme de nuit", link: "/piscine" },
-              { icon: Martini, title: "Boîte & Lounge", desc: "Piste, bar et salons privés", link: "/lounge" },
-            ].map((service, i) => (
-              <Link
-                key={service.title}
-                to={service.link}
-                className="animate-on-scroll group p-8 rounded-2xl bg-dark-50 dark:bg-dark-900 hover:bg-gradient-to-br hover:from-brand-500 hover:to-brand-600 transition-all duration-500 hover-lift"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                <div className="w-12 h-12 mb-4 rounded-xl bg-brand-500/10 group-hover:bg-dark-950/10 flex items-center justify-center transition-colors duration-300">
-                  <service.icon className="w-6 h-6 text-brand-500 group-hover:text-dark-950 transition-colors duration-300" strokeWidth={1.75} />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-dark-900 dark:text-white group-hover:text-dark-950 mb-2 transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-dark-500 dark:text-dark-400 group-hover:text-dark-800 text-sm transition-colors">
-                  {service.desc}
-                </p>
+        <div className="container-custom">
+          <h2 className="section-title animate-on-scroll">Choisissez votre moment</h2>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 mt-8 md:mt-12">
+            {places.map((p) => (
+              <Link key={p.to} to={p.to} className={`photo-tile group ${p.cls}`}>
+                <img src={`${dir}/${p.img}.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: p.pos }} loading="lazy" />
+                <span className="photo-tile-shade" />
+                <span className="relative">
+                  <span className="block font-display text-2xl md:text-3xl text-white">{p.title}</span>
+                  <span className="block text-white/85">{p.text}</span>
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ========== TARIFS PISCINE ========== */}
-      <section className="section-padding bg-dark-950">
-        <div className="container-custom mx-auto">
-          <div className="text-center mb-12 animate-on-scroll">
-            <p className="text-brand-400 uppercase tracking-[0.2em] text-sm font-medium mb-3">Piscine</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">Tarifs Piscine</h2>
-            <div className="branden-line" />
+      {/* La journée */}
+      <section className="section-padding bg-dark-900 text-white">
+        <div className="container-custom grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="lg:col-span-4">
+            <h2 className="section-title !text-white">De 10h du matin à 4h du matin</h2>
+            <p className="mt-4 text-dark-200">
+              Baignade l'après-midi, dîner au restaurant, puis bain de nuit sous les lumières.
+            </p>
+            <Link to="/piscine" className="link-arrow !text-brand-300 mt-6">Voir les tarifs de la piscine <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-5xl mx-auto mb-10">
-            {[
-              { icon: Sun, label: "Piscine Journée", hours: "10h – 18h",  price: "50 000 FG" },
-              { icon: Moon, label: "Bain de Nuit",    hours: "19h – 01h",  price: "75 000 FG" },
-              { icon: Cake, label: "Anniversaire",    hours: "Sur réservation", price: "500 000 FG" },
-              { icon: PartyPopper, label: "Cérémonie",       hours: "6h – 19h",   price: "700 000 FG" },
-              { icon: Wind, label: "Chicha",          hours: "Disponible", price: "60 000 FG" },
-            ].map((t, i) => (
-              <div key={i} className="animate-on-scroll text-center p-5 rounded-2xl bg-dark-900 border border-dark-700 hover:border-brand-500/50 transition-colors" style={{ animationDelay: `${i * 80}ms` }}>
-                <t.icon className="w-7 h-7 mx-auto mb-2 text-brand-500" strokeWidth={1.75} />
-                <p className="font-display font-semibold text-white text-sm mb-1">{t.label}</p>
-                <p className="text-dark-400 text-[11px] mb-2">{t.hours}</p>
-                <p className="font-display text-lg font-bold text-brand-500">{t.price}</p>
-              </div>
-            ))}
+          <div className="lg:col-span-8"><DayTimeline /></div>
+        </div>
+      </section>
+
+      {/* Chambres */}
+      <section className="section-padding bg-white dark:bg-dark-950">
+        <div className="container-custom">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
+            <h2 className="section-title">Trois chambres, trois couleurs</h2>
+            <Link to="/chambres" className="link-arrow">Voir les chambres <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
           </div>
-          <div className="text-center animate-on-scroll">
-            <Link to="/piscine" className="btn-outline-brand gap-2">Voir la piscine <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6">
+            {rooms.map((room) => <RoomCard key={room.id} room={room} />)}
           </div>
         </div>
       </section>
 
-      {/* ========== ABOUT PREVIEW ========== */}
+      {/* Salons */}
+      <section className="py-16 md:py-24 bg-dark-950 overflow-hidden">
+        <div className="container-custom px-4 md:px-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="section-title !text-white">Un salon pour chaque soirée</h2>
+            <p className="mt-3 text-dark-200 max-w-lg">Des espaces capitonnés, chacun avec sa couleur et ses lumières.</p>
+          </div>
+          <Link to="/lounge" className="link-arrow !text-brand-300">Voir la boîte et les salons <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
+        </div>
+        <ul className="snap-row mt-8 md:mt-12" tabIndex={0} aria-label="Photos des salons">
+          {salons.map(([file, label]) => (
+            <li key={file} className="snap-start shrink-0 w-[78vw] sm:w-[420px]">
+              <img src={`${dir}/${file}.jpg`} alt={label} className="w-full aspect-[4/3] object-cover rounded-xl" loading="lazy" />
+              <p className="mt-3 text-white font-medium">{label}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Restaurant */}
       <section className="section-padding bg-dark-50 dark:bg-dark-900">
-        <div className="container-custom mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="animate-on-scroll from-left">
-              <p className="text-brand-500 uppercase tracking-[0.2em] text-sm font-medium mb-3">À propos</p>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-dark-900 dark:text-white mb-4">
-                L'Adresse de Vos Journées et de Vos Soirées
-              </h2>
-              <div className="branden-line-left" />
-              <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-6">
-                Le Complexe Nabele Plus, de Massagui et Fils, réunit un hôtel, un restaurant, une boîte américaine
-                et une piscine.
-              </p>
-              <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-8">
-                Venez pour un repas, un après-midi au bord de l'eau ou une soirée dans nos salons aux lumières colorées.
-              </p>
-              <Link to="/a-propos" className="btn-outline-brand gap-2">
-                En savoir plus <ArrowRight className="w-4 h-4" strokeWidth={2} />
-              </Link>
+        <div className="container-custom grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+          <div className="animate-on-scroll grid grid-cols-2 gap-3 md:gap-4">
+            <img src={`${dir}/poulet.jpg`} alt="Poulet et attiéké" className="col-span-2 w-full aspect-[2/1] object-cover rounded-xl" loading="lazy" />
+            <img src={`${dir}/poisson-braise.jpg`} alt="Poisson braisé et frites" className="w-full aspect-square object-cover rounded-xl" loading="lazy" />
+            <img src={`${dir}/shawarma.jpg`} alt="Shawarma" className="w-full aspect-square object-cover rounded-xl" loading="lazy" />
+          </div>
+          <div>
+            <h2 className="section-title">À table jusqu'à 4h du matin</h2>
+            <ul className="mt-8 divide-y divide-dark-200 dark:divide-dark-700">
+              {dishes.map((d) => (
+                <li key={d.id} className="flex items-baseline justify-between gap-6 py-4">
+                  <span className="font-display text-xl text-dark-900 dark:text-white">{d.name}</span>
+                  <span className="shrink-0 tabular-nums text-dark-700 dark:text-dark-200">
+                    {d.prices && <span className="text-sm">dès </span>}{d.price.toLocaleString('fr-FR')} GNF
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <Link to="/restaurant" className="btn-outline-brand mt-8 gap-2">Voir toute la carte <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Venir */}
+      <section className="relative isolate overflow-hidden bg-dark-950">
+        <img src={`${dir}/entree.jpg`} alt="Entrée du Complexe Nabélé Plus avec son enseigne lumineuse" className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 w-full h-80 lg:h-full object-cover object-[center_35%]" loading="lazy" />
+        <div className="container-custom px-4 md:px-8 py-16 lg:py-32">
+          <div className="lg:w-1/2 lg:pr-16">
+            <h2 className="section-title !text-white">On vous attend à l'entrée</h2>
+            <div className="mt-6 space-y-3 text-lg text-dark-100">
+              <p className="flex items-center gap-3"><MapPin className="w-5 h-5 text-sun-400 shrink-0" strokeWidth={1.75} /> {site.address}</p>
+              <p className="flex items-center gap-3"><Phone className="w-5 h-5 text-sun-400 shrink-0" strokeWidth={1.75} /> <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:underline">{site.phone}</a></p>
             </div>
-            <div className="animate-on-scroll from-right">
-              <div className="relative">
-                <div className="rounded-2xl overflow-hidden shadow-2xl img-zoom">
-                  <img
-                    src="/images/nabele/entree.jpg"
-                    alt="Entrée du Complexe Nabele Plus avec son enseigne lumineuse"
-                    className="w-full h-[500px] object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="absolute -bottom-4 left-4 sm:-bottom-6 sm:-left-6 bg-brand-500 text-dark-950 p-4 sm:p-6 rounded-2xl shadow-xl">
-                  <p className="font-display text-2xl sm:text-3xl font-bold">12h – 4h</p>
-                  <p className="text-xs sm:text-sm font-medium">Restaurant, 7j/7</p>
-                </div>
-              </div>
-            </div>
+            <Link to="/reservation" className="btn-brand mt-8 gap-2">Réserver <ArrowRight className="w-5 h-5" strokeWidth={2} /></Link>
           </div>
-        </div>
-      </section>
-
-      {/* ========== FEATURED ROOMS ========== */}
-      <section className="section-padding bg-white dark:bg-dark-950">
-        <div className="container-custom mx-auto">
-          <div className="text-center mb-16 animate-on-scroll">
-            <p className="text-brand-500 uppercase tracking-[0.2em] text-sm font-medium mb-3">Hébergement</p>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-dark-900 dark:text-white mb-4">
-              Nos Chambres
-            </h2>
-            <div className="branden-line" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {rooms.map((room, i) => (
-              <Link
-                key={room.id}
-                to={`/chambres/${room.slug}`}
-                className="animate-on-scroll group rounded-2xl overflow-hidden bg-dark-50 dark:bg-dark-900 hover-lift"
-                style={{ animationDelay: `${i * 150}ms` }}
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={room.image}
-                    alt={room.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-4 right-4 bg-brand-500 text-dark-950 px-3 py-1 rounded-full text-sm font-semibold">
-                    {formatPrice(room)}
-                  </div>
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display text-xl font-semibold text-dark-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">
-                    {room.name}
-                  </h3>
-                  <p className="text-dark-500 dark:text-dark-400 text-sm mb-4 line-clamp-2">{room.description}</p>
-                  <div className="flex items-center gap-4 text-xs text-dark-400">
-                    <span className="inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5" strokeWidth={1.75} /> {room.capacity} pers.</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="text-center mt-12 animate-on-scroll">
-            <Link to="/chambres" className="btn-outline-brand gap-2">
-              Voir toutes les chambres <ArrowRight className="w-4 h-4" strokeWidth={2} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== BOÎTE & LOUNGE ========== */}
-      <section className="section-padding bg-dark-950">
-        <div className="container-custom mx-auto">
-          <div className="text-center mb-12 animate-on-scroll">
-            <p className="text-brand-400 uppercase tracking-[0.2em] text-sm font-medium mb-3">Vos soirées</p>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-4">Boîte Américaine & Lounge</h2>
-            <div className="brand-line" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-            {[
-              { src: '/images/nabele/club-salle.jpg', label: 'La salle' },
-              { src: '/images/nabele/bar-comptoir.jpg', label: 'Le bar' },
-              { src: '/images/nabele/salon-labe.jpg', label: 'Les salons privés' },
-            ].map((p, i) => (
-              <Link key={p.src} to="/lounge" className="animate-on-scroll group relative h-72 rounded-2xl overflow-hidden" style={{ animationDelay: `${i * 100}ms` }}>
-                <img src={p.src} alt={p.label} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                <p className="absolute bottom-4 left-5 font-display text-xl font-semibold text-white">{p.label}</p>
-              </Link>
-            ))}
-          </div>
-          <div className="text-center animate-on-scroll">
-            <Link to="/lounge" className="btn-outline-brand gap-2">Découvrir l'ambiance <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== CTA ========== */}
-      <section className="relative py-24 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/nabele/piscine-facade.jpg')" }}
-        />
-        <div className="absolute inset-0 bg-dark-950/80" />
-        <div className="relative z-10 text-center px-4 max-w-3xl mx-auto animate-on-scroll">
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-6">
-            Prêt pour un Moment <span className="text-gradient-brand">Inoubliable</span>&nbsp;?
-          </h2>
-          <p className="text-white/70 text-lg mb-10">
-            Réservez dès maintenant : notre équipe vous attend.
-          </p>
-          <Link to="/reservation" className="btn-brand gap-2 text-lg px-12 py-4">
-            Réserver maintenant
-            <ArrowRight className="w-5 h-5" strokeWidth={2} />
-          </Link>
         </div>
       </section>
     </main>

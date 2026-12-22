@@ -1,90 +1,65 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScroll';
+import { whatsappLink } from '../data/site';
+import PageHero from '../components/PageHero';
 
+const dir = '/images/nabele';
+
+const spaces = [
+  { title: 'La piste', desc: 'Jeux de lumière, lasers et grandes enceintes : la piste est entourée de banquettes pour profiter de la soirée.', img: 'club-piste' },
+  { title: 'Le bar', desc: 'Un comptoir lumineux sous une voûte végétale, et une carte de bières, de jus, de vins et de liqueurs.', img: 'bar-comptoir' },
+  { title: 'La terrasse couverte', desc: 'Un grand espace ouvert et abrité, idéal pour se retrouver en groupe.', img: 'terrasse-lounge' },
+];
+
+const salons = [
+  ['salon-labe', 'Salon Labé (Fouta)', 'md:col-span-7'],
+  ['salon-dore', 'Salon vert et doré', 'md:col-span-5'],
+  ['salon-bordeaux', 'Salon bordeaux', 'md:col-span-4'],
+  ['salon-home', 'Salon bleu capitonné', 'md:col-span-4'],
+  ['salon-vip', 'Salon en U', 'md:col-span-4'],
+  ['salon-lounge', 'Salon avec vue sur la piscine', 'md:col-span-5'],
+  ['club-salon-blanc', 'Banquettes de la grande salle', 'md:col-span-7'],
+];
+
+/* Page volontairement sombre dans les deux thèmes : ce sont les lumières qui font l'ambiance. */
 export default function LoungePage() {
   useScrollAnimation();
 
   return (
-    <main>
-      <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/nabele/club-salle.jpg')" }} />
-        <div className="absolute inset-0 bg-dark-950/50" />
-        <div className="relative z-10 text-center px-4">
-          <p className="text-brand-400 uppercase tracking-[0.3em] text-sm mb-3">Ambiance & Détente</p>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white">Boîte & Lounge</h1>
-          <div className="branden-line mt-4" />
+    <main className="bg-dark-950 text-white">
+      <PageHero image={`${dir}/club-salle.jpg`} title="Boîte & Lounge" text="Une piste, un bar et des salons privés pour vos soirées entre amis." />
+
+      <section className="section-padding">
+        <div className="container-custom space-y-14 md:space-y-24">
+          {spaces.map((s, i) => (
+            <div key={s.title} className="animate-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center">
+              <img src={`${dir}/${s.img}.jpg`} alt={s.title} loading="lazy"
+                className={`w-full aspect-[4/3] lg:aspect-[3/2] object-cover rounded-xl lg:col-span-8 ${i % 2 ? 'lg:order-2' : ''}`} />
+              <div className="lg:col-span-4">
+                <h2 className="section-title !text-white">{s.title}</h2>
+                <p className="mt-4 text-lg text-dark-200">{s.desc}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="section-padding bg-white dark:bg-dark-950">
-        <div className="container-custom mx-auto">
-          <div className="max-w-3xl mx-auto text-center mb-16 animate-on-scroll">
-            <p className="text-brand-500 uppercase tracking-[0.2em] text-sm font-medium mb-3">Vos Soirées</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-dark-900 dark:text-white mb-4">
-              Des Salons aux Lumières du Soir
-            </h2>
-            <div className="branden-line" />
-            <p className="text-dark-600 dark:text-dark-300 leading-relaxed mt-6">
-              Boîte américaine, bar, salons privés et terrasse couverte : choisissez votre coin pour partager un verre
-              ou danser entre amis.
-            </p>
-          </div>
-
-          {/* Feature sections */}
-          <div className="space-y-20">
-            {[
-              {
-                title: "La Boîte Américaine", desc: "Jeux de lumière, lasers et grandes enceintes : la piste est entourée de banquettes pour profiter de la soirée.",
-                img: "/images/nabele/club-piste.jpg", reverse: false
-              },
-              {
-                title: "Le Bar", desc: "Un comptoir lumineux sous une voûte végétale, et une carte de bières, de jus, de vins et de liqueurs.",
-                img: "/images/nabele/bar-comptoir.jpg", reverse: true
-              },
-              {
-                title: "Les Salons Privés", desc: "Des espaces capitonnés, chacun avec sa couleur et son décor, comme le salon Labé (Fouta).",
-                img: "/images/nabele/salon-labe.jpg", reverse: false
-              },
-              {
-                title: "La Chicha", desc: "Des narguilés à partager entre amis pendant la soirée.",
-                img: "/images/nabele/chicha.jpg", reverse: true
-              },
-              {
-                title: "La Terrasse Couverte", desc: "Un grand espace ouvert et abrité, idéal pour se retrouver en groupe.",
-                img: "/images/nabele/terrasse-lounge.jpg", reverse: false
-              },
-            ].map((item, i) => (
-              <div key={i} className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${item.reverse ? 'lg:grid-flow-dense' : ''}`}>
-                <div className={`animate-on-scroll ${item.reverse ? 'from-right lg:col-start-2' : 'from-left'}`}>
-                  <h3 className="font-display text-2xl md:text-3xl font-bold text-dark-900 dark:text-white mb-4">{item.title}</h3>
-                  <div className="branden-line-left" />
-                  <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-6">{item.desc}</p>
-                  <Link to="/contact" className="btn-outline-brand gap-2">En savoir plus <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
-                </div>
-                <div className={`animate-on-scroll ${item.reverse ? 'from-left lg:col-start-1' : 'from-right'}`}>
-                  <div className="rounded-2xl overflow-hidden shadow-2xl img-zoom">
-                    <img src={item.img} alt={item.title} className="w-full h-[240px] sm:h-[340px] md:h-[400px] object-cover" loading="lazy" />
-                  </div>
-                </div>
-              </div>
+      <section className="section-padding bg-dark-900">
+        <div className="container-custom">
+          <h2 className="section-title !text-white">Les salons privés</h2>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-4 gap-y-8 mt-8 md:mt-12">
+            {salons.map(([file, label, span]) => (
+              <figure key={file} className={`animate-on-scroll ${span}`}>
+                <img src={`${dir}/${file}.jpg`} alt={label} className={`w-full h-64 md:h-80 object-cover rounded-xl ${file === 'salon-labe' ? 'object-top' : ''}`} loading="lazy" />
+                <figcaption className="mt-3 text-dark-100">{label}</figcaption>
+              </figure>
             ))}
           </div>
-
-          {/* Salons */}
-          <div className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              ['salon-home', 'Salon bleu capitonné'],
-              ['salon-dore', 'Salon vert et doré'],
-              ['salon-bordeaux', 'Salon bordeaux'],
-              ['salon-vip', 'Salon capitonné en U'],
-              ['salon-lounge', 'Salon avec vue sur la piscine'],
-              ['club-salon-blanc', 'Banquettes de la grande salle'],
-            ].map(([file, alt]) => (
-              <div key={file} className="animate-on-scroll rounded-2xl overflow-hidden h-64 img-zoom">
-                <img src={`/images/nabele/${file}.jpg`} alt={alt} className="w-full h-full object-cover" loading="lazy" />
-              </div>
-            ))}
+          <div className="mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-white/15 pt-10">
+            <p className="font-display text-2xl md:text-3xl">Un salon vous plaît&nbsp;? Réservez-le.</p>
+            <a href={whatsappLink('Bonjour, je souhaite réserver un salon au Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2 shrink-0">
+              <MessageCircle className="w-5 h-5" strokeWidth={2} /> Réserver sur WhatsApp
+            </a>
           </div>
         </div>
       </section>
