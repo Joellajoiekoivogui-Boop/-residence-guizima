@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Users, Check, DoorOpen, ArrowRight } from 'lucide-react';
-import { rooms, formatPrice } from '../data/rooms';
+import { rooms, nightFrom } from '../data/rooms';
 import { useScrollAnimation } from '../hooks/useScroll';
 
 export default function RoomDetailPage() {
@@ -60,7 +60,7 @@ export default function RoomDetailPage() {
               <h1 className="section-title mb-4">{room.name}</h1>
 
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="font-display text-3xl font-bold text-brand-600">{formatPrice(room)}</span>
+                <span className="font-display text-3xl font-bold text-brand-600">{nightFrom}</span>
               </div>
 
               <p className="text-dark-600 leading-relaxed mb-8">{room.description}</p>
@@ -81,6 +81,8 @@ export default function RoomDetailPage() {
                   ))}
                 </div>
               </div>
+
+              <p className="mb-6"><Link to="/chambres#tarifs" className="link-arrow">Voir tous les tarifs <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link></p>
 
               <Link to={`/reservation?chambre=${room.slug}`} className="btn-brand w-full gap-2 text-center text-lg">
                 Réserver cette chambre

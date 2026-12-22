@@ -1,5 +1,4 @@
 // Chambres du Complexe Nabélé Plus.
-// price : tarif par nuit en GNF. Laisser null affiche « Tarif sur demande ».
 const dir = '/images/nabele';
 
 export const rooms = [
@@ -7,7 +6,6 @@ export const rooms = [
     id: 1,
     name: 'Chambre Turquoise',
     slug: 'chambre-turquoise',
-    price: null,
     capacity: 2,
     image: `${dir}/chambre-turquoise.jpg`,
     images: [`${dir}/chambre-turquoise.jpg`],
@@ -18,7 +16,6 @@ export const rooms = [
     id: 2,
     name: 'Chambre Orange',
     slug: 'chambre-orange',
-    price: null,
     capacity: 2,
     image: `${dir}/chambre-orange.jpg`,
     images: [`${dir}/chambre-orange.jpg`, `${dir}/chambre-orange-tv.jpg`],
@@ -29,7 +26,6 @@ export const rooms = [
     id: 3,
     name: 'Chambre Rose',
     slug: 'chambre-rose',
-    price: null,
     capacity: 2,
     image: `${dir}/chambre-rose.jpg`,
     images: [`${dir}/chambre-rose.jpg`, `${dir}/chambre-rose-tv.jpg`],
@@ -38,5 +34,14 @@ export const rooms = [
   },
 ];
 
-export const formatPrice = (room) =>
-  room.price ? `${room.price.toLocaleString('fr-FR')} GNF / nuit` : 'Tarif sur demande';
+// Tarifs de l'affiche « Chambres de passage » (GNF).
+export const stays = [
+  { id: 'simple-1h', name: 'Chambre simple, 1 heure', detail: 'Chambre de passage', price: 50000 },
+  { id: 'vip-1h', name: 'Chambre VIP, 1 heure', detail: 'Chambre de passage', price: 100000 },
+  { id: 'journee', name: 'Journée', detail: 'De 10h à 18h', price: 200000 },
+  { id: 'nuitee', name: 'Nuitée', detail: "Chambres Kankan, Sérédou et N'Zérékoré, sans accès piscine", price: 250000, perNight: true },
+  { id: 'nuitee-piscine', name: 'Nuitée avec piscine', detail: 'Autres chambres, accès piscine pour le couple', price: 350000, perNight: true },
+];
+
+export const gnf = (n) => `${n.toLocaleString('fr-FR')} GNF`;
+export const nightFrom = `Nuitée dès ${gnf(Math.min(...stays.filter((s) => s.perNight).map((s) => s.price)))}`;

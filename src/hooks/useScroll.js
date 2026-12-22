@@ -7,13 +7,15 @@ export function useScrollAnimation() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      // Marge haute immense : ce qu'un défilement rapide a sauté s'affiche aussi.
+      { threshold: 0.1, rootMargin: '100000px 0px -50px 0px' }
     );
 
-    const elements = document.querySelectorAll('.animate-on-scroll');
+    const elements = document.querySelectorAll('.animate-on-scroll, .curtain');
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();

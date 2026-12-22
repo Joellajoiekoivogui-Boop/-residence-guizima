@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Sun, Moon, Cake, PartyPopper, Check, ArrowRight } from 'lucide-react';
+import { Sun, Moon, Cake, PartyPopper, Check, X, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { useScrollAnimation } from '../hooks/useScroll';
 
@@ -19,6 +19,21 @@ export default function PoolPage() {
     "Tenue de bain obligatoire (maillot de bain)",
     "Les enfants doivent être accompagnés par un adulte",
     "Consommation obligatoire · Pas de remboursement après réservation",
+  ];
+
+  const allowed = [
+    "Maillot de bain 1 pièce (pour femmes)",
+    "Maillot de bain 2 pièces ou bikini (adapté à la piscine)",
+    "Short de bain ou boxer de natation (pour hommes)",
+    "Combinaison de bain (lycra)",
+    "Tenue de bain couvrante (type burkini)",
+  ];
+  const forbidden = [
+    "T-shirt, débardeur et autres vêtements de ville",
+    "Jean, pantalon, leggings",
+    "Robe, jupe, pagne",
+    "Sous-vêtements",
+    "Tout vêtement non adapté à la baignade",
   ];
 
   return (
@@ -55,9 +70,9 @@ export default function PoolPage() {
           <div className="grid lg:grid-cols-12 gap-14 lg:gap-20">
             <div className="lg:col-span-7">
               <h2 className="section-title">Tarifs</h2>
-              <ul className="mt-6 divide-y divide-dark-200 border-y border-dark-200">
+              <ul className="stagger mt-6 divide-y divide-dark-200 border-y border-dark-200">
                 {tarifs.map((t) => (
-                  <li key={t.label} className="flex items-center gap-4 py-5">
+                  <li key={t.label} className="animate-on-scroll flex items-center gap-4 py-5">
                     <t.icon className="w-6 h-6 shrink-0 text-brand-600" strokeWidth={1.75} />
                     <span className="flex-1">
                       <span className="block font-display text-xl text-dark-900">{t.label}</span>
@@ -70,14 +85,37 @@ export default function PoolPage() {
             </div>
             <div className="lg:col-span-5">
               <h2 className="section-title">Règlement</h2>
-              <ul className="mt-6 space-y-4 text-dark-700">
+              <ul className="stagger mt-6 space-y-4 text-dark-700">
                 {regles.map((r) => (
-                  <li key={r} className="flex items-start gap-3">
+                  <li key={r} className="animate-on-scroll flex items-start gap-3">
                     <Check className="w-5 h-5 mt-0.5 shrink-0 text-brand-600" strokeWidth={2.25} />
                     <span>{r}</span>
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+
+          <div className="mt-16 md:mt-24">
+            <h2 className="section-title animate-on-scroll">Quelle tenue pour la baignade&nbsp;?</h2>
+            <p className="mt-4 text-lg text-dark-600 max-w-2xl">Pour des raisons d'hygiène et de sécurité, seules les tenues adaptées à la baignade sont autorisées.</p>
+            <div className="mt-8 grid md:grid-cols-2 gap-x-16 gap-y-10">
+              {[
+                { title: 'Autorisées', list: allowed, Icon: Check, tone: 'bg-forest-600' },
+                { title: 'Interdites', list: forbidden, Icon: X, tone: 'bg-red-600' },
+              ].map(({ title, list, Icon, tone }) => (
+                <div key={title}>
+                  <h3 className="font-display text-2xl text-dark-900">{title}</h3>
+                  <ul className="stagger mt-4 space-y-4">
+                    {list.map((item) => (
+                      <li key={item} className="animate-on-scroll flex items-start gap-3 text-dark-700">
+                        <span className={`pop w-6 h-6 shrink-0 rounded-full text-white flex items-center justify-center ${tone}`}><Icon className="w-4 h-4" strokeWidth={3} /></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </div>

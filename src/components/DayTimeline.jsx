@@ -29,9 +29,9 @@ export default function DayTimeline() {
   const clock = `${Math.floor(now) % 24}h${String(Math.floor((now % 1) * 60)).padStart(2, '0')}`;
 
   return (
-    <div className="relative pt-10">
+    <div className="day-timeline animate-on-scroll relative pt-10">
       {inRange && (
-        <div className="absolute top-0 bottom-9 w-px bg-dark-900 pointer-events-none" style={{ left: `${pct(now)}%` }}>
+        <div className="day-now absolute top-0 bottom-9 w-px bg-dark-900 pointer-events-none" style={{ left: `${pct(now)}%` }}>
           <span className={`absolute top-0 whitespace-nowrap rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white ${now > 23 ? 'right-0' : now < 14 ? 'left-0' : '-translate-x-1/2'}`}>
             {clock} à Conakry
           </span>
@@ -48,7 +48,7 @@ export default function DayTimeline() {
                 </span>
               </span>
               <span className="block h-3 rounded-full bg-dark-100">
-                <span className={`block h-full rounded-full ${s.bar} transition-[filter] group-hover:brightness-95`} style={{ marginLeft: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%` }} />
+                <span className={`day-bar block h-full rounded-full ${s.bar} group-hover:brightness-95`} style={{ marginLeft: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%` }} />
               </span>
             </Link>
           </li>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -17,6 +17,11 @@ import LoungePage from './pages/LoungePage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 
+function PageTransition({ children }) {
+  const { pathname } = useLocation();
+  return <div key={pathname} className="page-in flex-1">{children}</div>;
+}
+
 export default function App() {
   const [showModal, setShowModal] = useState(false);
 
@@ -33,7 +38,7 @@ export default function App() {
       <div className="min-h-screen flex flex-col">
         <div className="min-h-screen flex flex-col bg-white text-dark-900 transition-colors duration-300">
           <Navbar onSubscribe={() => setShowModal(true)} />
-          <div className="flex-1">
+          <PageTransition>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/a-propos" element={<AboutPage />} />
@@ -47,7 +52,7 @@ export default function App() {
               <Route path="/galerie" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
             </Routes>
-          </div>
+          </PageTransition>
           <Footer />
           <WhatsAppButton />
           {showModal && <SubscriptionModal onClose={() => setShowModal(false)} />}

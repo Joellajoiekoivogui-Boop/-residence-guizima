@@ -31,10 +31,11 @@ export default function LoungePage() {
       <section className="section-padding">
         <div className="container-custom space-y-14 md:space-y-24">
           {spaces.map((s, i) => (
-            <div key={s.title} className="animate-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center">
-              <img src={`${dir}/${s.img}.jpg`} alt={s.title} loading="lazy"
-                className={`w-full aspect-[4/3] lg:aspect-[3/2] object-cover rounded-xl lg:col-span-8 ${i % 2 ? 'lg:order-2' : ''}`} />
-              <div className="lg:col-span-4">
+            <div key={s.title} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center">
+              <div className={`curtain rounded-xl overflow-hidden aspect-[4/3] lg:aspect-[3/2] lg:col-span-8 ${i % 2 ? 'lg:order-2 from-end' : ''}`}>
+                <img src={`${dir}/${s.img}.jpg`} alt={s.title} loading="lazy" className="parallax w-full h-full object-cover" />
+              </div>
+              <div className="animate-on-scroll lg:col-span-4">
                 <h2 className="section-title">{s.title}</h2>
                 <p className="mt-4 text-lg text-dark-600">{s.desc}</p>
               </div>
@@ -48,8 +49,10 @@ export default function LoungePage() {
           <h2 className="section-title">Les salons privés</h2>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-4 gap-y-8 mt-8 md:mt-12">
             {salons.map(([file, label, span]) => (
-              <figure key={file} className={`animate-on-scroll ${span}`}>
-                <img src={`${dir}/${file}.jpg`} alt={label} className={`w-full h-64 md:h-80 object-cover rounded-xl ${file === 'salon-labe' ? 'object-top' : ''}`} loading="lazy" />
+              <figure key={file} className={span}>
+                <div className="curtain img-zoom rounded-xl overflow-hidden h-64 md:h-80">
+                  <img src={`${dir}/${file}.jpg`} alt={label} className={`w-full h-full object-cover ${file === 'salon-labe' ? 'object-top' : ''}`} loading="lazy" />
+                </div>
                 <figcaption className="mt-3 text-dark-700">{label}</figcaption>
               </figure>
             ))}

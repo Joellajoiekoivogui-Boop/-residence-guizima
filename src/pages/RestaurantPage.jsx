@@ -72,7 +72,7 @@ export default function RestaurantPage() {
           </div>
 
           {/* Menu items */}
-          <div className="max-w-4xl divide-y divide-dark-200 border-t border-dark-200">
+          <div key={activeCategory} className="list-in max-w-4xl divide-y divide-dark-200 border-t border-dark-200">
             {filtered.map((item) => (
               <div
                 key={item.id}

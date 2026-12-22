@@ -1,0 +1,61 @@
+import { useEffect, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
+
+const dir = '/images/nabele';
+const slides = [
+  { img: 'piscine-nuit', label: 'La piscine', cls: 'object-[center_72%] md:object-[center_58%]' },
+  { img: 'club-salle', label: 'La boîte américaine', cls: 'object-center' },
+  { img: 'bar-comptoir', label: 'Le bar', cls: 'object-[center_45%]' },
+  { img: 'chambre-turquoise', label: 'Les chambres', cls: 'object-[center_60%]' },
+  { img: 'entree', label: "L'entrée", cls: 'object-[center_35%]' },
+];
+const DURATION = 5000;
+const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Diaporama d'accueil : fondu enchaîné, lent mouvement de caméra et lumières de boîte qui balaient la photo. */
+export default function HeroSlides() {
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(() => !prefersStill());
+  const [loaded, setLoaded] = useState(1); // la première photo s'affiche seule, les autres ensuite
+
+  useEffect(() => {
+    const t = setTimeout(() => setLoaded(slides.length), 1500);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => setActive((i) => (i + 1) % slides.length), DURATION);
+    return () => clearTimeout(t);
+  }, [playing, active]);
+
+  return (
+    <div className={`hero-stage ${playing ? '' : 'is-paused'}`}>
+      {slides.slice(0, loaded).map((s, i) => (
+        <img key={s.img} src={`${dir}/${s.img}.jpg`} alt={i === active ? s.label : ''} aria-hidden={i !== active}
+          fetchPriority={i === 0 ? 'high' : 'low'}
+          className={`hero-slide ${s.cls} ${i === active ? 'is-active' : ''}`} />
+      ))}
+      <span className="hero-light hero-light-a" aria-hidden="true" />
+      <span className="hero-light hero-light-b" aria-hidden="true" />
+
+      <div className="absolute inset-x-3 bottom-3 md:inset-x-4 md:bottom-4 flex items-end justify-between gap-3">
+        <div className="flex items-center gap-1 rounded-full bg-white/95 p-1 pr-3 shadow-sm">
+          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Mettre le diaporama en pause' : 'Lancer le diaporama'}
+            className="w-9 h-9 rounded-full flex items-center justify-center text-dark-900 hover:bg-dark-100">
+            {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+          </button>
+          {slides.map((s, i) => (
+            <button key={s.img} onClick={() => setActive(i)} aria-label={`Voir : ${s.label}`} aria-current={i === active}
+              className="h-9 px-1 shrink-0 flex items-center">
+              <span className={`relative block h-1.5 rounded-full bg-dark-200 overflow-hidden transition-[width] duration-500 ${i === active ? 'w-10' : 'w-3'}`}>
+                {i === active && <span key={`${active}-${playing}`} className="hero-progress" style={{ animationDuration: `${DURATION}ms` }} />}
+              </span>
+            </button>
+          ))}
+        </div>
+        <span key={active} className="hero-caption rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-dark-900 shadow-sm">{slides[active].label}</span>
+      </div>
+    </div>
+  );
+}
