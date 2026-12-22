@@ -9,6 +9,8 @@ import HeroSlides from '../components/HeroSlides';
 import DayTimeline from '../components/DayTimeline';
 import QuickBooking from '../components/QuickBooking';
 import StayPrices from '../components/StayPrices';
+import EventCard from '../components/EventCard';
+import { upcomingEvents } from '../data/events';
 import RoomCard from '../components/RoomCard';
 
 const dir = '/images/nabele';
@@ -42,6 +44,7 @@ const dishes = ['Poisson braisé', 'Poulet entier', 'Shawarma viande', 'Foufou b
 
 export default function HomePage() {
   useScrollAnimation();
+  const [nextEvent] = upcomingEvents();
   useEffect(() => {
     document.title = `${site.name} — Hôtel, restaurant, piscine et boîte américaine`;
   }, []);
@@ -93,12 +96,20 @@ export default function HomePage() {
 
       {/* Événements */}
       <section className="section-padding bg-white !pt-0">
-        <div className="plate container-custom px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
-          <div>
-            <h2 className="font-display uppercase text-3xl md:text-4xl">Un événement <span className="text-glow">à annoncer&nbsp;?</span></h2>
-            <p className="mt-3 max-w-xl text-lg">Mariage, anniversaire, cérémonie ou concert&nbsp;: créez votre affiche et partagez-la en statut ou en story.</p>
+        <div className="container-custom">
+          {nextEvent && (
+            <div className="mb-6 md:mb-8">
+              <h2 className="section-title text-center mb-8 md:mb-10">Prochain <span>événement</span></h2>
+              <EventCard event={nextEvent} />
+            </div>
+          )}
+          <div className="plate px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
+            <div>
+              <h2 className="font-display uppercase text-3xl md:text-4xl">Votre événement <span className="text-glow">chez nous</span></h2>
+              <p className="mt-3 max-w-xl text-lg">Mariage, anniversaire, cérémonie ou concert&nbsp;: réservez sur WhatsApp, nous préparons et publions votre affiche.</p>
+            </div>
+            <Link to="/evenements" className="btn-brand shrink-0">Voir et réserver</Link>
           </div>
-          <Link to="/evenements" className="btn-brand shrink-0">Créer mon affiche</Link>
         </div>
       </section>
 
