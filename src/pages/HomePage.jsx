@@ -168,6 +168,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Événements */}
+      <section className="section-padding bg-white !pt-0">
+        <div className="plate container-custom px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
+          <div>
+            <h2 className="font-display uppercase text-3xl md:text-4xl">Un événement <span className="text-glow">à annoncer&nbsp;?</span></h2>
+            <p className="mt-3 max-w-xl text-lg">Mariage, anniversaire, cérémonie ou concert&nbsp;: créez votre affiche et partagez-la en statut ou en story.</p>
+          </div>
+          <Link to="/evenements" className="btn-brand shrink-0">Créer mon affiche</Link>
+        </div>
+      </section>
+
       {/* Venir */}
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">

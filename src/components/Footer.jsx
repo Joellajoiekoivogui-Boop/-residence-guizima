@@ -50,6 +50,7 @@ export default function Footer() {
                 { to: '/restaurant', l: 'Restaurant' },
                 { to: '/lounge', l: 'Boîte & Lounge' },
                 { to: '/piscine', l: 'Piscine' },
+                { to: '/evenements', l: 'Événements' },
                 { to: '/galerie', l: 'Galerie' },
                 { to: '/contact', l: 'Contact' },
               ].map(({ to, l }) => (

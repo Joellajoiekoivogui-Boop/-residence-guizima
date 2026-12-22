@@ -10,6 +10,7 @@ const navLinks = [
   { path: '/restaurant', label: 'Restaurant' },
   { path: '/lounge', label: 'Boîte & Lounge' },
   { path: '/piscine', label: 'Piscine' },
+  { path: '/evenements', label: 'Événements' },
   { path: '/galerie', label: 'Galerie' },
   { path: '/contact', label: 'Contact' },
 ];
@@ -57,8 +58,8 @@ export default function Navbar({ onSubscribe }) {
             </div>
 
             {/* Liens — zone centrale (centrée) */}
-            <div className="hidden xl:flex items-center gap-1 shrink-0">
-              {navLinks.map((link) => (
+            <div className="hidden xl:flex items-center gap-0.5 shrink-0">
+              {navLinks.slice(1).map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
