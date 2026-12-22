@@ -101,11 +101,12 @@ export default function PoolPage() {
             <p className="mt-4 text-lg text-dark-600 max-w-2xl mx-auto text-center">Pour des raisons d'hygiène et de sécurité, seules les tenues adaptées à la baignade sont autorisées.</p>
             <div className="mt-8 grid md:grid-cols-2 gap-5">
               {[
-                { title: 'Autorisées', list: allowed, Icon: Check, tone: 'bg-forest-600', head: 'bg-forest-600', edge: '!border-forest-600' },
-                { title: 'Interdites', list: forbidden, Icon: X, tone: 'bg-red-600', head: 'bg-red-600', edge: '!border-red-600' },
-              ].map(({ title, list, Icon, tone, head, edge }) => (
+                { title: 'Tenues autorisées', img: 'tenues-autorisees', alt: 'Exemples autorisés : maillots une pièce et deux pièces, boxer et short de natation', list: allowed, Icon: Check, tone: 'bg-forest-600', head: 'bg-forest-600', edge: '!border-forest-600' },
+                { title: 'Tenues interdites', img: 'tenues-interdites', alt: 'Exemples interdits : t-shirt, débardeur, jean, robe, leggings, short de ville', list: forbidden, Icon: X, tone: 'bg-red-600', head: 'bg-red-600', edge: '!border-red-600' },
+              ].map(({ title, img, alt, list, Icon, tone, head, edge }) => (
                 <div key={title} className={`card ${edge}`}>
                   <h3 className={`px-4 py-3 text-center font-display text-2xl text-white ${head}`}>{title}</h3>
+                  <img src={`/images/nabele/${img}.jpg`} alt={alt} className="w-full aspect-square object-cover object-top" loading="lazy" />
                   <ul className="stagger space-y-4 p-5 md:p-7">
                     {list.map((item) => (
                       <li key={item} className="animate-on-scroll flex items-start gap-3 text-dark-700">

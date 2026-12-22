@@ -6,11 +6,21 @@ import { site, whatsappLink } from '../data/site';
 import { gnf } from '../data/rooms';
 import { menuCategories, menuItems } from '../data/menuItems';
 
+// Images de l'affiche des boissons, une par rubrique.
+const drinkImages = {
+  bouteilles: { src: '/images/nabele/boisson-bouteille.jpg', alt: 'Bouteille de bière' },
+  boites: { src: '/images/nabele/boisson-boite.jpg', alt: 'Boisson en boîte' },
+  jus: { src: '/images/nabele/boisson-lait-jus.jpg', alt: "Brique de lait et jus d'orange" },
+  liqueurs: { src: '/images/nabele/boisson-liqueur.jpg', alt: 'Bouteille de whisky' },
+};
+
 export default function RestaurantPage() {
   useScrollAnimation();
   const [activeCategory, setActiveCategory] = useState('poissons');
 
   const filtered = menuItems.filter(item => item.category === activeCategory);
+
+  const drink = drinkImages[activeCategory];
 
   return (
     <main>
@@ -73,7 +83,9 @@ export default function RestaurantPage() {
           </div>
 
           {/* Menu items */}
-          <div key={activeCategory} className="list-in board">
+          <div key={activeCategory} className={drink ? 'grid md:grid-cols-[200px_1fr] gap-6 md:gap-10 items-start' : ''}>
+          {drink && <img src={drink.src} alt={drink.alt} className="hero-rise mx-auto h-52 md:h-[380px] w-auto object-contain md:sticky md:top-28" />}
+          <div className="list-in board">
             {filtered.map((item) => (
               <div
                 key={item.id}
@@ -97,6 +109,7 @@ export default function RestaurantPage() {
                 <span className="price-pill">{item.prices && 'Dès '}{gnf(item.price)}</span>
               </div>
             ))}
+          </div>
           </div>
         </div>
       </section>
