@@ -20,8 +20,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div>
-            <Link to="/" className="inline-block bg-white rounded-2xl p-3 mb-4">
-              <img src="/images/nabele/logo.jpg" alt="Massagui et Fils — Nabele Plus / Nabele" className="w-48 h-auto" loading="lazy" />
+            <Link to="/" className="inline-block mb-4">
+              <img src="/images/nabele/logo.png" alt="Massagui et Fils — Nabele Plus / Nabele" className="w-56 h-auto" loading="lazy" />
             </Link>
             <p className="text-dark-400 text-sm leading-relaxed mb-4">
               Hôtel, restaurant, piscine et boîte américaine réunis en un seul lieu, par Massagui et Fils.

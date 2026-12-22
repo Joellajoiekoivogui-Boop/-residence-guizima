@@ -50,8 +50,8 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
             {/* Logo — zone gauche */}
             <div className="flex-1 flex justify-start min-w-0">
               <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink min-w-0">
-                <span className="h-10 sm:h-11 shrink-0 rounded-xl bg-white px-1 sm:px-1.5 flex items-center shadow-lg shadow-black/10">
-                  <img src="/images/nabele/logo-mk.png" alt="" className="h-7 sm:h-9 w-auto" />
+                <span className="shrink-0 flex items-center">
+                  <img src="/images/nabele/logo-mk.png" alt="" className="h-9 sm:h-12 w-auto" />
                 </span>
                 <span className="flex flex-col justify-center gap-[3px] min-w-0">
                   <span className={`font-display font-semibold text-[15px] sm:text-[17px] leading-none tracking-tight transition-colors truncate ${

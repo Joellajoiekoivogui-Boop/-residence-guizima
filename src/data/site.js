@@ -6,9 +6,9 @@ export const site = {
   name: 'Complexe Nabele Plus',
   company: 'Massagui et Fils',
 
-  // À CONFIRMER : coordonnées reprises de l'ancien site.
-  whatsapp: '224621997257',
-  phone: '+224 621 997 257',
+  // Email et adresse À CONFIRMER : repris de l'ancien site.
+  whatsapp: '224611732841',
+  phone: '+224 611 73 28 41',
   email: 'guizima2021@gmail.com',
   address: 'Dapomba, Conakry, Guinée',
 
