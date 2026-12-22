@@ -10,6 +10,14 @@ export const menuCategories = [
   { id: "liqueurs", label: "Vins & Liqueurs", icon: "🥃" },
 ];
 
+// Images de l'affiche des boissons, une par rubrique.
+export const drinkImages = {
+  bouteilles: { src: '/images/nabele/boisson-bouteille.jpg', alt: 'Bouteille de bière' },
+  boites: { src: '/images/nabele/boisson-boite.jpg', alt: 'Boisson en boîte' },
+  jus: { src: '/images/nabele/boisson-lait-jus.jpg', alt: "Brique de lait et jus d'orange" },
+  liqueurs: { src: '/images/nabele/boisson-liqueur.jpg', alt: 'Bouteille de whisky' },
+};
+
 export const menuItems = [
   /* Poissons */
   { id: 1, category: "poissons", name: "Poisson braisé", price: 80000, description: "Au choix : salade, frites ou attiéké", prices: [80000, 100000, 120000, 130000, 150000] },

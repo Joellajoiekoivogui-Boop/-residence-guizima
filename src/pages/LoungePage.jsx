@@ -1,6 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScroll';
 import { whatsappLink } from '../data/site';
+import DrinkWheel from '../components/DrinkWheel';
 import PageHero from '../components/PageHero';
 
 const dir = '/images/nabele';
@@ -42,6 +43,14 @@ export default function LoungePage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="boissons" className="section-padding bg-white !pt-0">
+        <div className="container-custom max-w-5xl">
+          <h2 className="section-title text-center">Nos <span>boissons</span></h2>
+          <p className="mt-3 text-center text-lg text-dark-600">Touchez une boisson pour voir les prix.</p>
+          <DrinkWheel />
         </div>
       </section>
 

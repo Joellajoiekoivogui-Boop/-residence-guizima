@@ -4,15 +4,7 @@ import PageHero from '../components/PageHero';
 import { useScrollAnimation } from '../hooks/useScroll';
 import { site, whatsappLink } from '../data/site';
 import { gnf } from '../data/rooms';
-import { menuCategories, menuItems } from '../data/menuItems';
-
-// Images de l'affiche des boissons, une par rubrique.
-const drinkImages = {
-  bouteilles: { src: '/images/nabele/boisson-bouteille.jpg', alt: 'Bouteille de bière' },
-  boites: { src: '/images/nabele/boisson-boite.jpg', alt: 'Boisson en boîte' },
-  jus: { src: '/images/nabele/boisson-lait-jus.jpg', alt: "Brique de lait et jus d'orange" },
-  liqueurs: { src: '/images/nabele/boisson-liqueur.jpg', alt: 'Bouteille de whisky' },
-};
+import { drinkImages, menuCategories, menuItems } from '../data/menuItems';
 
 export default function RestaurantPage() {
   useScrollAnimation();
