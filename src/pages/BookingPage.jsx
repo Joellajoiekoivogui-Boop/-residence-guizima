@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PartyPopper, Check } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScroll';
 import { whatsappLink } from '../data/site';
-import { rooms } from '../data/rooms';
+import { rooms, formatPrice } from '../data/rooms';
 
 export default function BookingPage() {
   useScrollAnimation();
@@ -28,7 +28,7 @@ export default function BookingPage() {
     e.preventDefault();
 
     const roomName = selectedRoom ? selectedRoom.name : form.roomId;
-    const totalStr = selectedRoom ? `${total.toLocaleString('fr-FR')} GNF` : 'Non calculé';
+    const totalStr = selectedRoom?.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer';
 
     const message =
       `🏨 *Nouvelle Réservation — Complexe Nabele Plus*\n\n` +
@@ -71,7 +71,7 @@ export default function BookingPage() {
               <p className="text-sm text-dark-400 mb-2">Récapitulatif :</p>
               <p className="text-dark-900 dark:text-white font-semibold">{selectedRoom.name}</p>
               <p className="text-sm text-dark-500">{form.checkIn} → {form.checkOut} ({nights} nuit{nights > 1 ? 's' : ''})</p>
-              <p className="text-brand-500 font-display text-xl font-bold mt-2">{total.toLocaleString('fr-FR')} GNF</p>
+              <p className="text-brand-500 font-display text-xl font-bold mt-2">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</p>
             </div>
           )}
           <p className="text-dark-400 text-sm mb-6">
@@ -129,7 +129,7 @@ export default function BookingPage() {
                 <select required value={form.roomId} onChange={e => update('roomId', e.target.value)} className="input-luxury">
                   <option value="">Choisir une chambre</option>
                   {rooms.map(r => (
-                    <option key={r.id} value={r.id}>{r.name} — {r.price.toLocaleString('fr-FR')} GNF/nuit</option>
+                    <option key={r.id} value={r.id}>{r.name} — {formatPrice(r)}</option>
                   ))}
                 </select>
               </div>
@@ -164,7 +164,7 @@ export default function BookingPage() {
                   <>
                     <img src={selectedRoom.image} alt={selectedRoom.name} className="w-full h-40 object-cover rounded-xl mb-4" />
                     <p className="font-semibold text-dark-900 dark:text-white">{selectedRoom.name}</p>
-                    <p className="text-sm text-dark-400 mb-4">{selectedRoom.price.toLocaleString('fr-FR')} GNF / nuit</p>
+                    <p className="text-sm text-dark-400 mb-4">{formatPrice(selectedRoom)}</p>
                     <div className="border-t border-dark-200 dark:border-dark-700 pt-4 space-y-2">
                       <div className="flex justify-between text-sm">
                         <span className="text-dark-500">Nuits</span>
@@ -176,7 +176,7 @@ export default function BookingPage() {
                       </div>
                       <div className="border-t border-dark-200 dark:border-dark-700 pt-3 flex justify-between">
                         <span className="font-semibold text-dark-900 dark:text-white">Total</span>
-                        <span className="font-display text-2xl font-bold text-brand-500">{total.toLocaleString('fr-FR')} GNF</span>
+                        <span className="font-display text-xl font-bold text-brand-500">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</span>
                       </div>
                     </div>
                   </>

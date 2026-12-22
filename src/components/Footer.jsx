@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import {
-  BedDouble, UtensilsCrossed, Waves, Martini, Hamburger,
+  BedDouble, UtensilsCrossed, Waves, Martini, Disc3,
   MapPin, Phone, MessageCircle, Mail, Clock,
 } from 'lucide-react';
 import { site, whatsappLink } from '../data/site';
 
 const services = [
-  { icon: Hamburger, label: 'Boîte américaine' },
+  { icon: Disc3, label: 'Boîte américaine' },
   { icon: UtensilsCrossed, label: 'Restaurant' },
   { icon: BedDouble, label: 'Hôtel' },
   { icon: Waves, label: 'Piscine' },
@@ -24,7 +24,7 @@ export default function Footer() {
               <img src="/images/nabele/logo.jpg" alt="Massagui et Fils — Nabele Plus / Nabele" className="w-48 h-auto" loading="lazy" />
             </Link>
             <p className="text-dark-400 text-sm leading-relaxed mb-4">
-              Hôtel, restaurant, piscine et lounge réunis en un seul lieu, par Massagui et Fils.
+              Hôtel, restaurant, piscine et boîte américaine réunis en un seul lieu, par Massagui et Fils.
             </p>
             {site.facebook && (
               <a
@@ -48,7 +48,7 @@ export default function Footer() {
                 { to: '/a-propos', l: 'À propos' },
                 { to: '/chambres', l: 'Nos Chambres' },
                 { to: '/restaurant', l: 'Restaurant' },
-                { to: '/lounge', l: 'Lounge & Bar' },
+                { to: '/lounge', l: 'Boîte & Lounge' },
                 { to: '/piscine', l: 'Piscine' },
                 { to: '/galerie', l: 'Galerie' },
                 { to: '/contact', l: 'Contact' },

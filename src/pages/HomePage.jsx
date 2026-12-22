@@ -1,15 +1,13 @@
 import { Link } from 'react-router-dom';
 import {
-  BedDouble, UtensilsCrossed, Waves, Martini, Users, Ruler,
+  BedDouble, UtensilsCrossed, Waves, Martini, Users,
   Sun, Moon, Cake, PartyPopper, Wind, ArrowRight,
 } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScroll';
-import { rooms } from '../data/rooms';
+import { rooms, formatPrice } from '../data/rooms';
 
 export default function HomePage() {
   useScrollAnimation();
-
-  const featuredRooms = rooms.filter(r => r.featured);
 
   return (
     <main>
@@ -30,7 +28,7 @@ export default function HomePage() {
             Complexe <span className="text-gradient-brand whitespace-nowrap">Nabele Plus</span>
           </h1>
           <p className="text-white/80 text-lg md:text-xl max-w-2xl mx-auto mb-10 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            Hôtel, restaurant, piscine et lounge réunis en un seul lieu.
+            Hôtel, restaurant, piscine et boîte américaine réunis en un seul lieu.
             Restaurant ouvert tous les jours de 12h à 4h.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
@@ -65,10 +63,10 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: BedDouble, title: "Hôtel", desc: "Des chambres climatisées, petit-déjeuner inclus", link: "/chambres" },
+              { icon: BedDouble, title: "Hôtel", desc: "Des chambres colorées avec lit double", link: "/chambres" },
               { icon: UtensilsCrossed, title: "Restaurant", desc: "Poisson braisé, poulet, shawarma et foufou banane", link: "/restaurant" },
               { icon: Waves, title: "Piscine", desc: "Un bassin illuminé, de jour comme de nuit", link: "/piscine" },
-              { icon: Martini, title: "Lounge & Bar", desc: "Bar, salons climatisés et terrasse couverte", link: "/lounge" },
+              { icon: Martini, title: "Boîte & Lounge", desc: "Piste, bar et salons privés", link: "/lounge" },
             ].map((service, i) => (
               <Link
                 key={service.title}
@@ -146,8 +144,8 @@ export default function HomePage() {
               <div className="relative">
                 <div className="rounded-2xl overflow-hidden shadow-2xl img-zoom">
                   <img
-                    src="/images/nabele/terrasse-lounge.jpg"
-                    alt="Terrasse couverte du Complexe Nabele Plus"
+                    src="/images/nabele/entree.jpg"
+                    alt="Entrée du Complexe Nabele Plus avec son enseigne lumineuse"
                     className="w-full h-[500px] object-cover"
                     loading="lazy"
                   />
@@ -174,7 +172,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredRooms.map((room, i) => (
+            {rooms.map((room, i) => (
               <Link
                 key={room.id}
                 to={`/chambres/${room.slug}`}
@@ -189,7 +187,7 @@ export default function HomePage() {
                     loading="lazy"
                   />
                   <div className="absolute top-4 right-4 bg-brand-500 text-dark-950 px-3 py-1 rounded-full text-sm font-semibold">
-                    {room.price.toLocaleString('fr-FR')} GNF
+                    {formatPrice(room)}
                   </div>
                 </div>
                 <div className="p-6">
@@ -199,7 +197,6 @@ export default function HomePage() {
                   <p className="text-dark-500 dark:text-dark-400 text-sm mb-4 line-clamp-2">{room.description}</p>
                   <div className="flex items-center gap-4 text-xs text-dark-400">
                     <span className="inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5" strokeWidth={1.75} /> {room.capacity} pers.</span>
-                    <span className="inline-flex items-center gap-1.5"><Ruler className="w-3.5 h-3.5" strokeWidth={1.75} /> {room.size} m²</span>
                   </div>
                 </div>
               </Link>
@@ -210,6 +207,33 @@ export default function HomePage() {
             <Link to="/chambres" className="btn-outline-brand gap-2">
               Voir toutes les chambres <ArrowRight className="w-4 h-4" strokeWidth={2} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ========== BOÎTE & LOUNGE ========== */}
+      <section className="section-padding bg-dark-950">
+        <div className="container-custom mx-auto">
+          <div className="text-center mb-12 animate-on-scroll">
+            <p className="text-brand-400 uppercase tracking-[0.2em] text-sm font-medium mb-3">Vos soirées</p>
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-4">Boîte Américaine & Lounge</h2>
+            <div className="brand-line" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+            {[
+              { src: '/images/nabele/club-salle.jpg', label: 'La salle' },
+              { src: '/images/nabele/bar-comptoir.jpg', label: 'Le bar' },
+              { src: '/images/nabele/salon-labe.jpg', label: 'Les salons privés' },
+            ].map((p, i) => (
+              <Link key={p.src} to="/lounge" className="animate-on-scroll group relative h-72 rounded-2xl overflow-hidden" style={{ animationDelay: `${i * 100}ms` }}>
+                <img src={p.src} alt={p.label} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                <p className="absolute bottom-4 left-5 font-display text-xl font-semibold text-white">{p.label}</p>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center animate-on-scroll">
+            <Link to="/lounge" className="btn-outline-brand gap-2">Découvrir l'ambiance <ArrowRight className="w-4 h-4" strokeWidth={2} /></Link>
           </div>
         </div>
       </section>

@@ -9,7 +9,7 @@ export default function AboutPage() {
     <main>
       {/* Hero */}
       <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/nabele/piscine-vue-ensemble.jpg')" }} />
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/nabele/entree.jpg')" }} />
         <div className="absolute inset-0 bg-dark-950/60" />
         <div className="relative z-10 text-center px-4">
           <p className="text-brand-400 uppercase tracking-[0.3em] text-sm mb-3">Notre Histoire</p>
@@ -47,7 +47,7 @@ export default function AboutPage() {
                   <img src="/images/nabele/salon-vip.jpg" alt="Salon capitonné" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
                 <div className="rounded-2xl overflow-hidden h-64 img-zoom">
-                  <img src="/images/nabele/bar.jpg" alt="Bar" className="w-full h-full object-cover object-center" loading="lazy" />
+                  <img src="/images/nabele/club-piste.jpg" alt="Boîte américaine" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
                 <div className="rounded-2xl overflow-hidden h-64 mt-8 img-zoom">
                   <img src="/images/nabele/terrasse-lounge.jpg" alt="Terrasse couverte" className="w-full h-full object-cover object-center" loading="lazy" />

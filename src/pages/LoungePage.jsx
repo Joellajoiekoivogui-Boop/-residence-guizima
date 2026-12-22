@@ -8,11 +8,11 @@ export default function LoungePage() {
   return (
     <main>
       <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/nabele/salon-vip.jpg')" }} />
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/nabele/club-salle.jpg')" }} />
         <div className="absolute inset-0 bg-dark-950/50" />
         <div className="relative z-10 text-center px-4">
           <p className="text-brand-400 uppercase tracking-[0.3em] text-sm mb-3">Ambiance & Détente</p>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white">Lounge & Bar</h1>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white">Boîte & Lounge</h1>
           <div className="branden-line mt-4" />
         </div>
       </section>
@@ -26,8 +26,8 @@ export default function LoungePage() {
             </h2>
             <div className="branden-line" />
             <p className="text-dark-600 dark:text-dark-300 leading-relaxed mt-6">
-              Bar éclairé, salons climatisés et terrasse couverte : choisissez votre coin pour partager un verre
-              ou un repas entre amis.
+              Boîte américaine, bar, salons privés et terrasse couverte : choisissez votre coin pour partager un verre
+              ou danser entre amis.
             </p>
           </div>
 
@@ -35,12 +35,20 @@ export default function LoungePage() {
           <div className="space-y-20">
             {[
               {
-                title: "Le Bar", desc: "Un comptoir au cœur du salon, ses étagères lumineuses et une carte de bières, de jus, de vins et de liqueurs.",
-                img: "/images/nabele/bar.jpg", reverse: false
+                title: "La Boîte Américaine", desc: "Jeux de lumière, lasers et grandes enceintes : la piste est entourée de banquettes pour profiter de la soirée.",
+                img: "/images/nabele/club-piste.jpg", reverse: false
               },
               {
-                title: "Les Salons", desc: "Banquettes confortables, murs capitonnés et climatisation, avec vue sur la piscine depuis les baies vitrées.",
-                img: "/images/nabele/salon-lounge.jpg", reverse: true
+                title: "Le Bar", desc: "Un comptoir lumineux sous une voûte végétale, et une carte de bières, de jus, de vins et de liqueurs.",
+                img: "/images/nabele/bar-comptoir.jpg", reverse: true
+              },
+              {
+                title: "Les Salons Privés", desc: "Des espaces capitonnés, chacun avec sa couleur et son décor, comme le salon Labé (Fouta).",
+                img: "/images/nabele/salon-labe.jpg", reverse: false
+              },
+              {
+                title: "La Chicha", desc: "Un large choix de narguilés, à savourer dans les salons ou au bord de la piscine.",
+                img: "/images/nabele/chicha.jpg", reverse: true
               },
               {
                 title: "La Terrasse Couverte", desc: "Un grand espace ouvert et abrité, idéal pour se retrouver en groupe.",
@@ -59,6 +67,22 @@ export default function LoungePage() {
                     <img src={item.img} alt={item.title} className="w-full h-[240px] sm:h-[340px] md:h-[400px] object-cover" loading="lazy" />
                   </div>
                 </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Salons */}
+          <div className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              ['salon-home', 'Salon bleu capitonné'],
+              ['salon-dore', 'Salon vert et doré'],
+              ['salon-bordeaux', 'Salon bordeaux'],
+              ['salon-vip', 'Salon capitonné en U'],
+              ['salon-lounge', 'Salon avec vue sur la piscine'],
+              ['club-salon-blanc', 'Banquettes de la grande salle'],
+            ].map(([file, alt]) => (
+              <div key={file} className="animate-on-scroll rounded-2xl overflow-hidden h-64 img-zoom">
+                <img src={`/images/nabele/${file}.jpg`} alt={alt} className="w-full h-full object-cover" loading="lazy" />
               </div>
             ))}
           </div>

@@ -12,11 +12,27 @@ export const galleryImages = [
   { id: 9, src: `${dir}/poisson-braise.jpg`, alt: 'Poisson braisé, frites et salade', category: 'restaurant' },
   { id: 10, src: `${dir}/poulet.jpg`, alt: 'Poulet et attiéké', category: 'restaurant' },
   { id: 11, src: `${dir}/shawarma.jpg`, alt: 'Shawarma', category: 'restaurant' },
+  { id: 12, src: `${dir}/entree.jpg`, alt: 'Entrée et enseigne lumineuse', category: 'boite' },
+  { id: 13, src: `${dir}/club-salle.jpg`, alt: 'La grande salle et le bar', category: 'boite' },
+  { id: 14, src: `${dir}/club-piste.jpg`, alt: 'La piste et ses lumières', category: 'boite' },
+  { id: 15, src: `${dir}/club-salon-blanc.jpg`, alt: 'Banquettes et jeux de laser', category: 'boite' },
+  { id: 16, src: `${dir}/bar-comptoir.jpg`, alt: 'Le comptoir du bar', category: 'boite' },
+  { id: 17, src: `${dir}/bar-bouteilles.jpg`, alt: 'Les étagères du bar', category: 'boite' },
+  { id: 18, src: `${dir}/chicha.jpg`, alt: 'Le coin chicha', category: 'boite' },
+  { id: 19, src: `${dir}/salon-labe.jpg`, alt: 'Salon Labé (Fouta)', category: 'lounge' },
+  { id: 20, src: `${dir}/salon-home.jpg`, alt: 'Salon bleu capitonné', category: 'lounge' },
+  { id: 21, src: `${dir}/salon-dore.jpg`, alt: 'Salon vert et doré', category: 'lounge' },
+  { id: 22, src: `${dir}/salon-bordeaux.jpg`, alt: 'Salon bordeaux', category: 'lounge' },
+  { id: 23, src: `${dir}/chambre-turquoise.jpg`, alt: 'Chambre Turquoise', category: 'chambres' },
+  { id: 24, src: `${dir}/chambre-orange.jpg`, alt: 'Chambre Orange', category: 'chambres' },
+  { id: 25, src: `${dir}/chambre-rose.jpg`, alt: 'Chambre Rose', category: 'chambres' },
 ];
 
 export const galleryCategories = [
   { id: 'all', label: 'Tout' },
   { id: 'piscine', label: 'Piscine' },
-  { id: 'lounge', label: 'Lounge & Bar' },
+  { id: 'boite', label: 'Boîte & Bar' },
+  { id: 'lounge', label: 'Salons' },
+  { id: 'chambres', label: 'Chambres' },
   { id: 'restaurant', label: 'Restaurant' },
 ];

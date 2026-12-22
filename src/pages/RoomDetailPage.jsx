@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState } from 'react';
-import { Users, Ruler, Sparkles, Check, DoorOpen, ArrowRight } from 'lucide-react';
-import { rooms } from '../data/rooms';
+import { Users, Check, DoorOpen, ArrowRight } from 'lucide-react';
+import { rooms, formatPrice } from '../data/rooms';
 import { useScrollAnimation } from '../hooks/useScroll';
 
 export default function RoomDetailPage() {
@@ -41,25 +41,23 @@ export default function RoomDetailPage() {
               <div className="rounded-2xl overflow-hidden mb-4 img-zoom">
                 <img src={room.images[activeImg]} alt={room.name} className="w-full h-[400px] object-cover" />
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              {room.images.length > 1 && <div className="grid grid-cols-3 gap-3">
                 {room.images.map((img, i) => (
                   <button key={i} onClick={() => setActiveImg(i)}
                     className={`rounded-xl overflow-hidden h-24 border-2 transition-all ${i === activeImg ? 'border-brand-500 shadow-lg shadow-brand-500/20' : 'border-transparent opacity-60 hover:opacity-100'}`}>
                     <img src={img} alt="" className="w-full h-full object-cover" />
                   </button>
                 ))}
-              </div>
+              </div>}
             </div>
 
             {/* Details */}
             <div className="animate-on-scroll from-right">
-              <p className="text-brand-500 uppercase tracking-[0.2em] text-sm font-medium mb-2">{room.type}</p>
               <h1 className="font-display text-3xl md:text-4xl font-bold text-dark-900 dark:text-white mb-4">{room.name}</h1>
               <div className="branden-line-left" />
 
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="font-display text-3xl font-bold text-brand-500">{room.price.toLocaleString('fr-FR')}</span>
-                <span className="text-dark-400">GNF / nuit</span>
+                <span className="font-display text-3xl font-bold text-brand-500">{formatPrice(room)}</span>
               </div>
 
               <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-8">{room.description}</p>
@@ -68,14 +66,6 @@ export default function RoomDetailPage() {
                 <div className="flex flex-col items-center gap-1.5">
                   <Users className="w-6 h-6 text-brand-500" strokeWidth={1.5} />
                   <p className="text-xs text-dark-400">{room.capacity} pers.</p>
-                </div>
-                <div className="flex flex-col items-center gap-1.5">
-                  <Ruler className="w-6 h-6 text-brand-500" strokeWidth={1.5} />
-                  <p className="text-xs text-dark-400">{room.size} m²</p>
-                </div>
-                <div className="flex flex-col items-center gap-1.5">
-                  <Sparkles className="w-6 h-6 text-brand-500" strokeWidth={1.5} />
-                  <p className="text-xs text-dark-400">Premium</p>
                 </div>
               </div>
 
@@ -86,7 +76,7 @@ export default function RoomDetailPage() {
                   {room.amenities.map(a => (
                     <div key={a} className="flex items-center gap-2 text-sm text-dark-600 dark:text-dark-300">
                       <Check className="w-4 h-4 text-brand-500 shrink-0" strokeWidth={2.25} />
-                      <span>{a.replace(/^[^\p{L}]+/u, '')}</span>
+                      <span>{a}</span>
                     </div>
                   ))}
                 </div>

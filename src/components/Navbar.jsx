@@ -8,7 +8,7 @@ const navLinks = [
   { path: '/a-propos', label: 'À propos' },
   { path: '/chambres', label: 'Chambres' },
   { path: '/restaurant', label: 'Restaurant' },
-  { path: '/lounge', label: 'Lounge & Bar' },
+  { path: '/lounge', label: 'Boîte & Lounge' },
   { path: '/piscine', label: 'Piscine' },
   { path: '/galerie', label: 'Galerie' },
   { path: '/contact', label: 'Contact' },
