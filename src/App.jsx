@@ -50,7 +50,7 @@ export default function App() {
               <Route path="/piscine" element={<PoolPage />} />
               <Route path="/lounge" element={<LoungePage />} />
               <Route path="/espace-plein-air" element={<Navigate to="/lounge" replace />} />
-              <Route path="/evenements" element={<EventsPage />} />
+              <Route path="/evenements/:id?" element={<EventsPage />} />
               <Route path="/galerie" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
             </Routes>

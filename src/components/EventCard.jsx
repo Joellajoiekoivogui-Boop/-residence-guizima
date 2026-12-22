@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, MapPin, Share2 } from 'lucide-react';
+import { ChevronDown, Link2, MapPin, Share2 } from 'lucide-react';
 import { daysLeft } from '../data/events';
 import { site } from '../data/site';
-import { dateParts, dateText, drawPoster, formatTime, posterText } from '../lib/poster';
+import { dateParts, dateText, drawPoster, eventUrl, formatTime, posterText } from '../lib/poster';
 
 const defaultPhoto = { photo: '/images/nabele/piscine-nuit.jpg', focusY: 0.8 };
 
@@ -43,6 +43,15 @@ export default function EventCard({ event }) {
     return () => { current = false; if (url) URL.revokeObjectURL(url); };
   }, [event]);
 
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(eventUrl(event));
+      setMessage('Lien copié. Collez-le où vous voulez.');
+    } catch {
+      setMessage(`Lien de l'événement : ${eventUrl(event)}`);
+    }
+  };
+
   const share = async () => {
     if (!navigator.canShare?.({ files: [file] })) {
       const url = URL.createObjectURL(file);
@@ -51,7 +60,7 @@ export default function EventCard({ event }) {
       a.download = file.name;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
-      setMessage("L'affiche est téléchargée : ajoutez-la à votre statut ou à votre story.");
+      setMessage("L'affiche est téléchargée. Ajoutez-la à votre statut, puis collez le lien de l'événement.");
       return;
     }
     try {
@@ -77,10 +86,15 @@ export default function EventCard({ event }) {
           <MapPin className="w-6 h-6 shrink-0 text-brand-500" strokeWidth={2.5} aria-hidden="true" /> {event.place ?? site.address}
         </p>
         <Description event={event} />
+        <div className="flex flex-wrap gap-3">
         <button type="button" onClick={share} disabled={!file} className="btn-brand gap-2 disabled:opacity-60">
           <Share2 className="w-5 h-5" strokeWidth={2.5} /> Partager l'affiche
         </button>
-        <p className="text-dark-600" role="status">{message || 'En statut WhatsApp ou en story Facebook.'}</p>
+        <button type="button" onClick={copyLink} className="btn-outline-brand gap-2">
+          <Link2 className="w-5 h-5" strokeWidth={2.5} /> Copier le lien
+        </button>
+        </div>
+        <p className="max-w-full break-words text-dark-600" role="status">{message || 'En statut WhatsApp ou en story Facebook.'}</p>
       </div>
     </article>
   );

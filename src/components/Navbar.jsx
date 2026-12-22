@@ -15,6 +15,8 @@ const navLinks = [
   { path: '/contact', label: 'Contact' },
 ];
 
+const isCurrentPath = (pathname, path) => pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
+
 export default function Navbar({ onSubscribe }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isScrolled } = useScrollPosition();
@@ -64,7 +66,7 @@ export default function Navbar({ onSubscribe }) {
                   key={link.path}
                   to={link.path}
                   className={`px-3 py-2 rounded-full text-[15px] font-semibold leading-none transition-colors duration-300 ${
-                    location.pathname === link.path
+                    isCurrentPath(location.pathname, link.path)
                       ? 'text-brand-700 bg-brand-100'
                       : 'text-dark-700 hover:text-brand-600'
                   }`}
@@ -121,7 +123,7 @@ export default function Navbar({ onSubscribe }) {
               key={link.path}
               to={link.path}
               className={`px-4 py-3 rounded-full font-display text-2xl transition-colors duration-200 ${
-                location.pathname === link.path
+                isCurrentPath(location.pathname, link.path)
                   ? 'text-brand-500 bg-brand-500/10'
                   : 'text-dark-700 hover:text-brand-500 hover:bg-brand-500/5 active:bg-brand-500/10'
               }`}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { CalendarPlus, MessageCircle, X } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import EventCard from '../components/EventCard';
@@ -14,7 +15,9 @@ export default function EventsPage() {
   const [sent, setSent] = useState('');
   const [asking, setAsking] = useState(false);
   const formRef = useRef(null);
-  const events = upcomingEvents();
+  const { id } = useParams();
+  // Arrivée par le lien partagé d'un événement : il passe en premier.
+  const events = upcomingEvents().sort((a, b) => (b.id === id) - (a.id === id));
   useEffect(() => {
     document.title = `Événements à venir — ${site.name}`;
   }, []);

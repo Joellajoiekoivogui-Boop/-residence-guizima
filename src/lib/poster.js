@@ -192,10 +192,14 @@ export async function drawPoster(canvas, { type, name, date, endDate, time, plac
   };
 }
 
+/* Adresse propre à l'événement, sur le site où l'on se trouve. */
+export const eventUrl = (event) => `${window.location.origin}/evenements/${event.id}`;
+
+/* Message qui accompagne l'affiche. Court, pour que le lien reste visible ; la description est sur la page. */
 export const posterText = (event) => [
   `*${event.type} : ${event.name}*`,
   dateText(event),
   event.place ?? `${site.name}, ${site.address}`,
-  event.organizer && `Organisation : ${event.organizer}`,
-  event.description,
-].filter(Boolean).join('\n');
+  '',
+  eventUrl(event),
+].join('\n');
