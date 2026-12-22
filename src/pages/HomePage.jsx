@@ -24,7 +24,7 @@ const pool = [
   ['piscine-nuit', 'De nuit', '83%'],
   ['piscine-vue-ensemble', "Vue d'ensemble", '76%'],
   ['piscine-facade', 'Côté façade', '66%'],
-  ['piscine-reflets', 'Les reflets', '45%'],
+  ['piscine-reflets', 'Les reflets', '78%'],
 ];
 
 const salons = [
