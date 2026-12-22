@@ -56,26 +56,26 @@ export default function BookingPage() {
 
   if (submitted) {
     return (
-      <main className="pt-28 pb-16 min-h-screen flex items-center justify-center bg-white dark:bg-dark-950">
+      <main className="pt-28 pb-16 min-h-screen flex items-center justify-center bg-white">
         <div className="text-center px-4">
           <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-brand-500/15 flex items-center justify-center">
-            <MessageCircle className="w-10 h-10 text-brand-600 dark:text-brand-400" strokeWidth={1.5} />
+            <MessageCircle className="w-10 h-10 text-brand-600" strokeWidth={1.5} />
           </div>
           <h1 className="section-title mb-4">
             Dernière étape dans WhatsApp
           </h1>
-          <p className="text-dark-600 dark:text-dark-300 max-w-md mx-auto mb-4">
+          <p className="text-dark-600 max-w-md mx-auto mb-4">
             Merci {form.name}. Votre demande est prête : appuyez sur « Envoyer » dans WhatsApp pour nous la transmettre.
           </p>
           {selectedRoom && (
-            <div className="bg-dark-50 dark:bg-dark-900 rounded-xl p-6 max-w-sm mx-auto mb-8 text-left">
-              <p className="text-sm text-dark-500 dark:text-dark-300 mb-2">Récapitulatif :</p>
-              <p className="text-dark-900 dark:text-white font-semibold">{selectedRoom.name}</p>
+            <div className="border border-dark-200 rounded-xl p-6 max-w-sm mx-auto mb-8 text-left">
+              <p className="text-sm text-dark-500 mb-2">Récapitulatif :</p>
+              <p className="text-dark-900 font-semibold">{selectedRoom.name}</p>
               <p className="text-sm text-dark-500">{form.checkIn} → {form.checkOut} ({nights} nuit{nights > 1 ? 's' : ''})</p>
-              <p className="text-brand-600 dark:text-brand-400 font-display text-xl font-bold mt-2">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</p>
+              <p className="text-brand-600 font-display text-xl font-bold mt-2">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</p>
             </div>
           )}
-          <p className="text-dark-500 dark:text-dark-300 text-sm mb-6">
+          <p className="text-dark-500 text-sm mb-6">
             La réservation est confirmée quand nous vous répondons.
           </p>
           <a href={submitted} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2 mb-4">Ouvrir WhatsApp</a>
@@ -93,34 +93,34 @@ export default function BookingPage() {
       <PageHero image="/images/nabele/chambre-orange.jpg" title="Réservation" text="Remplissez le formulaire : votre demande part sur notre WhatsApp." />
 
       {/* Form */}
-      <section className="section-padding bg-white dark:bg-dark-950">
+      <section className="section-padding bg-white">
         <div className="container-custom mx-auto max-w-4xl">
           <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Left — Form fields */}
             <div className="lg:col-span-2 space-y-6 animate-on-scroll">
-              <h2 className="font-display text-2xl font-bold text-dark-900 dark:text-white">Informations</h2>
+              <h2 className="font-display text-2xl font-bold text-dark-900">Informations</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Nom complet *</label>
+                  <label className="block text-sm font-medium text-dark-700 mb-1.5">Nom complet *</label>
                   <input type="text" required value={form.name} onChange={e => update('name', e.target.value)} className="input-luxury" placeholder="Votre nom" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Email *</label>
+                  <label className="block text-sm font-medium text-dark-700 mb-1.5">Email *</label>
                   <input type="email" required value={form.email} onChange={e => update('email', e.target.value)} className="input-luxury" placeholder="email@exemple.com" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Téléphone *</label>
+                  <label className="block text-sm font-medium text-dark-700 mb-1.5">Téléphone *</label>
                   <input type="tel" required value={form.phone} onChange={e => update('phone', e.target.value)} className="input-luxury" placeholder="+224 6XX XX XX XX" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Nombre de voyageurs</label>
+                  <label className="block text-sm font-medium text-dark-700 mb-1.5">Nombre de voyageurs</label>
                   <input type="number" min="1" max="10" value={form.guests} onChange={e => update('guests', e.target.value)} className="input-luxury" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Chambre souhaitée *</label>
+                <label className="block text-sm font-medium text-dark-700 mb-1.5">Chambre souhaitée *</label>
                 <select required value={form.roomId} onChange={e => update('roomId', e.target.value)} className="input-luxury">
                   <option value="">Choisir une chambre</option>
                   {rooms.map(r => (
@@ -131,17 +131,17 @@ export default function BookingPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Date d'arrivée *</label>
+                  <label className="block text-sm font-medium text-dark-700 mb-1.5">Date d'arrivée *</label>
                   <input type="date" required value={form.checkIn} onChange={e => update('checkIn', e.target.value)} className="input-luxury" min={new Date().toISOString().split('T')[0]} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Date de départ *</label>
+                  <label className="block text-sm font-medium text-dark-700 mb-1.5">Date de départ *</label>
                   <input type="date" required value={form.checkOut} onChange={e => update('checkOut', e.target.value)} className="input-luxury" min={form.checkIn || new Date().toISOString().split('T')[0]} />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-1.5">Notes / Demandes spéciales</label>
+                <label className="block text-sm font-medium text-dark-700 mb-1.5">Notes / Demandes spéciales</label>
                 <textarea rows="3" value={form.notes} onChange={e => update('notes', e.target.value)} className="input-luxury resize-none" placeholder="Demandes particulières..." />
               </div>
 
@@ -153,30 +153,30 @@ export default function BookingPage() {
 
             {/* Right — Summary */}
             <div className="animate-on-scroll from-right">
-              <div className="sticky top-28 p-6 rounded-xl bg-dark-50 dark:bg-dark-900 border border-dark-200 dark:border-dark-700">
-                <h3 className="font-display text-lg font-semibold text-dark-900 dark:text-white mb-4">Récapitulatif</h3>
+              <div className="sticky top-28 p-6 rounded-xl bg-white border border-dark-200">
+                <h3 className="font-display text-lg font-semibold text-dark-900 mb-4">Récapitulatif</h3>
                 {selectedRoom ? (
                   <>
                     <img src={selectedRoom.image} alt={selectedRoom.name} className="w-full h-40 object-cover rounded-xl mb-4" />
-                    <p className="font-semibold text-dark-900 dark:text-white">{selectedRoom.name}</p>
-                    <p className="text-sm text-dark-500 dark:text-dark-300 mb-4">{formatPrice(selectedRoom)}</p>
-                    <div className="border-t border-dark-200 dark:border-dark-700 pt-4 space-y-2">
+                    <p className="font-semibold text-dark-900">{selectedRoom.name}</p>
+                    <p className="text-sm text-dark-500 mb-4">{formatPrice(selectedRoom)}</p>
+                    <div className="border-t border-dark-200 pt-4 space-y-2">
                       <div className="flex justify-between text-sm">
                         <span className="text-dark-500">Nuits</span>
-                        <span className="text-dark-900 dark:text-white font-medium">{nights}</span>
+                        <span className="text-dark-900 font-medium">{nights}</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-dark-500">Voyageurs</span>
-                        <span className="text-dark-900 dark:text-white font-medium">{form.guests}</span>
+                        <span className="text-dark-900 font-medium">{form.guests}</span>
                       </div>
-                      <div className="border-t border-dark-200 dark:border-dark-700 pt-3 flex justify-between">
-                        <span className="font-semibold text-dark-900 dark:text-white">Total</span>
-                        <span className="font-display text-xl font-bold text-brand-600 dark:text-brand-400">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</span>
+                      <div className="border-t border-dark-200 pt-3 flex justify-between">
+                        <span className="font-semibold text-dark-900">Total</span>
+                        <span className="font-display text-xl font-bold text-brand-600">{selectedRoom.price ? `${total.toLocaleString('fr-FR')} GNF` : 'À confirmer'}</span>
                       </div>
                     </div>
                   </>
                 ) : (
-                  <p className="text-dark-500 dark:text-dark-300 text-sm">Sélectionnez une chambre pour voir le récapitulatif.</p>
+                  <p className="text-dark-500 text-sm">Sélectionnez une chambre pour voir le récapitulatif.</p>
                 )}
               </div>
             </div>

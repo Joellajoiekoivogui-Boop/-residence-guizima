@@ -15,7 +15,7 @@ const services = [
 
 export default function Footer() {
   return (
-    <footer className="bg-dark-950 text-white pt-16 pb-8">
+    <footer className="bg-white border-t border-dark-200 pt-16 pb-8">
       <div className="container-custom mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
@@ -23,7 +23,7 @@ export default function Footer() {
             <Link to="/" className="inline-block mb-4">
               <img src="/images/nabele/logo.png" alt="Massagui et Fils — Nabélé Plus" className="w-56 h-auto" loading="lazy" />
             </Link>
-            <p className="text-dark-200 text-sm leading-relaxed mb-4">
+            <p className="text-dark-600 text-sm leading-relaxed mb-4">
               Hôtel, restaurant, piscine et boîte américaine réunis en un seul lieu, par Massagui et Fils.
             </p>
             {site.facebook && (
@@ -31,7 +31,7 @@ export default function Footer() {
                 href={site.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-dark-800 hover:bg-brand-500 text-dark-300 hover:text-dark-950 flex items-center justify-center transition-colors duration-300"
+                className="w-10 h-10 rounded-xl bg-dark-100 hover:bg-brand-500 text-dark-700 hover:text-dark-950 flex items-center justify-center transition-colors duration-300"
                 aria-label="Facebook"
               >
                 <FacebookIcon />
@@ -41,7 +41,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="font-display text-lg text-white mb-4">Navigation</h3>
+            <h3 className="font-display text-lg text-dark-900 mb-4">Navigation</h3>
             <ul className="space-y-2.5">
               {[
                 { to: '/', l: 'Accueil' },
@@ -54,7 +54,7 @@ export default function Footer() {
                 { to: '/contact', l: 'Contact' },
               ].map(({ to, l }) => (
                 <li key={to}>
-                  <Link to={to} className="text-dark-200 hover:text-brand-400 transition-colors text-sm">{l}</Link>
+                  <Link to={to} className="text-dark-600 hover:text-brand-600 transition-colors text-sm">{l}</Link>
                 </li>
               ))}
             </ul>
@@ -62,11 +62,11 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="font-display text-lg text-white mb-4">Services</h3>
-            <ul className="space-y-3 text-sm text-dark-200">
+            <h3 className="font-display text-lg text-dark-900 mb-4">Services</h3>
+            <ul className="space-y-3 text-sm text-dark-600">
               {services.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5">
-                  <Icon className="w-4 h-4 text-brand-500 shrink-0" strokeWidth={1.75} />
+                  <Icon className="w-4 h-4 text-brand-600 shrink-0" strokeWidth={1.75} />
                   <span>{label}</span>
                 </li>
               ))}
@@ -75,26 +75,26 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-display text-lg text-white mb-4">Contact</h3>
-            <ul className="space-y-3 text-sm text-dark-200">
+            <h3 className="font-display text-lg text-dark-900 mb-4">Contact</h3>
+            <ul className="space-y-3 text-sm text-dark-600">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 mt-0.5 text-brand-500 shrink-0" strokeWidth={1.75} />
+                <MapPin className="w-4 h-4 mt-0.5 text-brand-600 shrink-0" strokeWidth={1.75} />
                 <span>{site.address}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 mt-0.5 text-brand-500 shrink-0" strokeWidth={1.75} />
-                <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:text-brand-400 transition-colors">{site.phone}</a>
+                <Phone className="w-4 h-4 mt-0.5 text-brand-600 shrink-0" strokeWidth={1.75} />
+                <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:text-brand-600 transition-colors">{site.phone}</a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MessageCircle className="w-4 h-4 mt-0.5 text-brand-500 shrink-0" strokeWidth={1.75} />
-                <a href={whatsappLink('Bonjour !')} target="_blank" rel="noopener noreferrer" className="hover:text-brand-400 transition-colors">WhatsApp : {site.phone}</a>
+                <MessageCircle className="w-4 h-4 mt-0.5 text-brand-600 shrink-0" strokeWidth={1.75} />
+                <a href={whatsappLink('Bonjour !')} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600 transition-colors">WhatsApp : {site.whatsappDisplay}</a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 mt-0.5 text-brand-500 shrink-0" strokeWidth={1.75} />
-                <a href={`mailto:${site.email}`} className="hover:text-brand-400 transition-colors">{site.email}</a>
+                <Mail className="w-4 h-4 mt-0.5 text-brand-600 shrink-0" strokeWidth={1.75} />
+                <a href={`mailto:${site.email}`} className="hover:text-brand-600 transition-colors">{site.email}</a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 mt-0.5 text-brand-500 shrink-0" strokeWidth={1.75} />
+                <Clock className="w-4 h-4 mt-0.5 text-brand-600 shrink-0" strokeWidth={1.75} />
                 <span>Restaurant : tous les jours, {site.hours}</span>
               </li>
             </ul>
@@ -102,8 +102,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-dark-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-dark-300 text-sm">
+        <div className="border-t border-dark-200 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-dark-600 text-sm">
             © {new Date().getFullYear()} {site.name}. Tous droits réservés.
           </p>
         </div>

@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { useTheme } from './hooks/useTheme';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -19,7 +18,6 @@ import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 
 export default function App() {
-  const { isDark, toggleTheme } = useTheme();
   const [showModal, setShowModal] = useState(false);
 
   /* Reprendre le service de notifications si déjà abonné */
@@ -32,9 +30,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className={`min-h-screen flex flex-col ${isDark ? 'dark' : ''}`}>
-        <div className="min-h-screen flex flex-col bg-white dark:bg-dark-950 text-dark-900 dark:text-white transition-colors duration-300">
-          <Navbar isDark={isDark} toggleTheme={toggleTheme} onSubscribe={() => setShowModal(true)} />
+      <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col bg-white text-dark-900 transition-colors duration-300">
+          <Navbar onSubscribe={() => setShowModal(true)} />
           <div className="flex-1">
             <Routes>
               <Route path="/" element={<HomePage />} />

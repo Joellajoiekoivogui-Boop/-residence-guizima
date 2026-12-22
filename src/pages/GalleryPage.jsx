@@ -27,13 +27,13 @@ export default function GalleryPage() {
     };
   }, [open, move]);
 
-  const navBtn = 'absolute z-10 w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-white hover:text-dark-900 transition-colors';
+  const navBtn = 'absolute z-10 w-12 h-12 rounded-full bg-white text-dark-900 shadow-lg flex items-center justify-center hover:bg-brand-50 transition-colors';
 
   return (
     <main>
       <PageHero image="/images/nabele/salon-lounge.jpg" title="La galerie" text="Le complexe en photos. Touchez une image pour l'agrandir." />
 
-      <section className="section-padding bg-white dark:bg-dark-950">
+      <section className="section-padding bg-white">
         <div className="container-custom">
           <div className="tab-row mb-8">
             {galleryCategories.map((cat) => (
@@ -61,7 +61,7 @@ export default function GalleryPage() {
           <button className={`${navBtn} left-3 md:left-6 top-1/2 -translate-y-1/2`} onClick={(e) => { e.stopPropagation(); move(-1); }} aria-label="Photo précédente"><ChevronLeft className="w-6 h-6" /></button>
           <button className={`${navBtn} right-3 md:right-6 top-1/2 -translate-y-1/2`} onClick={(e) => { e.stopPropagation(); move(1); }} aria-label="Photo suivante"><ChevronRight className="w-6 h-6" /></button>
           <img src={images[index].src} alt={images[index].alt} onClick={(e) => e.stopPropagation()} />
-          <p className="text-white/85 px-4 text-center">{images[index].alt}</p>
+          <p className="text-dark-700 px-4 text-center">{images[index].alt}</p>
         </div>
       )}
     </main>

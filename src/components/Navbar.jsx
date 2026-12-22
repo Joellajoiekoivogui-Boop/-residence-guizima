@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bell, Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
+import { Bell, Menu, X, ArrowRight } from 'lucide-react';
 import { useScrollPosition } from '../hooks/useScroll';
 
 const navLinks = [
@@ -14,11 +14,10 @@ const navLinks = [
   { path: '/contact', label: 'Contact' },
 ];
 
-export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
+export default function Navbar({ onSubscribe }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isScrolled: scrolled } = useScrollPosition();
+  const { isScrolled } = useScrollPosition();
   const location = useLocation();
-  const isScrolled = scrolled || isMenuOpen || /^\/chambres\/./.test(location.pathname);
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -29,21 +28,13 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
     return () => { document.body.style.overflow = ''; };
   }, [isMenuOpen]);
 
-  const iconBtn = `inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-300 ${
-    isScrolled
-      ? 'text-dark-600 dark:text-dark-300 hover:bg-dark-100 dark:hover:bg-dark-800'
-      : 'text-white/90 hover:bg-white/10'
-  }`;
+  const iconBtn = 'inline-flex items-center justify-center w-10 h-10 rounded-full text-dark-700 hover:bg-dark-100 transition-colors duration-300';
 
   return (
     <>
       <header
         id="main-navbar"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? 'bg-white/95 dark:bg-dark-950/95 backdrop-blur-xl shadow-lg shadow-black/5'
-            : 'bg-gradient-to-b from-black/45 via-black/20 to-transparent'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-md shadow-dark-900/10' : ''}`}
       >
         <nav className="container-custom mx-auto px-4 md:px-8">
           <div className="flex items-center h-20 gap-3">
@@ -55,14 +46,10 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
                   <img src="/images/nabele/logo-mk.png" alt="" className="h-9 sm:h-12 w-auto" />
                 </span>
                 <span className="flex flex-col justify-center gap-[3px] min-w-0">
-                  <span className={`font-display text-[17px] sm:text-[20px] leading-none transition-colors truncate ${
-                    isScrolled ? 'text-dark-900 dark:text-white' : 'text-white'
-                  }`}>
+                  <span className={`font-display text-[17px] sm:text-[20px] leading-none transition-colors truncate text-dark-900`}>
                     Nabélé Plus
                   </span>
-                  <span className={`order-first text-xs font-medium leading-none transition-colors ${
-                    isScrolled ? 'text-brand-600 dark:text-brand-400' : 'text-brand-300'
-                  }`}>
+                  <span className={`order-first text-xs font-medium leading-none transition-colors text-brand-600`}>
                     Complexe
                   </span>
                 </span>
@@ -77,10 +64,8 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
                   to={link.path}
                   className={`px-3 py-2 rounded-full text-sm font-medium leading-none transition-colors duration-300 ${
                     location.pathname === link.path
-                      ? isScrolled ? 'text-brand-700 bg-brand-500/10 dark:text-brand-300' : 'text-dark-950 bg-white'
-                      : isScrolled
-                      ? 'text-dark-600 dark:text-dark-300 hover:text-brand-500 dark:hover:text-brand-400'
-                      : 'text-white hover:bg-white/15'
+                      ? 'text-brand-700 bg-brand-50'
+                      : 'text-dark-700 hover:text-brand-600'
                   }`}
                 >
                   {link.label}
@@ -92,12 +77,6 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
             <div className="flex-1 flex items-center justify-end gap-1 sm:gap-2 shrink-0">
               <button onClick={onSubscribe} className={iconBtn} aria-label="S'abonner aux notifications" title="Notifications">
                 <Bell className="w-[19px] h-[19px]" strokeWidth={1.75} />
-              </button>
-
-              <button id="theme-toggle" onClick={toggleTheme} className={iconBtn} aria-label="Changer de thème">
-                {isDark
-                  ? <Sun className="w-[19px] h-[19px]" strokeWidth={1.75} />
-                  : <Moon className="w-[19px] h-[19px]" strokeWidth={1.75} />}
               </button>
 
               <Link
@@ -112,9 +91,7 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
               <button
                 id="mobile-menu-toggle"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors ${
-                  isScrolled ? 'text-dark-900 dark:text-white' : 'text-white'
-                }`}
+                className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors text-dark-900`}
                 aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
                 aria-expanded={isMenuOpen}
               >
@@ -129,7 +106,7 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
 
       {/* Menu mobile — hors du header pour éviter le containing-block du backdrop-filter */}
       <div
-        className={`lg:hidden fixed left-0 right-0 z-40 bg-white dark:bg-dark-950 transition-all duration-300 overflow-y-auto ${
+        className={`lg:hidden fixed left-0 right-0 z-40 bg-white transition-all duration-300 overflow-y-auto ${
           isMenuOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-4 pointer-events-none'
@@ -145,7 +122,7 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
               className={`px-4 py-3 rounded-lg font-display text-2xl transition-colors duration-200 ${
                 location.pathname === link.path
                   ? 'text-brand-500 bg-brand-500/10'
-                  : 'text-dark-700 dark:text-dark-200 hover:text-brand-500 hover:bg-brand-500/5 active:bg-brand-500/10'
+                  : 'text-dark-700 hover:text-brand-500 hover:bg-brand-500/5 active:bg-brand-500/10'
               }`}
               style={{
                 transitionDelay: isMenuOpen ? `${i * 40}ms` : '0ms',

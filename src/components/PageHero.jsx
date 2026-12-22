@@ -8,12 +8,13 @@ export default function PageHero({ image, title, text, position = 'center' }) {
   }, [title]);
 
   return (
-    <section className="relative isolate flex items-end min-h-[420px] h-[58vh] max-h-[620px] bg-dark-950 overflow-hidden">
-      <img src={image} alt="" fetchPriority="high" className="absolute inset-0 -z-10 w-full h-full object-cover" style={{ objectPosition: position }} />
-      <div className="absolute inset-0 -z-10 hero-shade" />
-      <div className="container-custom w-full px-4 md:px-8 pb-10 md:pb-14">
-        <h1 className="font-display text-5xl md:text-7xl text-white max-w-4xl">{title}</h1>
-        {text && <p className="mt-4 text-lg text-white/85 max-w-xl">{text}</p>}
+    <section className="bg-white pt-28 md:pt-36 px-4 md:px-8">
+      <div className="container-custom">
+        <div className="lg:flex items-end justify-between gap-12">
+          <h1 className="font-display text-5xl md:text-7xl text-dark-900">{title}</h1>
+          {text && <p className="mt-4 lg:mt-0 lg:pb-2 text-lg text-dark-600 max-w-md">{text}</p>}
+        </div>
+        <img src={image} alt="" fetchPriority="high" className="mt-8 md:mt-10 w-full h-[38vh] min-h-[240px] md:h-[52vh] md:max-h-[520px] object-cover rounded-xl" style={{ objectPosition: position }} />
       </div>
     </section>
   );

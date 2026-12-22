@@ -69,7 +69,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 :focus-visible {
-  outline: 3px solid #ffbe2e;
+  outline: 3px solid #0a76c4;
   outline-offset: 3px;
 }
 
@@ -80,7 +80,7 @@ h1, h2, h3, h4, .font-display {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d1d30;
+  background: #e2eaf2;
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #1594e6, #0a76c4);
@@ -188,11 +188,6 @@ h1, h2, h3, h4, .font-display {
 /* ============================
    PHOTOS EN TÊTE DE PAGE
    ============================ */
-.hero-shade {
-  background:
-    linear-gradient(to top, rgba(7,18,31,0.94) 0%, rgba(7,18,31,0.62) 32%, rgba(7,18,31,0.08) 68%),
-    linear-gradient(to bottom, rgba(7,18,31,0.6) 0%, transparent 22%);
-}
 .hero-name {
   font-size: clamp(3.4rem, 14.2vw, 11.5rem);
   font-weight: 800;
@@ -226,26 +221,18 @@ h1, h2, h3, h4, .font-display {
    Défini dans @layer components pour que les utilitaires Tailwind
    (hidden, w-full, variantes responsives…) puissent les surcharger. */
 @layer components {
-  .btn-brand, .btn-outline-brand, .btn-light {
+  .btn-brand, .btn-outline-brand {
     @apply inline-flex items-center justify-center px-6 sm:px-7 py-3.5 min-h-[48px]
            font-semibold rounded-lg transition-colors duration-200 active:scale-[0.98];
   }
   .btn-brand { @apply bg-sun-400 text-dark-950 hover:bg-sun-300; }
-  .btn-light { @apply bg-white/15 text-white backdrop-blur-md border border-white/40 hover:bg-white hover:text-dark-950; }
   .btn-outline-brand {
     @apply border-2 border-brand-600 text-brand-700 hover:bg-brand-600 hover:text-white
-           dark:border-brand-400 dark:text-brand-300 dark:hover:bg-brand-400 dark:hover:text-dark-950;
+;
   }
 
-  .section-title { @apply font-display text-4xl md:text-5xl text-dark-900 dark:text-white; }
-  .link-arrow { @apply inline-flex items-center gap-2 font-semibold text-brand-600 dark:text-brand-300 underline-offset-4 hover:underline; }
-
-  .photo-tile {
-    @apply relative isolate flex items-end overflow-hidden rounded-xl p-5 md:p-7 bg-dark-900;
-  }
-  .photo-tile img { @apply transition-transform duration-700; }
-  .photo-tile:hover img { transform: scale(1.04); }
-  .photo-tile-shade { @apply absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/25 to-transparent; }
+  .section-title { @apply font-display text-4xl md:text-5xl text-dark-900; }
+  .link-arrow { @apply inline-flex items-center gap-2 font-semibold text-brand-600 underline-offset-4 hover:underline; }
 
   /* Rangée de photos à faire glisser, alignée sur la grille de la page */
   .snap-row {
@@ -253,7 +240,7 @@ h1, h2, h3, h4, .font-display {
     padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
     scroll-padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
     scrollbar-width: thin;
-    scrollbar-color: #2a3d52 transparent;
+    scrollbar-color: #a6b8ca transparent;
   }
 
   /* Onglets : une seule ligne qui glisse sur téléphone */
@@ -270,7 +257,7 @@ h1, h2, h3, h4, .font-display {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.95);
+  background: rgba(255, 255, 255, 0.98);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -300,11 +287,10 @@ h1, h2, h3, h4, .font-display {
     @apply w-full px-4 py-3 rounded-lg outline-none transition-colors
            bg-white border border-dark-300 text-dark-900 placeholder-dark-500
            focus:border-brand-600 focus:ring-2 focus:ring-brand-500/40
-           dark:bg-dark-800 dark:border-dark-600 dark:text-white dark:placeholder-dark-300
-           dark:focus:border-brand-400;
+
+;
     color-scheme: light;
   }
-  .dark .input-luxury { color-scheme: dark; }
 }
 
 /* ============================
@@ -353,10 +339,10 @@ h1, h2, h3, h4, .font-display {
   .menu-tab {
     @apply shrink-0 px-5 py-2.5 min-h-[44px] rounded-full font-medium transition-colors
            text-dark-700 bg-dark-100 hover:bg-dark-200
-           dark:text-dark-100 dark:bg-dark-800 dark:hover:bg-dark-700;
+;
   }
   .menu-tab.active {
-    @apply bg-brand-700 text-white dark:bg-brand-400 dark:text-dark-950;
+    @apply bg-brand-700 text-white;
   }
 }
 

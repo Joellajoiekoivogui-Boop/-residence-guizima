@@ -23,17 +23,17 @@ export default function PoolPage() {
 
   return (
     <main>
-      <PageHero image="/images/nabele/piscine-facade.jpg" title="La piscine" text="Baignade en journée de 10h à 18h, bain de nuit de 19h à 1h." />
+      <PageHero image="/images/nabele/piscine-facade.jpg" title="La piscine" text="Baignade en journée de 10h à 18h, bain de nuit de 19h à 1h." position="center 72%" />
 
       {/* Intro + images */}
-      <section className="section-padding bg-white dark:bg-dark-950">
+      <section className="section-padding bg-white">
         <div className="container-custom mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
             <div className="animate-on-scroll from-left">
               <h2 className="section-title mb-4">
                 Plongez, de jour comme de nuit
               </h2>
-              <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-6">
+              <p className="text-dark-600 leading-relaxed mb-6">
                 Au cœur du Complexe Nabélé Plus, la piscine s'illumine à la tombée de la nuit : bassin bleu profond,
                 banquettes et jeux de lumière pour se détendre, de jour comme de nuit.
               </p>
@@ -55,25 +55,25 @@ export default function PoolPage() {
           <div className="grid lg:grid-cols-12 gap-14 lg:gap-20">
             <div className="lg:col-span-7">
               <h2 className="section-title">Tarifs</h2>
-              <ul className="mt-6 divide-y divide-dark-200 dark:divide-dark-700 border-y border-dark-200 dark:border-dark-700">
+              <ul className="mt-6 divide-y divide-dark-200 border-y border-dark-200">
                 {tarifs.map((t) => (
                   <li key={t.label} className="flex items-center gap-4 py-5">
-                    <t.icon className="w-6 h-6 shrink-0 text-brand-600 dark:text-brand-400" strokeWidth={1.75} />
+                    <t.icon className="w-6 h-6 shrink-0 text-brand-600" strokeWidth={1.75} />
                     <span className="flex-1">
-                      <span className="block font-display text-xl text-dark-900 dark:text-white">{t.label}</span>
-                      <span className="text-dark-600 dark:text-dark-300">{t.hours}</span>
+                      <span className="block font-display text-xl text-dark-900">{t.label}</span>
+                      <span className="text-dark-600">{t.hours}</span>
                     </span>
-                    <span className="shrink-0 font-display text-xl md:text-2xl tabular-nums text-dark-900 dark:text-white">{t.price}</span>
+                    <span className="shrink-0 font-display text-xl md:text-2xl tabular-nums text-dark-900">{t.price}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div className="lg:col-span-5">
               <h2 className="section-title">Règlement</h2>
-              <ul className="mt-6 space-y-4 text-dark-700 dark:text-dark-200">
+              <ul className="mt-6 space-y-4 text-dark-700">
                 {regles.map((r) => (
                   <li key={r} className="flex items-start gap-3">
-                    <Check className="w-5 h-5 mt-0.5 shrink-0 text-brand-600 dark:text-brand-400" strokeWidth={2.25} />
+                    <Check className="w-5 h-5 mt-0.5 shrink-0 text-brand-600" strokeWidth={2.25} />
                     <span>{r}</span>
                   </li>
                 ))}

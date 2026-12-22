@@ -16,10 +16,10 @@ export default function RoomDetailPage() {
 
   if (!room) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-white dark:bg-dark-950">
+      <main className="min-h-screen flex items-center justify-center bg-white">
         <div className="text-center">
           <DoorOpen className="w-14 h-14 mx-auto mb-4 text-dark-300" strokeWidth={1.5} />
-          <h1 className="font-display text-2xl font-bold text-dark-900 dark:text-white mb-4">Chambre introuvable</h1>
+          <h1 className="font-display text-2xl font-bold text-dark-900 mb-4">Chambre introuvable</h1>
           <Link to="/chambres" className="btn-brand">Retour aux chambres</Link>
         </div>
       </main>
@@ -28,15 +28,15 @@ export default function RoomDetailPage() {
 
   return (
     <main className="pt-20">
-      <section className="section-padding bg-white dark:bg-dark-950">
+      <section className="section-padding bg-white">
         <div className="container-custom mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm text-dark-500 dark:text-dark-300 mb-8 animate-on-scroll">
+          <div className="flex items-center gap-2 text-sm text-dark-500 mb-8 animate-on-scroll">
             <Link to="/" className="hover:text-brand-500 transition-colors">Accueil</Link>
             <span>/</span>
             <Link to="/chambres" className="hover:text-brand-500 transition-colors">Chambres</Link>
             <span>/</span>
-            <span className="text-brand-600 dark:text-brand-400">{room.name}</span>
+            <span className="text-brand-600">{room.name}</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -60,22 +60,22 @@ export default function RoomDetailPage() {
               <h1 className="section-title mb-4">{room.name}</h1>
 
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="font-display text-3xl font-bold text-brand-600 dark:text-brand-400">{formatPrice(room)}</span>
+                <span className="font-display text-3xl font-bold text-brand-600">{formatPrice(room)}</span>
               </div>
 
-              <p className="text-dark-600 dark:text-dark-300 leading-relaxed mb-8">{room.description}</p>
+              <p className="text-dark-600 leading-relaxed mb-8">{room.description}</p>
 
-              <p className="flex items-center gap-2 mb-8 text-dark-700 dark:text-dark-200">
-                <Users className="w-5 h-5 text-brand-600 dark:text-brand-400" strokeWidth={1.75} /> {room.capacity} personnes
+              <p className="flex items-center gap-2 mb-8 text-dark-700">
+                <Users className="w-5 h-5 text-brand-600" strokeWidth={1.75} /> {room.capacity} personnes
               </p>
 
               {/* Amenities */}
               <div className="mb-8">
-                <h3 className="font-display text-lg font-semibold text-dark-900 dark:text-white mb-4">Équipements</h3>
+                <h3 className="font-display text-lg font-semibold text-dark-900 mb-4">Équipements</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {room.amenities.map(a => (
-                    <div key={a} className="flex items-center gap-2 text-sm text-dark-600 dark:text-dark-300">
-                      <Check className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" strokeWidth={2.25} />
+                    <div key={a} className="flex items-center gap-2 text-sm text-dark-600">
+                      <Check className="w-4 h-4 text-brand-600 shrink-0" strokeWidth={2.25} />
                       <span>{a}</span>
                     </div>
                   ))}

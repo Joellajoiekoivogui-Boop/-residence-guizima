@@ -31,8 +31,8 @@ export default function DayTimeline() {
   return (
     <div className="relative pt-10">
       {inRange && (
-        <div className="absolute top-0 bottom-9 w-px bg-white pointer-events-none" style={{ left: `${pct(now)}%` }}>
-          <span className={`absolute top-0 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-semibold text-dark-900 ${now > 23 ? 'right-0' : now < 14 ? 'left-0' : '-translate-x-1/2'}`}>
+        <div className="absolute top-0 bottom-9 w-px bg-dark-900 pointer-events-none" style={{ left: `${pct(now)}%` }}>
+          <span className={`absolute top-0 whitespace-nowrap rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white ${now > 23 ? 'right-0' : now < 14 ? 'left-0' : '-translate-x-1/2'}`}>
             {clock} à Conakry
           </span>
         </div>
@@ -42,19 +42,19 @@ export default function DayTimeline() {
           <li key={s.label}>
             <Link to={s.to_} className="group relative block">
               <span className="flex mb-2" style={{ paddingLeft: `min(${pct(s.from)}%, calc(100% - 13rem))` }}>
-                <span className="flex items-baseline gap-x-3 pr-3 bg-dark-900">
-                  <span className="font-display text-xl text-white">{s.label}</span>
-                  <span className="text-sm text-dark-200">{s.hours}</span>
+                <span className="flex items-baseline gap-x-3 pr-3 bg-white">
+                  <span className="font-display text-xl text-dark-900">{s.label}</span>
+                  <span className="text-sm text-dark-600">{s.hours}</span>
                 </span>
               </span>
-              <span className="block h-3 rounded-full bg-white/10">
-                <span className={`block h-full rounded-full ${s.bar} transition-[filter] group-hover:brightness-125`} style={{ marginLeft: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%` }} />
+              <span className="block h-3 rounded-full bg-dark-100">
+                <span className={`block h-full rounded-full ${s.bar} transition-[filter] group-hover:brightness-95`} style={{ marginLeft: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%` }} />
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <div className="relative h-5 mt-4 text-xs text-dark-200 tabular-nums" aria-hidden="true">
+      <div className="relative h-5 mt-4 text-xs text-dark-600 tabular-nums" aria-hidden="true">
         {TICKS.map((t, i) => (
           <span key={t} className={`absolute ${i === 0 ? '' : i === TICKS.length - 1 ? '-translate-x-full' : '-translate-x-1/2'}`} style={{ left: `${pct(t)}%` }}>{t % 24}h</span>
         ))}

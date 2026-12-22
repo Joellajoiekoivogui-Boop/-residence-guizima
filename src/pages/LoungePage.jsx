@@ -21,12 +21,11 @@ const salons = [
   ['club-salon-blanc', 'Banquettes de la grande salle', 'md:col-span-7'],
 ];
 
-/* Page volontairement sombre dans les deux thèmes : ce sont les lumières qui font l'ambiance. */
 export default function LoungePage() {
   useScrollAnimation();
 
   return (
-    <main className="bg-dark-950 text-white">
+    <main className="bg-white">
       <PageHero image={`${dir}/club-salle.jpg`} title="Boîte & Lounge" text="Une piste, un bar et des salons privés pour vos soirées entre amis." />
 
       <section className="section-padding">
@@ -36,27 +35,27 @@ export default function LoungePage() {
               <img src={`${dir}/${s.img}.jpg`} alt={s.title} loading="lazy"
                 className={`w-full aspect-[4/3] lg:aspect-[3/2] object-cover rounded-xl lg:col-span-8 ${i % 2 ? 'lg:order-2' : ''}`} />
               <div className="lg:col-span-4">
-                <h2 className="section-title !text-white">{s.title}</h2>
-                <p className="mt-4 text-lg text-dark-200">{s.desc}</p>
+                <h2 className="section-title">{s.title}</h2>
+                <p className="mt-4 text-lg text-dark-600">{s.desc}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="section-padding bg-dark-900">
+      <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
-          <h2 className="section-title !text-white">Les salons privés</h2>
+          <h2 className="section-title">Les salons privés</h2>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-4 gap-y-8 mt-8 md:mt-12">
             {salons.map(([file, label, span]) => (
               <figure key={file} className={`animate-on-scroll ${span}`}>
                 <img src={`${dir}/${file}.jpg`} alt={label} className={`w-full h-64 md:h-80 object-cover rounded-xl ${file === 'salon-labe' ? 'object-top' : ''}`} loading="lazy" />
-                <figcaption className="mt-3 text-dark-100">{label}</figcaption>
+                <figcaption className="mt-3 text-dark-700">{label}</figcaption>
               </figure>
             ))}
           </div>
-          <div className="mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-white/15 pt-10">
-            <p className="font-display text-2xl md:text-3xl">Un salon vous plaît&nbsp;? Réservez-le.</p>
+          <div className="mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-dark-200 pt-10">
+            <p className="font-display text-2xl md:text-3xl text-dark-900">Un salon vous plaît&nbsp;? Réservez-le.</p>
             <a href={whatsappLink('Bonjour, je souhaite réserver un salon au Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2 shrink-0">
               <MessageCircle className="w-5 h-5" strokeWidth={2} /> Réserver sur WhatsApp
             </a>
