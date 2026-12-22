@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
-import { site } from '../data/site';
+import { site, whatsappLink } from '../data/site';
 import { useScrollAnimation } from '../hooks/useScroll';
 
 export default function ContactPage() {
@@ -8,8 +8,17 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sent, setSent] = useState(false);
 
+  const link = whatsappLink(
+    `✉️ *Nouveau message — Complexe Nabele Plus*\n\n` +
+    `👤 *Nom :* ${form.name}\n` +
+    `📧 *Email :* ${form.email}\n` +
+    `📌 *Sujet :* ${form.subject}\n\n` +
+    form.message
+  );
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    window.open(link, '_blank', 'noopener,noreferrer');
     setSent(true);
   };
 
@@ -80,10 +89,14 @@ export default function ContactPage() {
                   <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-forest-500/15 flex items-center justify-center">
                     <CheckCircle2 className="w-8 h-8 text-forest-500" strokeWidth={1.75} />
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-dark-900 dark:text-white mb-4">Message envoyé !</h3>
-                  <p className="text-dark-500 dark:text-dark-400 mb-6">Nous vous répondrons dans les plus brefs délais.</p>
+                  <h3 className="font-display text-2xl font-bold text-dark-900 dark:text-white mb-4">Dernière étape dans WhatsApp</h3>
+                  <p className="text-dark-500 dark:text-dark-400 mb-6">Votre message est prêt : appuyez sur « Envoyer » dans WhatsApp pour nous le transmettre.</p>
+                  <a href={link} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2 mb-4">
+                    Ouvrir WhatsApp <Send className="w-4 h-4" strokeWidth={2} />
+                  </a>
+                  <br />
                   <button onClick={() => { setSent(false); setForm({ name: '', email: '', subject: '', message: '' }); }} className="btn-outline-brand">
-                    Envoyer un autre message
+                    Écrire un autre message
                   </button>
                 </div>
               ) : (
@@ -106,7 +119,7 @@ export default function ContactPage() {
                     <textarea rows="5" required value={form.message} onChange={e => update('message', e.target.value)} className="input-luxury resize-none" placeholder="Votre message..." />
                   </div>
                   <button type="submit" className="btn-brand w-full gap-2 text-lg">
-                    Envoyer le message
+                    Envoyer sur WhatsApp
                     <Send className="w-4 h-4" strokeWidth={2} />
                   </button>
                 </form>
