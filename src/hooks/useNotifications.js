@@ -1,4 +1,4 @@
-/* Notifications — Résidence Guizima */
+/* Notifications — Complexe Nabele Plus */
 
 /* Clé publique VAPID (générée et stockée dans Netlify env) */
 export const VAPID_PUBLIC_KEY =
@@ -7,12 +7,11 @@ export const VAPID_PUBLIC_KEY =
 const INTERVAL_MS = 60 * 1000; // 1 minute
 
 const MESSAGES = [
-  { title: '🏨 Résidence Guizima',  body: 'Suite Présidentielle disponible ce weekend. Réservez maintenant !' },
-  { title: '🍽️ Restaurant Guizima', body: 'Ce soir : soirée gastronomique africaine. Réservez votre table !' },
-  { title: '🏊 Piscine Guizima',    body: 'Piscine ouverte 7h–22h. Venez vous détendre au soleil !' },
-  { title: '⭐ Offre Exclusive',    body: '-20 % sur votre prochain séjour — offre valable 48h !' },
-  { title: '🌿 Plein Air Guizima',  body: 'Découvrez nos jardins tropicaux et terrasse panoramique.' },
-  { title: '💆 Bien-être & Luxe',   body: 'Jacuzzi et espace détente disponibles. Réservez en ligne.' },
+  { title: 'Complexe Nabele Plus', body: 'Hôtel, restaurant, piscine et lounge réunis en un seul lieu.' },
+  { title: 'Restaurant Nabele Plus', body: 'Ouvert tous les jours de 12h à 4h. Découvrez notre carte !' },
+  { title: 'Poisson braisé', body: 'À partir de 80 000 GNF, avec salade, frites ou attiéké.' },
+  { title: 'Piscine Nabele Plus', body: 'Venez profiter de notre piscine, de jour comme de nuit.' },
+  { title: 'Lounge & Bar', body: 'Nos salons vous accueillent en soirée.' },
 ];
 
 let intervalId  = null;
@@ -22,12 +21,12 @@ let msgIndex    = 0;
 export function showNotification(title, body, url = '/') {
   if (Notification.permission !== 'granted') return;
 
-  const payload = { type: 'SHOW_NOTIFICATION', title, body, icon: '/favicon.ico', url };
+  const payload = { type: 'SHOW_NOTIFICATION', title, body, icon: '/favicon.png', url };
 
   if (navigator.serviceWorker?.controller) {
     navigator.serviceWorker.controller.postMessage(payload);
   } else {
-    new Notification(title, { body, icon: '/favicon.ico' });
+    new Notification(title, { body, icon: '/favicon.png' });
   }
 }
 

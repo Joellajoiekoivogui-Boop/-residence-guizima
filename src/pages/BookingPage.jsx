@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PartyPopper, Check } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScroll';
+import { whatsappLink } from '../data/site';
 import { rooms } from '../data/rooms';
 
 export default function BookingPage() {
@@ -27,10 +28,10 @@ export default function BookingPage() {
     e.preventDefault();
 
     const roomName = selectedRoom ? selectedRoom.name : form.roomId;
-    const totalStr = selectedRoom ? `${total.toLocaleString()} GNF` : 'Non calculé';
+    const totalStr = selectedRoom ? `${total.toLocaleString('fr-FR')} GNF` : 'Non calculé';
 
     const message =
-      `🏨 *Nouvelle Réservation — Résidence Guizima*\n\n` +
+      `🏨 *Nouvelle Réservation — Complexe Nabele Plus*\n\n` +
       `👤 *Nom :* ${form.name}\n` +
       `📧 *Email :* ${form.email}\n` +
       `📞 *Téléphone :* ${form.phone}\n` +
@@ -43,7 +44,7 @@ export default function BookingPage() {
       (form.notes ? `📝 *Notes :* ${form.notes}\n` : '');
 
     window.open(
-      `https://wa.me/224621997257?text=${encodeURIComponent(message)}`,
+      whatsappLink(message),
       '_blank'
     );
 
@@ -56,28 +57,28 @@ export default function BookingPage() {
     return (
       <main className="pt-20 min-h-screen flex items-center justify-center bg-white dark:bg-dark-950">
         <div className="text-center px-4 animate-on-scroll">
-          <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gold-500/15 flex items-center justify-center">
-            <PartyPopper className="w-10 h-10 text-gold-500" strokeWidth={1.5} />
+          <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-brand-500/15 flex items-center justify-center">
+            <PartyPopper className="w-10 h-10 text-brand-500" strokeWidth={1.5} />
           </div>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-dark-900 dark:text-white mb-4">
             Réservation Envoyée !
           </h1>
           <p className="text-dark-500 dark:text-dark-400 max-w-md mx-auto mb-4">
-            Merci <strong className="text-gold-500">{form.name}</strong> ! Votre demande de réservation a été envoyée avec succès.
+            Merci <strong className="text-brand-500">{form.name}</strong> ! Votre demande de réservation a été envoyée avec succès.
           </p>
           {selectedRoom && (
             <div className="bg-dark-50 dark:bg-dark-900 rounded-2xl p-6 max-w-sm mx-auto mb-8 text-left">
               <p className="text-sm text-dark-400 mb-2">Récapitulatif :</p>
               <p className="text-dark-900 dark:text-white font-semibold">{selectedRoom.name}</p>
               <p className="text-sm text-dark-500">{form.checkIn} → {form.checkOut} ({nights} nuit{nights > 1 ? 's' : ''})</p>
-              <p className="text-gold-500 font-display text-xl font-bold mt-2">{total.toLocaleString()} GNF</p>
+              <p className="text-brand-500 font-display text-xl font-bold mt-2">{total.toLocaleString('fr-FR')} GNF</p>
             </div>
           )}
           <p className="text-dark-400 text-sm mb-6">
             Nous vous contacterons par email ou téléphone pour confirmer votre réservation.
           </p>
           <button onClick={() => { setSubmitted(false); setForm({ name: '', email: '', phone: '', roomId: '', checkIn: '', checkOut: '', guests: 1, notes: '' }); }}
-            className="btn-outline-gold">Nouvelle réservation</button>
+            className="btn-outline-brand">Nouvelle réservation</button>
         </div>
       </main>
     );
@@ -87,12 +88,12 @@ export default function BookingPage() {
     <main>
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[350px] flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80')" }} />
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/nabele/piscine-facade.jpg')" }} />
         <div className="absolute inset-0 bg-dark-950/60" />
         <div className="relative z-10 text-center px-4">
-          <p className="text-gold-400 uppercase tracking-[0.3em] text-sm mb-3">Votre Séjour</p>
+          <p className="text-brand-400 uppercase tracking-[0.3em] text-sm mb-3">Votre Séjour</p>
           <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white">Réservation</h1>
-          <div className="golden-line mt-4" />
+          <div className="branden-line mt-4" />
         </div>
       </section>
 
@@ -128,7 +129,7 @@ export default function BookingPage() {
                 <select required value={form.roomId} onChange={e => update('roomId', e.target.value)} className="input-luxury">
                   <option value="">Choisir une chambre</option>
                   {rooms.map(r => (
-                    <option key={r.id} value={r.id}>{r.name} — {r.price.toLocaleString()} GNF/nuit</option>
+                    <option key={r.id} value={r.id}>{r.name} — {r.price.toLocaleString('fr-FR')} GNF/nuit</option>
                   ))}
                 </select>
               </div>
@@ -149,7 +150,7 @@ export default function BookingPage() {
                 <textarea rows="3" value={form.notes} onChange={e => update('notes', e.target.value)} className="input-luxury resize-none" placeholder="Demandes particulières..." />
               </div>
 
-              <button type="submit" className="btn-gold w-full gap-2 text-lg py-4">
+              <button type="submit" className="btn-brand w-full gap-2 text-lg py-4">
                 <Check className="w-5 h-5" strokeWidth={2.25} />
                 Confirmer la réservation
               </button>
@@ -163,7 +164,7 @@ export default function BookingPage() {
                   <>
                     <img src={selectedRoom.image} alt={selectedRoom.name} className="w-full h-40 object-cover rounded-xl mb-4" />
                     <p className="font-semibold text-dark-900 dark:text-white">{selectedRoom.name}</p>
-                    <p className="text-sm text-dark-400 mb-4">{selectedRoom.price.toLocaleString()} GNF / nuit</p>
+                    <p className="text-sm text-dark-400 mb-4">{selectedRoom.price.toLocaleString('fr-FR')} GNF / nuit</p>
                     <div className="border-t border-dark-200 dark:border-dark-700 pt-4 space-y-2">
                       <div className="flex justify-between text-sm">
                         <span className="text-dark-500">Nuits</span>
@@ -175,7 +176,7 @@ export default function BookingPage() {
                       </div>
                       <div className="border-t border-dark-200 dark:border-dark-700 pt-3 flex justify-between">
                         <span className="font-semibold text-dark-900 dark:text-white">Total</span>
-                        <span className="font-display text-2xl font-bold text-gold-500">{total.toLocaleString()} GNF</span>
+                        <span className="font-display text-2xl font-bold text-brand-500">{total.toLocaleString('fr-FR')} GNF</span>
                       </div>
                     </div>
                   </>

@@ -8,7 +8,7 @@ const navLinks = [
   { path: '/a-propos', label: 'À propos' },
   { path: '/chambres', label: 'Chambres' },
   { path: '/restaurant', label: 'Restaurant' },
-  { path: '/espace-plein-air', label: 'Plein Air' },
+  { path: '/lounge', label: 'Lounge & Bar' },
   { path: '/piscine', label: 'Piscine' },
   { path: '/galerie', label: 'Galerie' },
   { path: '/contact', label: 'Contact' },
@@ -49,20 +49,20 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
 
             {/* Logo — zone gauche */}
             <div className="flex-1 flex justify-start min-w-0">
-              <Link to="/" className="flex items-center gap-3 group shrink min-w-0">
-                <span className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/20 group-hover:shadow-gold-500/40 transition-shadow">
-                  <span className="font-display font-semibold text-[22px] leading-none text-dark-950">G</span>
+              <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink min-w-0">
+                <span className="h-10 sm:h-11 shrink-0 rounded-xl bg-white px-1 sm:px-1.5 flex items-center shadow-lg shadow-black/10">
+                  <img src="/images/nabele/logo-mk.png" alt="" className="h-7 sm:h-9 w-auto" />
                 </span>
                 <span className="flex flex-col justify-center gap-[3px] min-w-0">
-                  <span className={`font-display font-semibold text-[17px] leading-none tracking-tight transition-colors truncate ${
+                  <span className={`font-display font-semibold text-[15px] sm:text-[17px] leading-none tracking-tight transition-colors truncate ${
                     isScrolled ? 'text-dark-900 dark:text-white' : 'text-white'
                   }`}>
-                    Guizima
+                    Nabele Plus
                   </span>
                   <span className={`text-[9px] font-semibold uppercase tracking-[0.24em] leading-none transition-colors ${
-                    isScrolled ? 'text-gold-600 dark:text-gold-400' : 'text-gold-300'
+                    isScrolled ? 'text-brand-600 dark:text-brand-400' : 'text-brand-300'
                   }`}>
-                    Résidence
+                    Complexe
                   </span>
                 </span>
               </Link>
@@ -76,9 +76,9 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
                   to={link.path}
                   className={`px-3 py-2 rounded-full text-sm font-medium leading-none transition-colors duration-300 ${
                     location.pathname === link.path
-                      ? 'text-gold-500 bg-gold-500/10'
+                      ? 'text-brand-500 bg-brand-500/10'
                       : isScrolled
-                      ? 'text-dark-600 dark:text-dark-300 hover:text-gold-500 dark:hover:text-gold-400'
+                      ? 'text-dark-600 dark:text-dark-300 hover:text-brand-500 dark:hover:text-brand-400'
                       : 'text-white/85 hover:text-white'
                   }`}
                 >
@@ -101,7 +101,7 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
 
               <Link
                 to="/reservation"
-                className="hidden md:inline-flex items-center gap-1.5 btn-gold text-sm !px-5 !py-2.5 ml-1"
+                className="hidden md:inline-flex items-center gap-1.5 btn-brand text-sm !px-5 !py-2.5 ml-1"
               >
                 Réserver
                 <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -143,8 +143,8 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
               to={link.path}
               className={`px-4 py-3.5 rounded-xl text-lg font-medium transition-colors duration-200 ${
                 location.pathname === link.path
-                  ? 'text-gold-500 bg-gold-500/10'
-                  : 'text-dark-700 dark:text-dark-200 hover:text-gold-500 hover:bg-gold-500/5 active:bg-gold-500/10'
+                  ? 'text-brand-500 bg-brand-500/10'
+                  : 'text-dark-700 dark:text-dark-200 hover:text-brand-500 hover:bg-brand-500/5 active:bg-brand-500/10'
               }`}
               style={{
                 transitionDelay: isMenuOpen ? `${i * 40}ms` : '0ms',
@@ -157,7 +157,7 @@ export default function Navbar({ isDark, toggleTheme, onSubscribe }) {
           ))}
           <Link
             to="/reservation"
-            className="btn-gold mt-4 gap-1.5 text-center text-base"
+            className="btn-brand mt-4 gap-1.5 text-center text-base"
             style={{ transitionDelay: isMenuOpen ? `${navLinks.length * 40}ms` : '0ms' }}
           >
             Réserver maintenant

@@ -10,8 +10,9 @@ import {
   registerSubscriber,
   saveSubscription,
 } from '../hooks/useNotifications';
+import { site } from '../data/site';
 
-const WHATSAPP = '224621997257';
+const WHATSAPP = site.whatsapp;
 
 export default function SubscriptionModal({ onClose }) {
   const [email, setEmail] = useState('');
@@ -97,7 +98,7 @@ export default function SubscriptionModal({ onClose }) {
         user_id: PUBLIC_KEY,
         template_params: {
           to_email: to,
-          hotel_name: 'Résidence Guizima',
+          hotel_name: site.name,
           message: 'Merci de votre abonnement ! Vous recevrez nos meilleures offres et actualités.',
           site_url: window.location.origin,
         },
@@ -111,7 +112,7 @@ export default function SubscriptionModal({ onClose }) {
     const clean = userPhone.replace(/\D/g, '');
     const num = clean.startsWith('224') ? clean : `224${clean}`;
     const msg = encodeURIComponent(
-      `✅ *Résidence Guizima* — Abonnement confirmé !\n\n` +
+      `✅ *${site.name}* — Abonnement confirmé !\n\n` +
       `Merci de vous être abonné(e). Vous recevrez nos offres exclusives directement sur votre téléphone.\n\n` +
       `🌐 Visitez-nous : ${window.location.origin}`
     );
@@ -135,7 +136,7 @@ export default function SubscriptionModal({ onClose }) {
             Vous êtes abonné(e) !
           </h3>
           <p className="text-dark-500 dark:text-dark-400 text-sm mb-2">
-            Vous recevrez une notification toutes les <strong className="text-gold-500">1 minute</strong>.
+            Vous recevrez une notification toutes les <strong className="text-brand-500">1 minute</strong>.
           </p>
           <p className="text-dark-400 text-xs mb-6">
             Un email & un message WhatsApp de confirmation ont été envoyés.
@@ -145,7 +146,7 @@ export default function SubscriptionModal({ onClose }) {
             <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>Email</strong> — bienvenue envoyé</span></p>
             <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>WhatsApp</strong> — confirmation envoyée</span></p>
           </div>
-          <button onClick={onClose} className="btn-gold w-full">Fermer</button>
+          <button onClick={onClose} className="btn-brand w-full">Fermer</button>
         </div>
       </Overlay>
     );
@@ -155,8 +156,8 @@ export default function SubscriptionModal({ onClose }) {
     return (
       <Overlay onClose={onClose}>
         <div className="text-center py-4">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-500/15 flex items-center justify-center">
-            <TriangleAlert className="w-8 h-8 text-gold-500" strokeWidth={1.5} />
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-brand-500/15 flex items-center justify-center">
+            <TriangleAlert className="w-8 h-8 text-brand-500" strokeWidth={1.5} />
           </div>
           <h3 className="font-display text-xl font-bold text-dark-900 dark:text-white mb-3">
             Notifications bloquées
@@ -169,7 +170,7 @@ export default function SubscriptionModal({ onClose }) {
             <li>2. Autorisez les <strong>Notifications</strong></li>
             <li>3. Rechargez la page et réessayez</li>
           </ol>
-          <button onClick={onClose} className="btn-outline-gold w-full">Fermer</button>
+          <button onClick={onClose} className="btn-outline-brand w-full">Fermer</button>
         </div>
       </Overlay>
     );
@@ -179,7 +180,7 @@ export default function SubscriptionModal({ onClose }) {
     <Overlay onClose={onClose}>
       {/* Icône */}
       <div className="flex justify-center mb-5">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/30">
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30">
           <Bell className="w-7 h-7 text-dark-950" strokeWidth={1.75} />
         </div>
       </div>
@@ -202,8 +203,8 @@ export default function SubscriptionModal({ onClose }) {
           { icon: MessageCircle, label: 'WhatsApp' },
         ].map(({ icon: Icon, label }) => (
           <div key={label} className="flex flex-col items-center gap-1">
-            <div className="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center">
-              <Icon className="w-5 h-5 text-gold-500" strokeWidth={1.75} />
+            <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center">
+              <Icon className="w-5 h-5 text-brand-500" strokeWidth={1.75} />
             </div>
             <span className="text-[10px] text-dark-400 font-medium">{label}</span>
           </div>
@@ -235,18 +236,18 @@ export default function SubscriptionModal({ onClose }) {
             value={phone}
             onChange={e => setPhone(e.target.value)}
             className="input-luxury"
-            placeholder="+224 621 99 72 57"
+            placeholder="+224 6XX XX XX XX"
           />
         </div>
 
         <p className="text-[11px] text-dark-400 text-center">
-          En vous abonnant, vous acceptez de recevoir des notifications de la Résidence Guizima.
+          En vous abonnant, vous acceptez de recevoir des notifications du {site.name}.
         </p>
 
         <button
           type="submit"
           disabled={loading}
-          className="btn-gold w-full text-base disabled:opacity-60"
+          className="btn-brand w-full text-base disabled:opacity-60"
         >
           {loading ? (
             <span className="flex items-center justify-center gap-2">

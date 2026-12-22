@@ -1,11 +1,10 @@
-export default function WhatsAppButton() {
-  const phoneNumber = "224621997257";
-  const message = encodeURIComponent("Bonjour ! Je souhaite avoir des informations sur la Résidence Guizima.");
+import { whatsappLink } from '../data/site';
 
+export default function WhatsAppButton() {
   return (
     <a
       id="whatsapp-button"
-      href={`https://wa.me/${phoneNumber}?text=${message}`}
+      href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabele Plus.')}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:scale-110 hover:shadow-xl hover:shadow-[#25D366]/40 transition-all duration-300 pulse-dot"

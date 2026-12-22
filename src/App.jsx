@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useTheme } from './hooks/useTheme';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -14,7 +14,7 @@ import RoomDetailPage from './pages/RoomDetailPage';
 import RestaurantPage from './pages/RestaurantPage';
 import BookingPage from './pages/BookingPage';
 import PoolPage from './pages/PoolPage';
-import OutdoorPage from './pages/OutdoorPage';
+import LoungePage from './pages/LoungePage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 
@@ -44,7 +44,8 @@ export default function App() {
               <Route path="/restaurant" element={<RestaurantPage />} />
               <Route path="/reservation" element={<BookingPage />} />
               <Route path="/piscine" element={<PoolPage />} />
-              <Route path="/espace-plein-air" element={<OutdoorPage />} />
+              <Route path="/lounge" element={<LoungePage />} />
+              <Route path="/espace-plein-air" element={<Navigate to="/lounge" replace />} />
               <Route path="/galerie" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
             </Routes>

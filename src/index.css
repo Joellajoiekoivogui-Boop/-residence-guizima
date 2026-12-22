@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 /* ============================
-   RÉSIDENCE GUIZIMA — DESIGN SYSTEM
+   COMPLEXE NABELE PLUS — DESIGN SYSTEM
    ============================ */
 
 :root {
-  --gold: #d4a853;
-  --gold-light: #e8c97a;
-  --gold-dark: #b8872a;
+  --brand: #1594e6;
+  --brand-light: #35b4fb;
+  --brand-dark: #0a76c4;
   --forest: #2d5016;
   --forest-light: #4a9635;
   --dark: #0a0a0a;
@@ -70,18 +70,18 @@ h1, h2, .font-display {
   background: #1a1a1a;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #d4a853, #b8872a);
+  background: linear-gradient(180deg, #1594e6, #0a76c4);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #e8c97a, #d4a853);
+  background: linear-gradient(180deg, #35b4fb, #1594e6);
 }
 
 /* ============================
    SELECTION STYLING
    ============================ */
 ::selection {
-  background: rgba(212, 168, 83, 0.3);
+  background: rgba(21, 148, 230, 0.3);
   color: inherit;
 }
 
@@ -89,8 +89,8 @@ h1, h2, .font-display {
    CUSTOM UTILITIES
    ============================ */
 @layer utilities {
-  .text-gradient-gold {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300;
+  .text-gradient-brand {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-300 via-brand-500 to-brand-300;
   }
 
   .glass {
@@ -202,17 +202,17 @@ h1, h2, .font-display {
 /* ============================
    GOLDEN SEPARATOR
    ============================ */
-.golden-line {
+.branden-line {
   width: 80px;
   height: 3px;
-  background: linear-gradient(90deg, transparent, #d4a853, transparent);
+  background: linear-gradient(90deg, transparent, #1594e6, transparent);
   margin: 1rem auto;
 }
 
-.golden-line-left {
+.branden-line-left {
   width: 80px;
   height: 3px;
-  background: linear-gradient(90deg, #d4a853, transparent);
+  background: linear-gradient(90deg, #1594e6, transparent);
   margin: 1rem 0;
 }
 
@@ -235,22 +235,22 @@ h1, h2, .font-display {
    Défini dans @layer components pour que les utilitaires Tailwind
    (hidden, w-full, variantes responsives…) puissent les surcharger. */
 @layer components {
-  .btn-gold {
+  .btn-brand {
     @apply inline-flex items-center justify-center px-6 sm:px-8 py-3.5
-           bg-gradient-to-r from-gold-500 to-gold-600
+           bg-gradient-to-r from-brand-500 to-brand-600
            text-dark-950 font-semibold rounded-lg
            transition-all duration-300 ease-out
-           hover:from-gold-400 hover:to-gold-500
-           hover:shadow-lg hover:shadow-gold-500/25
+           hover:from-brand-400 hover:to-brand-500
+           hover:shadow-lg hover:shadow-brand-500/25
            active:scale-95;
   }
 
-  .btn-outline-gold {
+  .btn-outline-brand {
     @apply inline-flex items-center justify-center px-6 sm:px-8 py-3.5
-           border-2 border-gold-500 text-gold-500
+           border-2 border-brand-500 text-brand-500
            font-semibold rounded-lg
            transition-all duration-300 ease-out
-           hover:bg-gold-500 hover:text-dark-950
+           hover:bg-brand-500 hover:text-dark-950
            active:scale-95;
   }
 }
@@ -292,7 +292,7 @@ h1, h2, .font-display {
     @apply w-full px-4 py-3 rounded-lg
            bg-dark-800/50 border border-dark-600/50
            text-white placeholder-dark-400
-           focus:border-gold-500 focus:ring-1 focus:ring-gold-500/50
+           focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50
            transition-all duration-300 outline-none;
   }
 }
@@ -304,7 +304,7 @@ h1, h2, .font-display {
 /* Light mode form inputs */
 :not(.dark) .input-luxury {
   @apply bg-white border-gray-300 text-dark-900 placeholder-gray-400
-         focus:border-gold-500 focus:ring-1 focus:ring-gold-500/50;
+         focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50;
 }
 
 /* ============================
@@ -316,8 +316,8 @@ h1, h2, .font-display {
 
 /* Prevent horizontal overflow on mobile */
 @media (max-width: 640px) {
-  .btn-gold,
-  .btn-outline-gold {
+  .btn-brand,
+  .btn-outline-brand {
     min-height: 44px;
     touch-action: manipulation;
   }
@@ -358,13 +358,13 @@ h1, h2, .font-display {
 }
 
 .menu-tab.active {
-  @apply bg-gold-500 text-dark-950 border-gold-500 shadow-lg shadow-gold-500/20;
+  @apply bg-brand-500 text-dark-950 border-brand-500 shadow-lg shadow-brand-500/20;
 }
 
 .menu-tab:not(.active) {
-  @apply text-dark-400 hover:text-gold-400 hover:border-gold-500/30;
+  @apply text-dark-400 hover:text-brand-400 hover:border-brand-500/30;
 }
 
 :not(.dark) .menu-tab:not(.active) {
-  @apply text-dark-600 hover:text-gold-600 hover:border-gold-500/30;
+  @apply text-dark-600 hover:text-brand-600 hover:border-brand-500/30;
 }

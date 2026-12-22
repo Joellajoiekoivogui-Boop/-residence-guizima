@@ -1,4 +1,4 @@
-/* Service Worker — Résidence Guizima */
+/* Service Worker — Complexe Nabele Plus */
 const HOTEL_ORIGIN = self.location.origin;
 
 self.addEventListener('install',  () => self.skipWaiting());
@@ -6,14 +6,14 @@ self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
 
 /* ── Push depuis le serveur (VAPID) ─────────────────────────── */
 self.addEventListener('push', (event) => {
-  let data = { title: '🏨 Résidence Guizima', body: 'Offre exclusive disponible !', url: HOTEL_ORIGIN };
+  let data = { title: 'Complexe Nabele Plus', body: 'Hôtel, restaurant, piscine et lounge.', url: HOTEL_ORIGIN };
   try { data = { ...data, ...event.data.json() }; } catch {}
 
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body:     data.body,
-      icon:     data.icon || '/favicon.ico',
-      badge:    '/favicon.ico',
+      icon:     data.icon || '/favicon.png',
+      badge:    '/favicon.png',
       tag:      'guizima-notif',
       renotify: true,
       vibrate:  [200, 100, 200, 100, 200],
@@ -33,8 +33,8 @@ self.addEventListener('message', (event) => {
     event.waitUntil(
       self.registration.showNotification(title, {
         body,
-        icon:     icon || '/favicon.ico',
-        badge:    '/favicon.ico',
+        icon:     icon || '/favicon.png',
+        badge:    '/favicon.png',
         tag:      'guizima-notif',
         renotify: true,
         vibrate:  [200, 100, 200],
