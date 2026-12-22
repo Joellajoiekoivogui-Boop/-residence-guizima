@@ -68,7 +68,12 @@ function box(ctx, x, y, w, h, r, fill) {
 }
 
 export async function drawPoster(canvas, { type, name, date, time, description, photo, focusY }) {
-  const [img, logo] = await Promise.all([loadImage(photo), loadImage('/images/nabele/logo-mk.png'), loadFonts()]);
+  // Réseau instable : sans logo ou sans police, l'affiche se fait quand même. Seule la photo est indispensable.
+  const [img, logo] = await Promise.all([
+    loadImage(photo),
+    loadImage('/images/nabele/logo-mk.png').catch(() => null),
+    loadFonts().catch(() => null),
+  ]);
   // Dessin hors écran, copié d'un coup : l'aperçu ne clignote pas pendant la saisie.
   const buffer = document.createElement('canvas');
   buffer.width = POSTER_W;
@@ -84,9 +89,9 @@ export async function drawPoster(canvas, { type, name, date, time, description, 
   cover(ctx, img, 0, 0, POSTER_W, 900, focusY);
   box(ctx, cx - 300, 150, 600, 132, 66, '#ffffff');
   const lh = 92;
-  const lw = (logo.naturalWidth / logo.naturalHeight) * lh;
-  ctx.drawImage(logo, cx - 268, 170, lw, lh);
-  const nameX = cx - 268 + lw + 22;
+  const lw = logo ? (logo.naturalWidth / logo.naturalHeight) * lh : 0;
+  if (logo) ctx.drawImage(logo, cx - 268, 170, lw, lh);
+  const nameX = logo ? cx - 268 + lw + 22 : cx - 140;
   ctx.textAlign = 'left';
   ctx.fillStyle = '#0a5ae0';
   ctx.font = body(30, 600);

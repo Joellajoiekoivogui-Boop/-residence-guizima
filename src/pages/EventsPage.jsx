@@ -36,6 +36,7 @@ export default function EventsPage() {
         const paint = await drawPoster(canvas.current, { ...form, photo: photo.src, focusY: photo.focusY });
         if (!current) return;
         paint();
+        setMessage('');
         canvas.current.toBlob((blob) => {
           if (current && blob) setFile(new File([blob], 'affiche-nabele-plus.jpg', { type: 'image/jpeg' }));
         }, 'image/jpeg', 0.92);
@@ -58,7 +59,6 @@ export default function EventsPage() {
       const next = { src, label: 'Votre photo', focusY: 0.35 };
       setOwn(next);
       setPhoto(next);
-      setMessage('');
     } catch {
       URL.revokeObjectURL(src);
       setMessage('Cette photo ne peut pas être lue. Essayez avec une photo JPG ou PNG.');
@@ -90,7 +90,10 @@ export default function EventsPage() {
 
   const submit = (e) => {
     e.preventDefault();
-    if (!file) return;
+    if (!file) {
+      setMessage((m) => m || "L'affiche se prépare. Réessayez dans un instant.");
+      return;
+    }
     if (e.nativeEvent.submitter?.value === 'download') { download(); setMessage(''); } else share();
   };
 
