@@ -20,12 +20,21 @@ const services = [
   { to: '/lounge', title: 'Boîte', img: 'club-salle' },
 ];
 
+const pool = [
+  ['piscine-nuit', 'De nuit', '83%'],
+  ['piscine-vue-ensemble', "Vue d'ensemble", '76%'],
+  ['piscine-facade', 'Côté façade', '66%'],
+  ['piscine-reflets', 'Les reflets', '45%'],
+];
+
 const salons = [
+  ['salon-vip', 'Salon en U'],
+  ['salon-lounge', 'Salon vue piscine'],
+  ['bar', 'Le bar du salon'],
   ['salon-labe', 'Salon Labé (Fouta)'],
   ['salon-dore', 'Salon vert et doré'],
   ['salon-bordeaux', 'Salon bordeaux'],
   ['salon-home', 'Salon bleu'],
-  ['salon-vip', 'Salon en U'],
 ];
 
 const dishes = ['Poisson braisé', 'Poulet entier', 'Shawarma viande', 'Foufou banane']
@@ -82,6 +91,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Piscine */}
+      <section className="section-padding bg-white !pt-0">
+        <div className="container-custom">
+          <h2 className="section-title text-center animate-on-scroll">Notre <span>piscine</span></h2>
+          <div className="stagger grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mt-8 md:mt-10">
+            {pool.map(([file, label, y]) => (
+              <figure key={file} className="card animate-on-scroll">
+                <div className="curtain img-zoom overflow-hidden aspect-[5/4]">
+                  <img src={`${dir}/${file}.jpg`} alt={`La piscine : ${label}`} className="w-full h-full object-cover" style={{ objectPosition: `center ${y}` }} loading="lazy" />
+                </div>
+                <figcaption className="card-label">{label}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-6 md:mt-8 text-center"><Link to="/piscine" className="btn-outline-brand">Tarifs et règlement</Link></p>
+        </div>
+      </section>
+
       {/* Chambres */}
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
@@ -98,7 +125,6 @@ export default function HomePage() {
         <div className="container-custom">
           <h2 className="section-title text-center animate-on-scroll">De 10h du matin <span>à 4h du matin</span></h2>
           <div className="panel mt-8 md:mt-10 p-5 md:p-10"><DayTimeline /></div>
-          <p className="mt-6 text-center"><Link to="/piscine" className="link-arrow">Voir les tarifs de la piscine <ArrowRight className="w-4 h-4" strokeWidth={2.5} /></Link></p>
         </div>
       </section>
 

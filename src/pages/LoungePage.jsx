@@ -17,8 +17,9 @@ const salons = [
   ['salon-bordeaux', 'Salon bordeaux', 'md:col-span-4'],
   ['salon-home', 'Salon bleu capitonné', 'md:col-span-4'],
   ['salon-vip', 'Salon en U', 'md:col-span-4'],
-  ['salon-lounge', 'Salon avec vue sur la piscine', 'md:col-span-5'],
-  ['club-salon-blanc', 'Banquettes de la grande salle', 'md:col-span-7'],
+  ['salon-lounge', 'Salon avec vue sur la piscine', 'md:col-span-6'],
+  ['bar', 'Le bar du salon', 'md:col-span-6'],
+  ['club-salon-blanc', 'Banquettes de la grande salle', 'md:col-span-12'],
 ];
 
 export default function LoungePage() {
