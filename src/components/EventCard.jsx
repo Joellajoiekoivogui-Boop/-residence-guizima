@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MapPin, Share2 } from 'lucide-react';
+import { daysLeft } from '../data/events';
+import { site } from '../data/site';
 import { dateParts, dateText, drawPoster, formatTime, posterText } from '../lib/poster';
 
 const defaultPhoto = { photo: '/images/nabele/piscine-nuit.jpg', focusY: 0.8 };
@@ -60,7 +62,8 @@ export default function EventCard({ event }) {
   };
 
   return (
-    <article className="panel overflow-hidden grid md:grid-cols-[320px_1fr]">
+    <article className="panel overflow-hidden grid md:grid-cols-2">
+      <Countdown event={event} />
       <div className="flex items-center bg-brand-50">
         {src
           ? <img src={src} alt={`Affiche : ${event.name}`} className="w-full h-auto" />
@@ -70,11 +73,9 @@ export default function EventCard({ event }) {
         <span className="price-pill">{event.type}</span>
         <h3 className="font-display uppercase text-3xl md:text-5xl text-dark-900">{event.name}</h3>
         <EventDate event={event} />
-        {event.place && (
-          <p className="flex items-start gap-2 text-lg font-semibold text-dark-900">
-            <MapPin className="w-6 h-6 shrink-0 text-brand-500" strokeWidth={2.5} aria-hidden="true" /> {event.place}
-          </p>
-        )}
+        <p className="flex items-start gap-2 text-lg font-semibold text-dark-900">
+          <MapPin className="w-6 h-6 shrink-0 text-brand-500" strokeWidth={2.5} aria-hidden="true" /> {event.place ?? site.address}
+        </p>
         <p className="text-lg text-dark-700 whitespace-pre-line">{event.description}</p>
         {event.organizer && <p className="text-dark-600">Organisation : {event.organizer}</p>}
         <button type="button" onClick={share} disabled={!file} className="btn-brand gap-2 disabled:opacity-60">
@@ -83,6 +84,29 @@ export default function EventCard({ event }) {
         <p className="text-dark-600" role="status">{message || 'En statut WhatsApp ou en story Facebook.'}</p>
       </div>
     </article>
+  );
+}
+
+/* En-tête de la fiche : nombre de jours restants, tenu à jour si la page reste ouverte. */
+function Countdown({ event }) {
+  const [days, setDays] = useState(() => daysLeft(event));
+  useEffect(() => {
+    setDays(daysLeft(event));
+    const t = setInterval(() => setDays(daysLeft(event)), 60000);
+    return () => clearInterval(t);
+  }, [event]);
+
+  const label = { 0: "C'est aujourd'hui\u00a0!", 1: "C'est demain\u00a0!" }[days] ?? (days < 0 && 'En ce moment');
+  return (
+    <header className="md:col-span-2 flex items-center justify-center gap-3 md:gap-5 bg-gradient-to-b from-brand-800 to-brand-900 px-4 py-4 font-display uppercase text-2xl md:text-4xl text-white">
+      {label || (
+        <>
+          Plus que
+          <span className="rounded-2xl bg-sun-400 px-4 md:px-6 text-5xl md:text-7xl leading-tight text-dark-900">{days}</span>
+          jours
+        </>
+      )}
+    </header>
   );
 }
 

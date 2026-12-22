@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import EventCard from '../components/EventCard';
 import { eventTypes, upcomingEvents } from '../data/events';
 import { dateParts, formatTime } from '../lib/poster';
-import { whatsappLink } from '../data/site';
+import { site, whatsappLink } from '../data/site';
 
 const empty = { type: 'Mariage', name: '', date: '', time: '', guests: '', description: '', contact: '', phone: '' };
 const today = () => new Date().toISOString().split('T')[0];
@@ -13,6 +13,9 @@ export default function EventsPage() {
   const [form, setForm] = useState(empty);
   const [sent, setSent] = useState('');
   const events = upcomingEvents();
+  useEffect(() => {
+    document.title = `Événements à venir — ${site.name}`;
+  }, []);
   const field = (key) => ({ value: form[key], onChange: (e) => setForm((f) => ({ ...f, [key]: e.target.value })) });
 
   const submit = (e) => {
@@ -36,20 +39,21 @@ export default function EventsPage() {
 
   return (
     <main>
-      <PageHero image="/images/nabele/terrasse-lounge.jpg" title="Nos" accent="événements" text="Les événements à venir, et le vôtre à réserver au complexe." />
-
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <h2 className="section-title text-center">À <span>venir</span></h2>
-          {events.length ? (
-            <div className="mt-8 md:mt-10 space-y-6 md:space-y-8">
+      {events.length ? (
+        <section className="bg-white px-4 md:px-8 pt-28 md:pt-32 pb-14 md:pb-20">
+          <div className="container-custom">
+            <h1 className="section-title text-center">Événements <span>à venir</span></h1>
+            <div className="mt-6 md:mt-10 space-y-8 md:space-y-12">
               {events.map((e) => <EventCard key={e.id} event={e} />)}
             </div>
-          ) : (
-            <p className="mt-6 text-center text-lg text-dark-600">Aucun événement annoncé pour le moment. Le prochain peut être le vôtre&nbsp;!</p>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : (
+        <>
+          <PageHero image="/images/nabele/terrasse-lounge.jpg" title="Nos" accent="événements" text="Les événements à venir, et le vôtre à réserver au complexe." />
+          <p className="section-padding text-center text-lg text-dark-600">Aucun événement annoncé pour le moment. Le prochain peut être le vôtre&nbsp;!</p>
+        </>
+      )}
 
       <section id="reserver" className="section-padding bg-white !pt-0">
         <div className="container-custom max-w-4xl">

@@ -11,7 +11,7 @@ export const site = {
   whatsappDisplay: '+224 627 94 39 08',
   phone: '+224 611 73 28 41',
   email: 'joellakoivogui@gmail.com',
-  address: 'Dapomba, Conakry, Guinée',
+  address: 'Kassogna Chinoiya Carrefour',
 
   // À COMPLÉTER : lien « Intégrer une carte » de Google Maps, page Facebook.
   mapEmbed: '',

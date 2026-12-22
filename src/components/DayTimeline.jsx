@@ -33,7 +33,7 @@ export default function DayTimeline() {
       {inRange && (
         <div className="day-now absolute top-0 bottom-9 w-px bg-dark-900 pointer-events-none" style={{ left: `${pct(now)}%` }}>
           <span className={`absolute top-0 whitespace-nowrap rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white ${now > 23 ? 'right-0' : now < 14 ? 'left-0' : '-translate-x-1/2'}`}>
-            {clock} à Conakry
+            {clock} en Guinée
           </span>
         </div>
       )}

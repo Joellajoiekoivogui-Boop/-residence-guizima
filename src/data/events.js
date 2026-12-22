@@ -26,7 +26,6 @@ export const events = [
     name: 'Complexe Nabélé Plus',
     date: '2026-12-31',
     time: '16:00',
-    place: 'Kassogna Chinoiya Carrefour',
     description: "Une nouvelle ère, un espace d'excellence pour tous\u00a0!\n\nVenez découvrir le Complexe Nabélé Plus\u00a0: hôtellerie, restaurant et prestations de services divers. Présenté par DJ Souza et DJ Baya. Réservé aux 18\u00a0ans et plus.",
     poster: '/images/evenements/inauguration-nabele-plus.jpg',
   },
@@ -46,7 +45,12 @@ export const events = [
 export const eventTypes = ['Mariage', 'Anniversaire', 'Cérémonie', 'Concert', 'Événement'];
 
 /* La Guinée est à l'heure UTC toute l'année. */
+const todayInGuinea = () => new Date().toISOString().split('T')[0];
+
+/* Jours restants avant le début : 0 le jour même, négatif si l'événement a commencé. */
+export const daysLeft = (event) => Math.round((Date.parse(event.date) - Date.parse(todayInGuinea())) / 86400000);
+
 export const upcomingEvents = () => {
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayInGuinea();
   return events.filter((e) => (e.endDate ?? e.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
 };
