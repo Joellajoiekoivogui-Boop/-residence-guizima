@@ -11,8 +11,8 @@ export const rooms = [
     capacity: 2,
     image: `${dir}/chambre-turquoise.jpg`,
     images: [`${dir}/chambre-turquoise.jpg`],
-    description: 'Grand lit en bois massif, murs décorés à la main, coin bureau et rideaux occultants.',
-    amenities: ['Lit double', 'Coin bureau', 'Décoration artisanale'],
+    description: 'Grand lit en bois massif, murs à motifs et coin bureau.',
+    amenities: ['Lit double', 'Coin bureau'],
   },
   {
     id: 2,

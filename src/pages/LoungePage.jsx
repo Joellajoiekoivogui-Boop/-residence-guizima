@@ -47,7 +47,7 @@ export default function LoungePage() {
                 img: "/images/nabele/salon-labe.jpg", reverse: false
               },
               {
-                title: "La Chicha", desc: "Un large choix de narguilés, à savourer dans les salons ou au bord de la piscine.",
+                title: "La Chicha", desc: "Des narguilés à partager entre amis pendant la soirée.",
                 img: "/images/nabele/chicha.jpg", reverse: true
               },
               {
