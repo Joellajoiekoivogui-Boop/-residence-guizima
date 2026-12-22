@@ -46,7 +46,7 @@ export default function Navbar({ onSubscribe }) {
             <div className="flex-1 flex justify-start min-w-0">
               <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink min-w-0">
                 <span className="shrink-0 flex items-center">
-                  <img src="/images/nabele/logo-mk.png" alt="" className="h-9 sm:h-12 w-auto" />
+                  <img src="/images/nabele/logo-mk.webp" alt="" className="h-9 sm:h-12 w-auto" />
                 </span>
                 <span className="flex flex-col justify-center gap-[3px] min-w-0">
                   <span className={`font-display text-[17px] sm:text-[20px] leading-none transition-colors truncate text-dark-900`}>

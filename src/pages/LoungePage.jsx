@@ -1,3 +1,4 @@
+import Photo from '../components/Photo';
 import { MessageCircle } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScroll';
 import { whatsappLink } from '../data/site';
@@ -35,7 +36,7 @@ export default function LoungePage() {
           {spaces.map((s, i) => (
             <div key={s.title} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center">
               <div className={`curtain frame aspect-[4/3] lg:aspect-[3/2] lg:col-span-8 ${i % 2 ? 'lg:order-2 from-end' : ''}`}>
-                <img src={`${dir}/${s.img}.jpg`} alt={s.title} loading="lazy" className="parallax w-full h-full object-cover" />
+                <Photo src={`${dir}/${s.img}.jpg`} alt={s.title} loading="lazy" className="parallax w-full h-full object-cover" />
               </div>
               <div className="animate-on-scroll lg:col-span-4">
                 <h2 className="section-title">{s.title.split(' ')[0]} <span>{s.title.split(' ').slice(1).join(' ')}</span></h2>
@@ -61,7 +62,7 @@ export default function LoungePage() {
             {salons.map(([file, label, span]) => (
               <figure key={file} className={`card ${span}`}>
                 <div className="curtain img-zoom overflow-hidden h-64 md:h-80">
-                  <img src={`${dir}/${file}.jpg`} alt={label} className={`w-full h-full object-cover ${file === 'salon-labe' ? 'object-top' : ''}`} loading="lazy" />
+                  <Photo src={`${dir}/${file}.jpg`} alt={label} className={`w-full h-full object-cover ${file === 'salon-labe' ? 'object-top' : ''}`} loading="lazy" />
                 </div>
                 <figcaption className="card-label">{label}</figcaption>
               </figure>
@@ -69,7 +70,7 @@ export default function LoungePage() {
           </div>
           <div className="mt-14 md:mt-20 text-center">
             <h2 className="section-title animate-on-scroll">Ce qui est <span className="!text-red-600">interdit</span></h2>
-            <img src={`${dir}/panneau-interdit.jpg`} loading="lazy"
+            <Photo sizes="(max-width: 767px) 80vw, 896px" src={`${dir}/panneau-interdit.jpg`} loading="lazy"
               alt="Panneau des interdictions : cigarette, couteau, seringue, moins de 18 ans, objet tranchant, ciseau, arme à feu, sac, survêtement, claquettes, nourriture et balle"
               className="animate-on-scroll mt-8 mx-auto w-full max-w-4xl rounded-[24px] border-4 border-red-600" />
           </div>

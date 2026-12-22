@@ -1,3 +1,5 @@
+import Photo from '../components/Photo';
+import { smallSizes } from '../lib/photo';
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Users, Check, DoorOpen, ArrowRight } from 'lucide-react';
@@ -43,13 +45,13 @@ export default function RoomDetailPage() {
             {/* Images */}
             <div className="animate-on-scroll from-left">
               <div className="frame mb-4 img-zoom">
-                <img src={room.images[activeImg]} alt={room.name} className="w-full aspect-[4/3] object-cover" />
+                <Photo src={room.images[activeImg]} alt={room.name} className="w-full aspect-[4/3] object-cover" />
               </div>
               {room.images.length > 1 && <div className="grid grid-cols-3 gap-3">
                 {room.images.map((img, i) => (
                   <button key={i} onClick={() => setActiveImg(i)}
                     className={`frame h-24 border-2 transition-all ${i === activeImg ? 'border-brand-500 shadow-lg shadow-brand-500/20' : 'border-transparent opacity-60 hover:opacity-100'}`}>
-                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <Photo sizes={smallSizes} src={img} alt="" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>}

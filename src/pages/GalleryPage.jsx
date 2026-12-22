@@ -1,3 +1,5 @@
+import Photo from '../components/Photo';
+import { smallSizes } from '../lib/photo';
 import { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { galleryImages, galleryCategories } from '../data/gallery';
@@ -48,7 +50,7 @@ export default function GalleryPage() {
             {images.map((img, i) => (
               <button key={img.id} onClick={() => setIndex(i)} aria-label={`Agrandir : ${img.alt}`}
                 className="block w-full mb-3 md:mb-4 frame img-zoom break-inside-avoid">
-                <img src={img.src} alt={img.alt} className="w-full h-auto" loading="lazy" />
+                <Photo sizes={smallSizes} src={img.src} alt={img.alt} className="w-full h-auto" loading="lazy" />
               </button>
             ))}
           </div>

@@ -1,3 +1,5 @@
+import Photo from './Photo';
+import { wideSizes } from '../lib/photo';
 import { useEffect, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
@@ -13,15 +15,18 @@ const DURATION = 5000;
 const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Diaporama d'accueil : fondu enchaîné, lent mouvement de caméra et lumières de boîte qui balaient la photo. */
-export default function HeroSlides() {
+export default function HeroSlides({ priority = true }) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(() => !prefersStill());
-  const [loaded, setLoaded] = useState(1); // la première photo s'affiche seule, les autres ensuite
+  const [seen, setSeen] = useState([0]); // seules la photo affichée et la suivante sont téléchargées
 
   useEffect(() => {
-    const t = setTimeout(() => setLoaded(slides.length), 1500);
+    const show = (i) => setSeen((s) => (s.includes(i) ? s : [...s, i]));
+    show(active);
+    if (!playing) return undefined;
+    const t = setTimeout(() => show((active + 1) % slides.length), 2000);
     return () => clearTimeout(t);
-  }, []);
+  }, [active, playing]);
 
   useEffect(() => {
     if (!playing) return;
@@ -31,9 +36,9 @@ export default function HeroSlides() {
 
   return (
     <div className={`hero-stage ${playing ? '' : 'is-paused'}`}>
-      {slides.slice(0, loaded).map((s, i) => (
-        <img key={s.img} src={`${dir}/${s.img}.jpg`} alt={i === active ? s.label : ''} aria-hidden={i !== active}
-          fetchPriority={i === 0 ? 'high' : 'low'}
+      {slides.map((s, i) => seen.includes(i) && (
+        <Photo key={s.img} src={`${dir}/${s.img}.jpg`} alt={i === active ? s.label : ''} aria-hidden={i !== active}
+          sizes={wideSizes} fetchPriority={i === 0 && priority ? 'high' : 'low'}
           className={`hero-slide ${s.cls} ${i === active ? 'is-active' : ''}`} />
       ))}
       <span className="hero-light hero-light-a" aria-hidden="true" />

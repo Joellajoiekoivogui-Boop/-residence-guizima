@@ -53,7 +53,7 @@ export default function EventsPage() {
           <div className="container-custom">
             <h1 className="section-title text-center">Événements <span>à venir</span></h1>
             <div className="mt-6 md:mt-10 space-y-8 md:space-y-12">
-              {events.map((e) => <EventCard key={e.id} event={e} />)}
+              {events.map((e, i) => <EventCard key={e.id} event={e} priority={i === 0} />)}
             </div>
           </div>
         </section>

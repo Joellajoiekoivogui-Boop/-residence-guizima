@@ -1,3 +1,4 @@
+import Photo from '../components/Photo';
 import { site } from '../data/site';
 import PageHero from '../components/PageHero';
 import { useScrollAnimation } from '../hooks/useScroll';
@@ -31,16 +32,16 @@ export default function AboutPage() {
             <div className="animate-on-scroll from-right">
               <div className="grid grid-cols-2 gap-4">
                 <div className="frame h-64 img-zoom">
-                  <img src="/images/nabele/piscine-nuit.jpg" alt="Piscine de nuit" className="w-full h-full object-cover object-center" loading="lazy" />
+                  <Photo src="/images/nabele/piscine-nuit.jpg" alt="Piscine de nuit" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
                 <div className="frame h-64 mt-8 img-zoom">
-                  <img src="/images/nabele/salon-vip.jpg" alt="Salon capitonné" className="w-full h-full object-cover object-center" loading="lazy" />
+                  <Photo src="/images/nabele/salon-vip.jpg" alt="Salon capitonné" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
                 <div className="frame h-64 img-zoom">
-                  <img src="/images/nabele/club-piste.jpg" alt="Boîte américaine" className="w-full h-full object-cover object-center" loading="lazy" />
+                  <Photo src="/images/nabele/club-piste.jpg" alt="Boîte américaine" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
                 <div className="frame h-64 mt-8 img-zoom">
-                  <img src="/images/nabele/terrasse-lounge.jpg" alt="Terrasse couverte" className="w-full h-full object-cover object-center" loading="lazy" />
+                  <Photo src="/images/nabele/terrasse-lounge.jpg" alt="Terrasse couverte" className="w-full h-full object-cover object-center" loading="lazy" />
                 </div>
               </div>
             </div>

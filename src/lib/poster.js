@@ -82,7 +82,7 @@ export async function drawPoster(canvas, { type, name, date, endDate, time, plac
   // Réseau instable : sans logo ou sans police, l'affiche se fait quand même. Seule la photo est indispensable.
   const [img, logo] = await Promise.all([
     loadImage(photo),
-    loadImage('/images/nabele/logo-mk.png').catch(() => null),
+    loadImage('/images/nabele/logo-mk.webp').catch(() => null),
     loadFonts().catch(() => null),
   ]);
   // Dessin hors écran, copié d'un coup : l'aperçu ne clignote pas pendant la saisie.

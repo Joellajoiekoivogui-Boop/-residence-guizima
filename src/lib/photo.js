@@ -1,0 +1,8 @@
+export const photoWidths = [480, 800, 1200];
+export const variant = (src, width) => src.replace(/\.jpg$/, `-${width}.webp`);
+
+/* Sur téléphone, 60 % de la largeur suffit : ces écrans sont très denses. */
+export const photoSizes = '(max-width: 767px) 60vw, 50vw';
+export const posterSizes = '(max-width: 767px) 60vw, 576px';
+export const wideSizes = '(max-width: 767px) 60vw, 1152px';
+export const smallSizes = '(max-width: 767px) 33vw, 384px';

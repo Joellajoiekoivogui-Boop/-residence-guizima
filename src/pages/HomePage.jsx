@@ -1,3 +1,5 @@
+import Photo from '../components/Photo';
+import { smallSizes } from '../lib/photo';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle, MapPin, Phone } from 'lucide-react';
@@ -44,17 +46,32 @@ const dishes = ['Poisson braisé', 'Poulet entier', 'Shawarma viande', 'Foufou b
 
 export default function HomePage() {
   useScrollAnimation();
-  const [nextEvent] = upcomingEvents();
+  const [nextEvent, ...later] = upcomingEvents();
   useEffect(() => {
     document.title = `${site.name} — Hôtel, restaurant, piscine et boîte américaine`;
   }, []);
 
   return (
     <main>
+      {/* Prochain événement : l'affiche est la première chose que l'on voit */}
+      {nextEvent && (
+        <section className="bg-white pt-24 px-4 md:px-8">
+          <div className="container-custom">
+            <h2 className="sr-only">Prochain événement</h2>
+            <EventCard event={nextEvent} compact priority />
+            {later.length > 0 && (
+              <p className="mt-4 text-center">
+                <Link to="/evenements" className="link-arrow">Voir tous les événements</Link>
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Accueil */}
-      <section id="hero" className="bg-white pt-24 px-4 md:px-8">
+      <section id="hero" className={`bg-white px-4 md:px-8 ${nextEvent ? 'pt-10 md:pt-14' : 'pt-24'}`}>
         <div className="container-custom">
-          <HeroSlides />
+          <HeroSlides priority={!nextEvent} />
           <div className="plate w-[94%] max-w-4xl -mt-14 md:-mt-24 px-4 pt-5 pb-7 md:pb-9">
             <h1 className="font-display uppercase">
               <span className="block mb-1 md:mb-4 text-xl md:text-3xl">Complexe</span>
@@ -85,7 +102,7 @@ export default function HomePage() {
             {services.map((p) => (
               <Link key={p.to} to={p.to} className="card animate-on-scroll group">
                 <span className="curtain img-zoom block overflow-hidden aspect-[5/4]">
-                  <img src={`${dir}/${p.img}.jpg`} alt="" className="w-full h-full object-cover" style={{ objectPosition: p.pos }} loading="lazy" />
+                  <Photo sizes={smallSizes} src={`${dir}/${p.img}.jpg`} alt="" className="w-full h-full object-cover" style={{ objectPosition: p.pos }} loading="lazy" />
                 </span>
                 <span className="card-label">{p.title}</span>
               </Link>
@@ -97,12 +114,6 @@ export default function HomePage() {
       {/* Événements */}
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
-          {nextEvent && (
-            <div className="mb-6 md:mb-8">
-              <h2 className="section-title text-center mb-8 md:mb-10">Prochain <span>événement</span></h2>
-              <EventCard event={nextEvent} />
-            </div>
-          )}
           <div className="plate px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
             <div>
               <h2 className="font-display uppercase text-3xl md:text-4xl">Votre événement <span className="text-glow">chez nous</span></h2>
@@ -121,7 +132,7 @@ export default function HomePage() {
             {pool.map(([file, label, y]) => (
               <figure key={file} className="card animate-on-scroll">
                 <div className="curtain img-zoom overflow-hidden aspect-[5/4]">
-                  <img src={`${dir}/${file}.jpg`} alt={`La piscine : ${label}`} className="w-full h-full object-cover" style={{ objectPosition: `center ${y}` }} loading="lazy" />
+                  <Photo sizes={smallSizes} src={`${dir}/${file}.jpg`} alt={`La piscine : ${label}`} className="w-full h-full object-cover" style={{ objectPosition: `center ${y}` }} loading="lazy" />
                 </div>
                 <figcaption className="card-label">{label}</figcaption>
               </figure>
@@ -156,7 +167,7 @@ export default function HomePage() {
         <ul className="snap-row animate-on-scroll mt-8 md:mt-10" tabIndex={0} aria-label="Photos des salons">
           {salons.map(([file, label]) => (
             <li key={file} className="card snap-start shrink-0 w-[78vw] sm:w-[400px]">
-              <img src={`${dir}/${file}.jpg`} alt="" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+              <Photo src={`${dir}/${file}.jpg`} alt="" className="w-full aspect-[4/3] object-cover" loading="lazy" />
               <p className="card-label">{label}</p>
             </li>
           ))}
@@ -170,9 +181,9 @@ export default function HomePage() {
           <h2 className="section-title text-center animate-on-scroll">Notre <span>restaurant</span></h2>
           <div className="mt-8 md:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-8 items-center">
             <div className="animate-on-scroll grid grid-cols-2 gap-3 md:gap-4">
-              <img src={`${dir}/poulet.jpg`} alt="Poulet et attiéké" className="col-span-2 w-full aspect-[2/1] object-cover frame" loading="lazy" />
-              <img src={`${dir}/poisson-braise.jpg`} alt="Poisson braisé et frites" className="w-full aspect-square object-cover frame" loading="lazy" />
-              <img src={`${dir}/shawarma.jpg`} alt="Shawarma" className="w-full aspect-square object-cover frame" loading="lazy" />
+              <Photo src={`${dir}/poulet.jpg`} alt="Poulet et attiéké" className="col-span-2 w-full aspect-[2/1] object-cover frame" loading="lazy" />
+              <Photo sizes={smallSizes} src={`${dir}/poisson-braise.jpg`} alt="Poisson braisé et frites" className="w-full aspect-square object-cover frame" loading="lazy" />
+              <Photo sizes={smallSizes} src={`${dir}/shawarma.jpg`} alt="Shawarma" className="w-full aspect-square object-cover frame" loading="lazy" />
             </div>
             <div className="text-center">
               <ul className="board stagger text-left">
@@ -195,7 +206,7 @@ export default function HomePage() {
         <div className="container-custom">
           <h2 className="section-title text-center animate-on-scroll">Venez <span>nous voir</span></h2>
           <div className="mt-8 md:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-8 items-stretch">
-            <div className="curtain frame aspect-[5/4]"><img src={`${dir}/entree.jpg`} alt="Entrée du Complexe Nabélé Plus avec son enseigne lumineuse" className="w-full h-full object-cover object-[center_35%]" loading="lazy" /></div>
+            <div className="curtain frame aspect-[5/4]"><Photo src={`${dir}/entree.jpg`} alt="Entrée du Complexe Nabélé Plus avec son enseigne lumineuse" className="w-full h-full object-cover object-[center_35%]" loading="lazy" /></div>
             <div className="plate w-full flex flex-col items-center justify-center gap-5 px-5 py-10 text-lg md:text-xl">
               <p className="flex items-center gap-3"><MapPin className="w-6 h-6 text-glow shrink-0" strokeWidth={2} /> {site.address}</p>
               <p className="flex items-center gap-3"><Phone className="w-6 h-6 text-glow shrink-0" strokeWidth={2} /> <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:underline">{site.phone}</a></p>

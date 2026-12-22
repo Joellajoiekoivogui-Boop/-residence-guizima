@@ -1,3 +1,4 @@
+import Photo from '../components/Photo';
 import { Link } from 'react-router-dom';
 import { Sun, Moon, Cake, PartyPopper, Check, X, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -56,13 +57,13 @@ export default function PoolPage() {
             </div>
             <div className="animate-on-scroll from-right grid grid-cols-2 gap-4">
               <div className="frame h-80 img-zoom col-span-2">
-                <img src="/images/nabele/piscine-vue-ensemble.jpg" alt="Vue d'ensemble de la piscine" className="w-full h-full object-cover object-[center_65%]" loading="lazy" />
+                <Photo src="/images/nabele/piscine-vue-ensemble.jpg" alt="Vue d'ensemble de la piscine" className="w-full h-full object-cover object-[center_65%]" loading="lazy" />
               </div>
               <div className="frame h-48 img-zoom">
-                <img src="/images/nabele/piscine-nuit.jpg" alt="Piscine de nuit" className="w-full h-full object-cover" loading="lazy" />
+                <Photo src="/images/nabele/piscine-nuit.jpg" alt="Piscine de nuit" className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="frame h-48 img-zoom">
-                <img src="/images/nabele/piscine-reflets.jpg" alt="Détente piscine" className="w-full h-full object-cover" loading="lazy" />
+                <Photo src="/images/nabele/piscine-reflets.jpg" alt="Détente piscine" className="w-full h-full object-cover" loading="lazy" />
               </div>
             </div>
           </div>
@@ -106,7 +107,7 @@ export default function PoolPage() {
               ].map(({ title, img, alt, list, Icon, tone, head, edge }) => (
                 <div key={title} className={`card ${edge}`}>
                   <h3 className={`px-4 py-3 text-center font-display text-2xl text-white ${head}`}>{title}</h3>
-                  <img src={`/images/nabele/${img}.jpg`} alt={alt} className="w-full aspect-square object-cover object-top" loading="lazy" />
+                  <Photo src={`/images/nabele/${img}.jpg`} alt={alt} className="w-full aspect-square object-cover object-top" loading="lazy" />
                   <ul className="stagger space-y-4 p-5 md:p-7">
                     {list.map((item) => (
                       <li key={item} className="animate-on-scroll flex items-start gap-3 text-dark-700">

@@ -1,3 +1,4 @@
+import Photo from './Photo';
 import { useEffect, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { gnf } from '../data/rooms';
@@ -50,7 +51,7 @@ export default function DrinkWheel() {
               <button type="button" onClick={() => choose(i)} aria-label={`Voir la carte : ${d.label}`}
                 className={`drink-turn flex w-full h-full items-center justify-center rounded-full border-4 bg-white ${i === active ? 'border-sun-400' : 'border-brand-700'}`}
                 style={{ transform: `rotate(${step * angle - i * angle}deg) scale(${i === active ? 1.2 : 1})` }}>
-                <img src={d.src} alt="" className="h-[74%] w-auto object-contain" />
+                <Photo src={d.src} sizes="80px" alt="" className="h-[74%] w-auto object-contain" />
               </button>
             </div>
           ))}

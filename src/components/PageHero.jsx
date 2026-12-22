@@ -1,3 +1,5 @@
+import Photo from './Photo';
+import { wideSizes } from '../lib/photo';
 import { useEffect } from 'react';
 import { site } from '../data/site';
 
@@ -13,7 +15,7 @@ export default function PageHero({ image, title, accent, text, position = 'cente
     <section className="bg-white pt-24 px-4 md:px-8">
       <div className="container-custom">
         <div className="page-photo frame h-[34vh] min-h-[230px] md:h-[48vh] md:max-h-[460px]">
-          <img src={image} alt="" fetchPriority="high" className="parallax w-full h-full object-cover" style={{ objectPosition: position }} />
+          <Photo src={image} sizes={wideSizes} alt="" fetchPriority="high" className="parallax w-full h-full object-cover" style={{ objectPosition: position }} />
         </div>
         <div className="plate w-[92%] max-w-3xl -mt-14 md:-mt-20 px-5 py-6 md:py-8">
           <h1 className="font-display uppercase text-4xl md:text-6xl">{title}{accent && <span className="text-glow"> {accent}</span>}</h1>

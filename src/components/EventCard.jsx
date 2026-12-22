@@ -1,3 +1,5 @@
+import Photo from './Photo';
+import { posterSizes } from '../lib/photo';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Link2, MapPin, Share2 } from 'lucide-react';
 import { daysLeft } from '../data/events';
@@ -22,14 +24,20 @@ async function posterFile(event) {
   return new File([blob], `${event.id}.${ext}`, { type: blob.type });
 }
 
-/* Un événement publié : affiche, date en grand, description et partage en statut ou en story. */
-export default function EventCard({ event }) {
+/* `compact` : sur téléphone, l'affiche et les boutons seulement. `priority` : affiche chargée avant tout le reste.
+   Un événement publié : affiche, date en grand, description et partage en statut ou en story. */
+export default function EventCard({ event, compact = false, priority = false }) {
   const [file, setFile] = useState(null);
   const [src, setSrc] = useState(event.poster ?? null);
   const [message, setMessage] = useState('');
+  const [shown, setShown] = useState(false);
+
+  // Une affiche fournie s'affiche d'abord ; le fichier à partager ne se prépare qu'ensuite.
+  const ready = shown || !event.poster;
 
   // L'image est prête avant l'appui sur « Partager » : les téléphones refusent un partage trop tardif.
   useEffect(() => {
+    if (!ready) return undefined;
     let current = true;
     let url;
     posterFile(event).then((f) => {
@@ -41,7 +49,7 @@ export default function EventCard({ event }) {
       }
     }).catch(() => { if (current) setMessage("L'affiche ne s'est pas chargée. Vérifiez votre connexion."); });
     return () => { current = false; if (url) URL.revokeObjectURL(url); };
-  }, [event]);
+  }, [event, ready]);
 
   const copyLink = async () => {
     try {
@@ -75,10 +83,13 @@ export default function EventCard({ event }) {
       <Countdown event={event} />
       <div className="flex items-center bg-brand-50">
         {src
-          ? <img src={src} alt={`Affiche : ${event.name}`} className="w-full h-auto" />
+          ? <Photo src={src} alt={`Affiche : ${event.name}`} sizes={posterSizes} onLoad={() => setShown(true)} onError={() => setShown(true)}
+              loading={priority ? undefined : 'lazy'} fetchPriority={priority ? 'high' : undefined}
+              className={`w-full h-auto ${shown ? '' : 'aspect-[3/4]'}`} />
           : <div className="w-full aspect-[9/16]" aria-hidden="true" />}
       </div>
       <div className="flex flex-col items-start justify-center gap-4 p-6 md:p-10">
+        <div className={`flex flex-col items-start gap-4 ${compact ? 'max-md:hidden' : ''}`}>
         <span className="price-pill">{event.type}</span>
         <h3 className="font-display uppercase text-3xl md:text-5xl text-dark-900">{event.name}</h3>
         <EventDate event={event} />
@@ -86,6 +97,7 @@ export default function EventCard({ event }) {
           <MapPin className="w-6 h-6 shrink-0 text-brand-500" strokeWidth={2.5} aria-hidden="true" /> {event.place ?? site.address}
         </p>
         <Description event={event} />
+        </div>
         <div className="flex flex-wrap gap-3">
         <button type="button" onClick={share} disabled={!file} className="btn-brand gap-2 disabled:opacity-60">
           <Share2 className="w-5 h-5" strokeWidth={2.5} /> Partager l'affiche

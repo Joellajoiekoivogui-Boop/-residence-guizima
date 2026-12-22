@@ -1,3 +1,4 @@
+import Photo from '../components/Photo';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MessageCircle, Check } from 'lucide-react';
@@ -184,7 +185,7 @@ export default function BookingPage() {
             <div className="animate-on-scroll from-right">
               <div className="sticky top-28 p-6 panel">
                 <h3 className="font-display text-lg font-semibold text-dark-900 mb-4">Récapitulatif</h3>
-                {selectedRoom && <img src={selectedRoom.image} alt={selectedRoom.name} className="w-full h-40 object-cover frame mb-4" />}
+                {selectedRoom && <Photo src={selectedRoom.image} alt={selectedRoom.name} className="w-full h-40 object-cover frame mb-4" />}
                 {stay ? (
                   <dl className="space-y-2 text-sm">
                     <div className="flex justify-between gap-4"><dt className="text-dark-600">Formule</dt><dd className="text-right font-medium text-dark-900">{stay.name}</dd></div>

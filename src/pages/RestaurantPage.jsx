@@ -1,3 +1,5 @@
+import Photo from '../components/Photo';
+import { smallSizes } from '../lib/photo';
 import { useState } from 'react';
 import { Info, MessageCircle } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -42,7 +44,7 @@ export default function RestaurantPage() {
               { src: "/images/nabele/shawarma.jpg", alt: "Shawarma" },
             ].map((img, i) => (
               <div key={i} className="animate-on-scroll frame h-32 sm:h-60 group" style={{ animationDelay: `${i * 80}ms` }}>
-                <img src={img.src} alt={img.alt} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
+                <Photo sizes={smallSizes} src={img.src} alt={img.alt} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
               </div>
             ))}
           </div>
@@ -76,7 +78,7 @@ export default function RestaurantPage() {
 
           {/* Menu items */}
           <div key={activeCategory} className={drink ? 'grid md:grid-cols-[200px_1fr] gap-6 md:gap-10 items-start' : ''}>
-          {drink && <img src={drink.src} alt={drink.alt} className="hero-rise mx-auto h-52 md:h-[380px] w-auto object-contain md:sticky md:top-28" />}
+          {drink && <Photo sizes={smallSizes} src={drink.src} alt={drink.alt} className="hero-rise mx-auto h-52 md:h-[380px] w-auto object-contain md:sticky md:top-28" />}
           <div className="list-in board">
             {filtered.map((item) => (
               <div
