@@ -4,6 +4,7 @@ import { useScrollAnimation } from '../hooks/useScroll';
 import { whatsappLink } from '../data/site';
 import DrinkWheel from '../components/DrinkWheel';
 import PageHero from '../components/PageHero';
+import RulesPanel from '../components/RulesPanel';
 
 const dir = '/images/nabele';
 
@@ -68,12 +69,7 @@ export default function LoungePage() {
               </figure>
             ))}
           </div>
-          <div className="mt-14 md:mt-20 text-center">
-            <h2 className="section-title animate-on-scroll">Ce qui est <span className="!text-red-600">interdit</span></h2>
-            <Photo sizes="(max-width: 767px) 80vw, 896px" src={`${dir}/panneau-interdit.jpg`} loading="lazy"
-              alt="Panneau des interdictions : cigarette, couteau, seringue, moins de 18 ans, objet tranchant, ciseau, arme à feu, sac, survêtement, claquettes, nourriture et balle"
-              className="animate-on-scroll mt-8 mx-auto w-full max-w-4xl rounded-[24px] border-4 border-red-600" />
-          </div>
+          <RulesPanel />
           <div className="plate mt-14 md:mt-20 flex flex-col md:flex-row items-center justify-between gap-6 px-6 py-9 md:px-12">
             <p className="font-display text-2xl md:text-3xl">Un salon vous plaît&nbsp;? Réservez-le.</p>
             <a href={whatsappLink('Bonjour, je souhaite réserver un salon au Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2 shrink-0">

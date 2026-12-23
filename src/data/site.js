@@ -18,7 +18,7 @@ export const site = {
   facebook: '',
 
   merchantCode: '663779',
-  hours: '12h00 – 04h00',
+  hours: '12h à 4h du matin',
 };
 
 export const whatsappLink = (text) =>

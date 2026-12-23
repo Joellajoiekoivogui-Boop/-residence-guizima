@@ -118,7 +118,7 @@ export default function SubscriptionModal({ onClose }) {
     );
     /* On notifie aussi l'hôtel qu'un nouveau contact s'est inscrit */
     fetch(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-      `🔔 Nouvel abonné\n📧 Email : ${email}\n📱 Téléphone : +${num}`
+      `🔔 Nouvel abonné\n📧 E-mail : ${email}\n📱 Téléphone : +${num}`
     )}`, { mode: 'no-cors' }).catch(() => { });
   };
 
@@ -143,7 +143,7 @@ export default function SubscriptionModal({ onClose }) {
           </p>
           <div className="flex flex-col gap-2.5 text-xs text-dark-500 bg-white rounded-xl p-4 mb-6 text-left">
             <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>Navigateur / téléphone</strong> — notifications push activées</span></p>
-            <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>Email</strong> — bienvenue envoyé</span></p>
+            <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>E-mail</strong> — bienvenue envoyé</span></p>
             <p className="flex items-center gap-2"><Check className="w-4 h-4 text-forest-500 shrink-0" strokeWidth={2.25} /><span><strong>WhatsApp</strong> — confirmation envoyée</span></p>
           </div>
           <button onClick={onClose} className="btn-brand w-full">Fermer</button>
@@ -199,7 +199,7 @@ export default function SubscriptionModal({ onClose }) {
       <div className="flex justify-center gap-6 mb-6">
         {[
           { icon: Bell, label: 'Push' },
-          { icon: Mail, label: 'Email' },
+          { icon: Mail, label: 'E-mail' },
           { icon: MessageCircle, label: 'WhatsApp' },
         ].map(({ icon: Icon, label }) => (
           <div key={label} className="flex flex-col items-center gap-1">

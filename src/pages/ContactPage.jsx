@@ -12,7 +12,7 @@ export default function ContactPage() {
   const link = whatsappLink(
     `✉️ *Nouveau message — Complexe Nabélé Plus*\n\n` +
     `👤 *Nom :* ${form.name}\n` +
-    `📧 *Email :* ${form.email}\n` +
+    `📧 *E-mail :* ${form.email}\n` +
     `📌 *Sujet :* ${form.subject}\n\n` +
     form.message
   );
@@ -44,7 +44,7 @@ export default function ContactPage() {
                   { icon: MapPin, title: "Adresse", detail: site.address },
                   { icon: Phone, title: "Téléphone", detail: site.phone, href: `tel:${site.phone.replace(/\s/g, '')}` },
                   { icon: MessageCircle, title: "WhatsApp", detail: site.whatsappDisplay, href: whatsappLink('Bonjour !') },
-                  { icon: Mail, title: "Email", detail: site.email, href: `mailto:${site.email}` },
+                  { icon: Mail, title: "E-mail", detail: site.email, href: `mailto:${site.email}` },
                   { icon: Clock, title: "Horaires", detail: `Restaurant ouvert tous les jours, ${site.hours}` },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
@@ -99,7 +99,7 @@ export default function ContactPage() {
                     <input type="text" required value={form.name} onChange={e => update('name', e.target.value)} className="input-luxury" placeholder="Votre nom" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-dark-700 mb-1.5">Email *</label>
+                    <label className="block text-sm font-medium text-dark-700 mb-1.5">E-mail *</label>
                     <input type="email" required value={form.email} onChange={e => update('email', e.target.value)} className="input-luxury" placeholder="email@exemple.com" />
                   </div>
                   <div>

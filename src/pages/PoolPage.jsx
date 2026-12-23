@@ -8,16 +8,17 @@ export default function PoolPage() {
   useScrollAnimation();
 
   const tarifs = [
-    { label: "Piscine en journée",        hours: "10h – 18h",  price: "50 000 FG",  icon: Sun },
-    { label: "Bain de nuit",           hours: "19h – 01h",  price: "75 000 FG",  icon: Moon },
-    { label: "Anniversaire", hours: "Sur réservation", price: "500 000 FG", icon: Cake },
-    { label: "Cérémonie ou événement",  hours: "6h – 19h",   price: "700 000 FG", icon: PartyPopper },
+    { label: "Piscine en journée",        hours: "10h – 18h",  price: "50 000 GNF",  icon: Sun },
+    { label: "Bain de nuit",           hours: "19h – 1h",  price: "75 000 GNF",  icon: Moon },
+    { label: "Anniversaire", hours: "Sur réservation", price: "500 000 GNF", icon: Cake },
+    { label: "Cérémonie ou événement",  hours: "6h – 19h",   price: "700 000 GNF", icon: PartyPopper },
   ];
 
   const regles = [
     "Être logé(e) au Complexe Nabélé Plus",
     "Paiement avant l'accès à la piscine",
-    "Tenue de bain obligatoire (maillot de bain)",
+    "Maillot de bain obligatoire dans l'eau",
+    "Sacs fouillés à l'entrée",
     "Les enfants doivent être accompagnés par un adulte",
     "Consommation obligatoire · Pas de remboursement après réservation",
   ];
@@ -99,11 +100,11 @@ export default function PoolPage() {
 
           <div className="mt-16 md:mt-24">
             <h2 className="section-title text-center animate-on-scroll">Quelle tenue <span>pour la baignade&nbsp;?</span></h2>
-            <p className="mt-4 text-lg text-dark-600 max-w-2xl mx-auto text-center">Pour des raisons d'hygiène et de sécurité, seules les tenues adaptées à la baignade sont autorisées.</p>
+            <p className="mt-4 text-lg text-dark-600 max-w-2xl mx-auto text-center">Venez dans vos vêtements habituels, avec votre maillot de bain dans votre sac. Dans l'eau, seules les tenues de bain sont autorisées, pour l'hygiène et la sécurité.</p>
             <div className="mt-8 grid md:grid-cols-2 gap-5">
               {[
-                { title: 'Tenues autorisées', img: 'tenues-autorisees', alt: 'Exemples autorisés : maillots une pièce et deux pièces, boxer et short de natation', list: allowed, Icon: Check, tone: 'bg-forest-600', head: 'bg-forest-600', edge: '!border-forest-600' },
-                { title: 'Tenues interdites', img: 'tenues-interdites', alt: 'Exemples interdits : t-shirt, débardeur, jean, robe, leggings, short de ville', list: forbidden, Icon: X, tone: 'bg-red-600', head: 'bg-red-600', edge: '!border-red-600' },
+                { title: "Autorisé dans l'eau", img: 'tenues-autorisees', alt: 'Exemples autorisés : maillots une pièce et deux pièces, boxer et short de natation', list: allowed, Icon: Check, tone: 'bg-forest-600', head: 'bg-forest-600', edge: '!border-forest-600' },
+                { title: "Interdit dans l'eau", img: 'tenues-interdites', alt: 'Exemples interdits : t-shirt, débardeur, jean, robe, leggings, short de ville', list: forbidden, Icon: X, tone: 'bg-red-600', head: 'bg-red-600', edge: '!border-red-600' },
               ].map(({ title, img, alt, list, Icon, tone, head, edge }) => (
                 <div key={title} className={`card ${edge}`}>
                   <h3 className={`px-4 py-3 text-center font-display text-2xl text-white ${head}`}>{title}</h3>

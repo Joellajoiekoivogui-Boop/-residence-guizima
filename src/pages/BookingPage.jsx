@@ -51,7 +51,7 @@ export default function BookingPage() {
     const message =
       `🏨 *Nouvelle Réservation — Complexe Nabélé Plus*\n\n` +
       `👤 *Nom :* ${form.name}\n` +
-      `📧 *Email :* ${form.email}\n` +
+      `📧 *E-mail :* ${form.email}\n` +
       `📞 *Téléphone :* ${form.phone}\n` +
       `🏷️ *Formule :* ${stay.name} (${gnf(stay.price)}${stay.perNight ? ' par nuit' : ''})\n` +
       `🛏️ *Chambre souhaitée :* ${roomName}\n` +
@@ -120,7 +120,7 @@ export default function BookingPage() {
                   <input type="text" required value={form.name} onChange={e => update('name', e.target.value)} className="input-luxury" placeholder="Votre nom" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-dark-700 mb-1.5">Email *</label>
+                  <label className="block text-sm font-medium text-dark-700 mb-1.5">E-mail *</label>
                   <input type="email" required value={form.email} onChange={e => update('email', e.target.value)} className="input-luxury" placeholder="email@exemple.com" />
                 </div>
                 <div>
