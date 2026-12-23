@@ -6,17 +6,21 @@ export function useScrollAnimation() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+            entry.target.classList.remove('attend');
             observer.unobserve(entry.target);
           }
         });
       },
       // Marge haute immense : ce qu'un défilement rapide a sauté s'affiche aussi.
-      { threshold: 0.1, rootMargin: '100000px 0px -50px 0px' }
+      { rootMargin: '100000px 0px 0px 0px' }
     );
 
-    const elements = document.querySelectorAll('.animate-on-scroll, .curtain');
-    elements.forEach((el) => observer.observe(el));
+    // Seul ce qui est sous l'écran attend son tour.
+    const below = [...document.querySelectorAll('.animate-on-scroll')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+    below.forEach((el) => {
+      el.classList.add('attend');
+      observer.observe(el);
+    });
 
     return () => observer.disconnect();
   }, []);

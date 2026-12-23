@@ -3,6 +3,7 @@ import {
   BedDouble, UtensilsCrossed, Waves, Martini, Disc3,
   MapPin, Phone, MessageCircle, Mail, Clock,
 } from 'lucide-react';
+import { useToday } from '../hooks/useToday';
 import { site, whatsappLink } from '../data/site';
 
 const services = [
@@ -105,7 +106,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-dark-200 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-dark-600 text-sm">
-            © {new Date().getFullYear()} {site.name}. Tous droits réservés.
+            © {useToday().slice(0, 4)} {site.name}. Tous droits réservés.
           </p>
         </div>
       </div>

@@ -13,6 +13,7 @@ import QuickBooking from '../components/QuickBooking';
 import StayPrices from '../components/StayPrices';
 import EventCard from '../components/EventCard';
 import { upcomingEvents } from '../data/events';
+import { useToday } from '../hooks/useToday';
 import RoomCard from '../components/RoomCard';
 
 const dir = '/images/nabele';
@@ -46,7 +47,7 @@ const dishes = ['Poisson braisé', 'Poulet entier', 'Shawarma viande', 'Foufou b
 
 export default function HomePage() {
   useScrollAnimation();
-  const events = upcomingEvents();
+  const events = upcomingEvents(useToday());
   const nextEvents = events.slice(0, 2);
   useEffect(() => {
     document.title = `${site.name} — Hôtel, restaurant, piscine et boîte américaine`;
@@ -65,7 +66,7 @@ export default function HomePage() {
                 {['Nabélé', 'Plus'].map((word, w) => (
                   <span key={word} className={`inline-block whitespace-nowrap ${w ? 'text-glow' : 'mr-[0.22em]'}`} aria-hidden="true">
                     {[...word].map((c, i) => (
-                      <span key={i} className="hero-letter"><span style={{ animationDelay: `${450 + (w * 6 + i) * 55}ms` }}>{c}</span></span>
+                      <span key={i} className="hero-letter"><span style={{ animationDelay: `${100 + (w * 6 + i) * 35}ms` }}>{c}</span></span>
                     ))}
                   </span>
                 ))}
@@ -87,7 +88,7 @@ export default function HomePage() {
           <div className="stagger grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mt-8 md:mt-10">
             {services.map((p) => (
               <Link key={p.to} to={p.to} className="card animate-on-scroll group">
-                <span className="curtain img-zoom block overflow-hidden aspect-[5/4]">
+                <span className="img-zoom block overflow-hidden aspect-[5/4]">
                   <Photo sizes={smallSizes} src={`${dir}/${p.img}.jpg`} alt="" className="w-full h-full object-cover" style={{ objectPosition: p.pos }} loading="lazy" />
                 </span>
                 <span className="card-label">{p.title}</span>
@@ -104,7 +105,7 @@ export default function HomePage() {
           <div className="stagger grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mt-8 md:mt-10">
             {pool.map(([file, label, y]) => (
               <figure key={file} className="card animate-on-scroll">
-                <div className="curtain img-zoom overflow-hidden aspect-[5/4]">
+                <div className="img-zoom overflow-hidden aspect-[5/4]">
                   <Photo sizes={smallSizes} src={`${dir}/${file}.jpg`} alt={`La piscine : ${label}`} className="w-full h-full object-cover" style={{ objectPosition: `center ${y}` }} loading="lazy" />
                 </div>
                 <figcaption className="card-label">{label}</figcaption>
@@ -209,7 +210,7 @@ export default function HomePage() {
         <div className="container-custom">
           <h2 className="section-title text-center animate-on-scroll">Venez <span>nous voir</span></h2>
           <div className="mt-8 md:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-8 items-stretch">
-            <div className="curtain frame aspect-[5/4]"><Photo src={`${dir}/entree.jpg`} alt="Entrée du Complexe Nabélé Plus avec son enseigne lumineuse" className="w-full h-full object-cover object-[center_35%]" loading="lazy" /></div>
+            <div className="frame overflow-hidden aspect-[5/4]"><Photo src={`${dir}/entree.jpg`} alt="Entrée du Complexe Nabélé Plus avec son enseigne lumineuse" className="w-full h-full object-cover object-[center_35%]" loading="lazy" /></div>
             <div className="plate w-full flex flex-col items-center justify-center gap-5 px-5 py-10 text-lg md:text-xl">
               <p className="flex items-center gap-3"><MapPin className="w-6 h-6 text-glow shrink-0" strokeWidth={2} /> {site.address}</p>
               <p className="flex items-center gap-3"><Phone className="w-6 h-6 text-glow shrink-0" strokeWidth={2} /> <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:underline">{site.phone}</a></p>

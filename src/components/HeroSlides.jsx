@@ -17,8 +17,12 @@ const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 /* Diaporama d'accueil : fondu enchaîné, lent mouvement de caméra et lumières de boîte qui balaient la photo. */
 export default function HeroSlides({ priority = true }) {
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(() => !prefersStill());
+  const [playing, setPlaying] = useState(true);
   const [seen, setSeen] = useState([0]); // seules la photo affichée et la suivante sont téléchargées
+
+  useEffect(() => {
+    if (prefersStill()) setPlaying(false);
+  }, []);
 
   useEffect(() => {
     const show = (i) => setSeen((s) => (s.includes(i) ? s : [...s, i]));

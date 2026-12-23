@@ -15,10 +15,14 @@ const angle = 360 / count;
    Toucher une rubrique l'arrête et ouvre sa carte ; les prix ne défilent donc jamais tout seuls. */
 export default function DrinkWheel() {
   const [step, setStep] = useState(0);
-  const [turning, setTurning] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [turning, setTurning] = useState(true);
   const [open, setOpen] = useState(false);
   const active = ((step % count) + count) % count;
   const current = drinks[active];
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTurning(false);
+  }, []);
 
   useEffect(() => {
     if (!turning) return undefined;

@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTop from './components/ScrollToTop';
 import SubscriptionModal from './components/SubscriptionModal';
 import { getSubscription, startNotificationService, registerServiceWorker } from './hooks/useNotifications';
+import { usePhotosAhead } from './hooks/usePhotosAhead';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import RoomsPage from './pages/RoomsPage';
@@ -20,11 +21,13 @@ import ContactPage from './pages/ContactPage';
 
 function PageTransition({ children }) {
   const { pathname } = useLocation();
-  return <div key={pathname} className="page-in flex-1">{children}</div>;
+  const [start] = useState(pathname); // la première page s'affiche d'un coup, sans fondu
+  return <div key={pathname} className={`flex-1 ${pathname === start ? '' : 'page-in'}`}>{children}</div>;
 }
 
 export default function App() {
   const [showModal, setShowModal] = useState(false);
+  usePhotosAhead();
 
   /* Reprendre le service de notifications si déjà abonné */
   useEffect(() => {
@@ -34,7 +37,7 @@ export default function App() {
   }, []);
 
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <div className="min-h-screen flex flex-col">
         <div className="min-h-screen flex flex-col bg-white text-dark-900 transition-colors duration-300">
@@ -60,6 +63,6 @@ export default function App() {
           {showModal && <SubscriptionModal onClose={() => setShowModal(false)} />}
         </div>
       </div>
-    </BrowserRouter>
+    </>
   );
 }

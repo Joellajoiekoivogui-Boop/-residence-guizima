@@ -1,8 +1,9 @@
 import Photo from './Photo';
 import { posterSizes } from '../lib/photo';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Link2, MapPin, Share2 } from 'lucide-react';
 import { daysLeft } from '../data/events';
+import { useToday } from '../hooks/useToday';
 import { site } from '../data/site';
 import { dateParts, dateText, drawPoster, eventUrl, formatTime, posterText } from '../lib/poster';
 
@@ -32,8 +33,18 @@ export default function EventCard({ event, compact = false, priority = false }) 
   const [message, setMessage] = useState('');
   const [shown, setShown] = useState(false);
 
-  // Une affiche fournie s'affiche d'abord ; le fichier à partager ne se prépare qu'ensuite.
-  const ready = shown || !event.poster;
+  const [near, setNear] = useState(false);
+  const card = useRef(null);
+  const image = useRef(null);
+
+  // Une affiche fournie s'affiche d'abord ; le fichier à partager, plus lourd, se prépare quand la fiche approche de l'écran.
+  const ready = (shown && near) || !event.poster;
+  useEffect(() => {
+    if (image.current?.complete) setShown(true); // affiche arrivée avant le programme du site
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) setNear(true); }, { rootMargin: '100% 0px' });
+    seen.observe(card.current);
+    return () => seen.disconnect();
+  }, []);
 
   // L'image est prête avant l'appui sur « Partager » : les téléphones refusent un partage trop tardif.
   useEffect(() => {
@@ -79,13 +90,13 @@ export default function EventCard({ event, compact = false, priority = false }) 
   };
 
   return (
-    <article className="panel overflow-hidden grid md:grid-cols-2">
+    <article ref={card} className="panel overflow-hidden grid md:grid-cols-2">
       <Countdown event={event} />
       <div className="flex items-center bg-brand-50">
         {src
-          ? <Photo src={src} alt={`Affiche : ${event.name}`} sizes={posterSizes} onLoad={() => setShown(true)} onError={() => setShown(true)}
+          ? <Photo ref={image} src={src} alt={`Affiche : ${event.name}`} sizes={posterSizes} onLoad={() => setShown(true)} onError={() => setShown(true)}
               loading={priority ? undefined : 'lazy'} fetchPriority={priority ? 'high' : undefined}
-              className={`w-full h-auto ${shown ? '' : 'aspect-[3/4]'}`} />
+              className="w-full h-auto" />
           : <div className="w-full aspect-[9/16]" aria-hidden="true" />}
       </div>
       <div className="flex flex-col items-start justify-center gap-4 p-6 md:p-10">
@@ -112,22 +123,18 @@ export default function EventCard({ event, compact = false, priority = false }) 
   );
 }
 
-/* En-tête de la fiche : nombre de jours restants, tenu à jour si la page reste ouverte. */
+/* En-tête de la fiche : nombre de jours restants. */
 function Countdown({ event }) {
-  const [days, setDays] = useState(() => daysLeft(event));
-  useEffect(() => {
-    setDays(daysLeft(event));
-    const t = setInterval(() => setDays(daysLeft(event)), 60000);
-    return () => clearInterval(t);
-  }, [event]);
+  const today = useToday();
+  const days = today && daysLeft(event, today);
 
-  const label = { 0: "C'est aujourd'hui\u00a0!", 1: "C'est demain\u00a0!" }[days] ?? (days < 0 && 'En ce moment');
+  const label = { 0: "C'est aujourd'hui\u00a0!", 1: "C'est demain\u00a0!" }[days] ?? (today && days < 0 && 'En ce moment');
   return (
     <header className="md:col-span-2 flex items-center justify-center gap-3 md:gap-5 bg-gradient-to-b from-brand-800 to-brand-900 px-4 py-4 font-display uppercase text-2xl md:text-4xl text-white">
       {label || (
         <>
           Plus que
-          <span className="rounded-2xl bg-sun-400 px-4 md:px-6 text-5xl md:text-7xl leading-tight text-dark-900">{days}</span>
+          <span className="rounded-2xl bg-sun-400 px-4 md:px-6 text-5xl md:text-7xl leading-tight text-dark-900">{today ? days : '\u2007'}</span>
           jours
         </>
       )}

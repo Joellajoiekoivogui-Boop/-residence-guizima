@@ -1,39 +1,31 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
-import { defineConfig } from 'vite'
+import { build, defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { events } from './src/data/events'
 import { site } from './src/data/site'
 import { dateText } from './src/lib/poster'
-import { photoWidths, posterSizes, variant, wideSizes } from './src/lib/photo'
+import { photoWidths, variant } from './src/lib/photo'
 
-const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const jpgs = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.jpg'))
 
-/* Une page par événement : WhatsApp et Facebook y lisent le titre, la date et l'affiche
-   pour l'aperçu du lien, car ils n'exécutent pas le site. */
-const eventPages = () => {
-  let outDir
-  return {
-    name: 'event-pages',
-    apply: 'build',
-    configResolved(config) { outDir = config.build.outDir },
-    closeBundle() {
-      const html = readFileSync(`${outDir}/index.html`, 'utf8')
-      const origin = html.match(/property="og:image" content="(https:\/\/[^/"]+)/)[1]
-      for (const event of events) {
-        const title = escape(`${event.type} : ${event.name}`)
-        const text = escape(`${dateText(event)}, ${event.place ?? site.address}`)
-        let page = html
-          .replace(/<title>[^<]*/, () => `<title>${title}`)
-          .replace(/(property="og:title" content=")[^"]*/, (_, a) => a + title)
-          .replace(/((?:property="og:|name=")description" content=")[^"]*/g, (_, a) => a + text)
-        if (event.poster) page = page.replace(/(property="og:image" content=")[^"]*/, (_, a) => a + origin + event.poster)
-        mkdirSync(`${outDir}/evenements/${event.id}`, { recursive: true })
-        writeFileSync(`${outDir}/evenements/${event.id}/index.html`, page)
-      }
-    },
-  }
-}
+/* Dimensions et miniature floue de chaque photo, pour le composant Photo. */
+const photoList = () => ({
+  name: 'photo-list',
+  resolveId: (id) => (id === 'virtual:photos' ? '\0photos' : undefined),
+  async load(id) {
+    if (id !== '\0photos') return undefined
+    const list = await Promise.all(jpgs('public/images').map(async (f) => {
+      const image = sharp(`public/images/${f}`)
+      const { width, height } = await image.metadata()
+      const mini = await image.resize({ width: 14 }).webp({ quality: 40 }).toBuffer()
+      return [`/images/${f}`, [width, height, mini.toString('base64')]]
+    }))
+    return `export default ${JSON.stringify(Object.fromEntries(list))}`
+  },
+})
 
 /* Versions légères des photos, pour le composant Photo. */
 const lightPhotos = () => {
@@ -43,29 +35,73 @@ const lightPhotos = () => {
     apply: 'build',
     configResolved(config) { outDir = config.build.outDir },
     async closeBundle() {
-      const files = readdirSync(`${outDir}/images`, { recursive: true }).filter((f) => f.endsWith('.jpg'))
-      await Promise.all(files.flatMap((f) => photoWidths.map((width) =>
-        sharp(`${outDir}/images/${f}`).resize({ width, withoutEnlargement: true }).webp({ quality: 74 })
-          .toFile(variant(`${outDir}/images/${f}`, width)))))
+      await Promise.all(jpgs(`${outDir}/images`).flatMap((f) => photoWidths.flatMap((width) => {
+        const image = sharp(`${outDir}/images/${f}`).resize({ width, withoutEnlargement: true })
+        return [
+          image.clone().webp({ quality: 74 }).toFile(variant(`${outDir}/images/${f}`, width, 'webp')),
+          image.clone().avif({ quality: 52, effort: 3 }).toFile(variant(`${outDir}/images/${f}`, width, 'avif')),
+        ]
+      })))
     },
   }
 }
 
-/* La photo d'accueil, ou l'affiche sur les pages Événements, se télécharge dès l'ouverture, avant même le code du site. */
-const photoPreload = () => ({
-  name: 'photo-preload',
-  apply: 'build',
-  transformIndexHtml() {
-    const srcSet = (src) => photoWidths.map((w) => `${variant(src, w)} ${w}w`).join(', ')
-    const list = events.filter((e) => e.poster?.endsWith('.jpg'))
-      .sort((a, b) => a.date.localeCompare(b.date))
-      .map((e) => [e.id, e.endDate ?? e.date, srcSet(e.poster)])
-    const js = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
-    const script = `(function(l,p,t){function charge(s,z){var k=document.createElement('link');k.rel='preload';k.as='image';k.fetchPriority='high';k.imageSrcset=s;k.imageSizes=z;document.head.appendChild(k)}if(p==='/')return charge(${js(srcSet('/images/nabele/piscine-nuit.jpg'))},${js(wideSizes)});if(p.indexOf('/evenements'))return;l=l.filter(function(x){return x[1]>=t});var e=l.filter(function(x){return p.split('/')[2]===x[0]})[0]||l[0];if(e)charge(e[2],${js(posterSizes)})})(${js(list)},location.pathname,new Date().toISOString().slice(0,10))`
-    return [{ tag: 'script', children: script, injectTo: 'head' }]
-  },
-})
+const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+/* Pages écrites d'avance : le navigateur affiche les textes et demande toutes les photos dès l'ouverture,
+   sans attendre le programme du site. Chaque événement a la sienne : WhatsApp et Facebook y lisent
+   le titre, la date et l'affiche pour l'aperçu du lien. `app.html`, vide, sert aux autres adresses. */
+const readyPages = () => {
+  let outDir
+  return {
+    name: 'ready-pages',
+    apply: 'build',
+    configResolved(config) { outDir = config.build.outDir },
+    async closeBundle() {
+      const temp = resolve('node_modules/.pages')
+      await build({
+        configFile: false,
+        logLevel: 'warn',
+        publicDir: false,
+        plugins: [react(), photoList()],
+        build: { ssr: 'src/entry-server.jsx', outDir: temp, emptyOutDir: true },
+      })
+      const { paths, render } = await import(`${pathToFileURL(temp)}/entry-server.js?${Date.now()}`)
+
+      copyFileSync(`${outDir}/index.html`, `${outDir}/app.html`)
+      const shell = readFileSync(`${outDir}/index.html`, 'utf8')
+      const origin = shell.match(/property="og:image" content="(https:\/\/[^/"]+)/)[1]
+      const [sheet, href] = shell.match(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/)
+      const css = readFileSync(`${outDir}${href}`, 'utf8')
+
+      const write = (path, edit = (page) => page) => {
+        const content = render(path)
+        const first = content.match(/<source type="image\/avif" srcSet="([^"]+)" sizes="([^"]+)"\/><img[^>]*fetchPriority="high"/)
+        const preload = first ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${first[1]}" imagesizes="${first[2]}" fetchpriority="high">` : ''
+        const page = edit(shell)
+          .replace(/<meta name="viewport"[^>]*>/, (viewport) => viewport + preload) // après : il fixe la largeur d'écran
+          .replace(sheet, () => `<style>${css}</style>`)
+          .replace('<div id="root"></div>', () => `<div id="root" data-page="${path}">${content}</div>`)
+        mkdirSync(`${outDir}${path}`, { recursive: true })
+        writeFileSync(`${outDir}${path}/index.html`, page)
+      }
+
+      paths.forEach((path) => write(path))
+      for (const event of events) {
+        const title = escape(`${event.type} : ${event.name}`)
+        const text = escape(`${dateText(event)}, ${event.place ?? site.address}`)
+        write(`/evenements/${event.id}`, (page) => {
+          const named = page
+            .replace(/<title>[^<]*/, () => `<title>${title}`)
+            .replace(/(property="og:title" content=")[^"]*/, (_, a) => a + title)
+            .replace(/((?:property="og:|name=")description" content=")[^"]*/g, (_, a) => a + text)
+          return event.poster ? named.replace(/(property="og:image" content=")[^"]*/, (_, a) => a + origin + event.poster) : named
+        })
+      }
+    },
+  }
+}
 
 export default defineConfig({
-  plugins: [react(), photoPreload(), eventPages(), lightPhotos()],
+  plugins: [react(), photoList(), readyPages(), lightPhotos()],
 })

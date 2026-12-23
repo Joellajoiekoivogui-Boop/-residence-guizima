@@ -36,7 +36,7 @@ export default function LoungePage() {
         <div className="container-custom space-y-14 md:space-y-24">
           {spaces.map((s, i) => (
             <div key={s.title} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center">
-              <div className={`curtain frame aspect-[4/3] lg:aspect-[3/2] lg:col-span-8 ${i % 2 ? 'lg:order-2 from-end' : ''}`}>
+              <div className={`frame overflow-hidden aspect-[4/3] lg:aspect-[3/2] lg:col-span-8 ${i % 2 ? 'lg:order-2' : ''}`}>
                 <Photo src={`${dir}/${s.img}.jpg`} alt={s.title} loading="lazy" className="parallax w-full h-full object-cover" />
               </div>
               <div className="animate-on-scroll lg:col-span-4">
@@ -62,7 +62,7 @@ export default function LoungePage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 mt-8 md:mt-12">
             {salons.map(([file, label, span]) => (
               <figure key={file} className={`card ${span}`}>
-                <div className="curtain img-zoom overflow-hidden h-64 md:h-80">
+                <div className="img-zoom overflow-hidden h-64 md:h-80">
                   <Photo src={`${dir}/${file}.jpg`} alt={label} className={`w-full h-full object-cover ${file === 'salon-labe' ? 'object-top' : ''}`} loading="lazy" />
                 </div>
                 <figcaption className="card-label">{label}</figcaption>

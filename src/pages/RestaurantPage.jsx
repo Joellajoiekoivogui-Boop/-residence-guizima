@@ -78,7 +78,7 @@ export default function RestaurantPage() {
 
           {/* Menu items */}
           <div key={activeCategory} className={drink ? 'grid md:grid-cols-[200px_1fr] gap-6 md:gap-10 items-start' : ''}>
-          {drink && <Photo sizes={smallSizes} src={drink.src} alt={drink.alt} className="hero-rise mx-auto h-52 md:h-[380px] w-auto object-contain md:sticky md:top-28" />}
+          {drink && <Photo sizes={smallSizes} src={drink.src} alt={drink.alt} className="mx-auto h-52 md:h-[380px] w-auto object-contain md:sticky md:top-28" />}
           <div className="list-in board">
             {filtered.map((item) => (
               <div

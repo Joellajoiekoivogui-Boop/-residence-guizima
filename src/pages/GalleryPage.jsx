@@ -46,7 +46,7 @@ export default function GalleryPage() {
             ))}
           </div>
 
-          <div key={filter} className="gallery-in columns-2 lg:columns-3 gap-3 md:gap-4">
+          <div key={filter} className="columns-2 lg:columns-3 gap-3 md:gap-4">
             {images.map((img, i) => (
               <button key={img.id} onClick={() => setIndex(i)} aria-label={`Agrandir : ${img.alt}`}
                 className="block w-full mb-3 md:mb-4 frame img-zoom break-inside-avoid">

@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { stays, gnf } from '../data/rooms';
-
-const today = () => new Date().toISOString().split('T')[0];
+import { useToday } from '../hooks/useToday';
 
 /* Réservation rapide de l'accueil : la formule et la date sont reprises dans le formulaire. */
 export default function QuickBooking() {
   const navigate = useNavigate();
   const [stayId, setStayId] = useState('nuitee');
-  const [date, setDate] = useState(today);
+  const today = useToday();
+  const [chosen, setChosen] = useState(null);
+  const date = chosen ?? today;
   const stay = stays.find((s) => s.id === stayId);
 
   const submit = (e) => {
@@ -26,7 +27,7 @@ export default function QuickBooking() {
       </label>
       <label className="block">
         <span className="block mb-1.5 font-semibold text-dark-900">Date</span>
-        <input type="date" required min={today()} value={date} onChange={(e) => setDate(e.target.value)} className="input-luxury" />
+        <input type="date" required min={today} value={date} onChange={(e) => setChosen(e.target.value)} className="input-luxury" />
       </label>
       <p className="flex items-baseline justify-between md:block md:min-w-[11rem]">
         <span className="text-dark-600">{stay.perNight ? 'Prix par nuit' : 'Prix'}</span>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 
 /* La journée du complexe, de 10h à 4h du matin (28 = 4h le lendemain). */
@@ -12,7 +12,11 @@ const slots = [
 ];
 const pct = (h) => ((h - START) / (END - START)) * 100;
 
-/* La Guinée est à l'heure UTC toute l'année. */
+/* La Guinée est à l'heure UTC toute l'année. L'heure est arrondie à la minute. */
+const everyMinute = (update) => {
+  const t = setInterval(update, 60000);
+  return () => clearInterval(t);
+};
 const conakryHour = () => {
   const d = new Date();
   const h = d.getUTCHours() + d.getUTCMinutes() / 60;
@@ -20,12 +24,8 @@ const conakryHour = () => {
 };
 
 export default function DayTimeline() {
-  const [now, setNow] = useState(conakryHour);
-  useEffect(() => {
-    const t = setInterval(() => setNow(conakryHour()), 60000);
-    return () => clearInterval(t);
-  }, []);
-  const inRange = now <= END;
+  const now = useSyncExternalStore(everyMinute, conakryHour, () => null); // inconnue dans la page écrite d'avance
+  const inRange = now !== null && now <= END;
   const clock = `${Math.floor(now) % 24}h${String(Math.floor((now % 1) * 60)).padStart(2, '0')}`;
 
   return (

@@ -4,11 +4,11 @@ import { CalendarPlus, MessageCircle, X } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import EventCard from '../components/EventCard';
 import { eventTypes, upcomingEvents } from '../data/events';
+import { today, useToday } from '../hooks/useToday';
 import { dateParts, formatTime } from '../lib/poster';
 import { site, whatsappLink } from '../data/site';
 
 const empty = { type: 'Mariage', name: '', date: '', time: '', guests: '', description: '', contact: '', phone: '' };
-const today = () => new Date().toISOString().split('T')[0];
 
 export default function EventsPage() {
   const [form, setForm] = useState(empty);
@@ -17,7 +17,7 @@ export default function EventsPage() {
   const formRef = useRef(null);
   const { id } = useParams();
   // Arrivée par le lien partagé d'un événement : il passe en premier.
-  const events = upcomingEvents().sort((a, b) => (b.id === id) - (a.id === id));
+  const events = upcomingEvents(useToday()).sort((a, b) => (b.id === id) - (a.id === id));
   useEffect(() => {
     document.title = `Événements à venir — ${site.name}`;
   }, []);

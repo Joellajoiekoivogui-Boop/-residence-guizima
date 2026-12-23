@@ -1,5 +1,6 @@
 export const photoWidths = [480, 800, 1200];
-export const variant = (src, width) => src.replace(/\.jpg$/, `-${width}.webp`);
+export const variant = (src, width, format) => src.replace(/\.jpg$/, `-${width}.${format}`);
+export const srcSet = (src, format) => photoWidths.map((w) => `${variant(src, w, format)} ${w}w`).join(', ');
 
 /* Sur téléphone, 60 % de la largeur suffit : ces écrans sont très denses. */
 export const photoSizes = '(max-width: 767px) 60vw, 50vw';

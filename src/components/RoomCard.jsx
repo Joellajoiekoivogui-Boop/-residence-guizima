@@ -5,7 +5,7 @@ import { nightFrom } from '../data/rooms';
 export default function RoomCard({ room }) {
   return (
     <Link to={`/chambres/${room.slug}`} className="card animate-on-scroll group">
-      <span className="curtain img-zoom block aspect-[4/3] overflow-hidden">
+      <span className="img-zoom block aspect-[4/3] overflow-hidden">
         <Photo src={room.image} alt={room.name} className="w-full h-full object-cover" loading="lazy" />
       </span>
       <h3 className="card-label">{room.name}</h3>
