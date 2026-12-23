@@ -53,25 +53,10 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* Prochain événement : l'affiche est la première chose que l'on voit */}
-      {nextEvent && (
-        <section className="bg-white pt-24 px-4 md:px-8">
-          <div className="container-custom">
-            <h2 className="sr-only">Prochain événement</h2>
-            <EventCard event={nextEvent} compact priority />
-            {later.length > 0 && (
-              <p className="mt-4 text-center">
-                <Link to="/evenements" className="link-arrow">Voir tous les événements</Link>
-              </p>
-            )}
-          </div>
-        </section>
-      )}
-
       {/* Accueil */}
-      <section id="hero" className={`bg-white px-4 md:px-8 ${nextEvent ? 'pt-10 md:pt-14' : 'pt-24'}`}>
+      <section id="hero" className="bg-white px-4 md:px-8 pt-24">
         <div className="container-custom">
-          <HeroSlides priority={!nextEvent} />
+          <HeroSlides priority />
           <div className="plate w-[94%] max-w-4xl -mt-14 md:-mt-24 px-4 pt-5 pb-7 md:pb-9">
             <h1 className="font-display uppercase">
               <span className="block mb-1 md:mb-4 text-xl md:text-3xl">Complexe</span>
@@ -111,19 +96,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Événements */}
-      <section className="section-padding bg-white !pt-0">
-        <div className="container-custom">
-          <div className="plate px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
-            <div>
-              <h2 className="font-display uppercase text-3xl md:text-4xl">Votre événement <span className="text-glow">chez nous</span></h2>
-              <p className="mt-3 max-w-xl text-lg">Mariage, anniversaire, cérémonie ou concert&nbsp;: réservez sur WhatsApp, nous préparons et publions votre affiche.</p>
-            </div>
-            <Link to="/evenements" className="btn-brand shrink-0">Voir et réserver</Link>
-          </div>
-        </div>
-      </section>
-
       {/* Piscine */}
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
@@ -139,6 +111,34 @@ export default function HomePage() {
             ))}
           </div>
           <p className="mt-6 md:mt-8 text-center"><Link to="/piscine" className="btn-outline-brand">Tarifs et règlement</Link></p>
+        </div>
+      </section>
+
+      {/* Prochain événement */}
+      {nextEvent && (
+        <section className="section-padding bg-white !pt-0">
+          <div className="container-custom">
+            <h2 className="section-title text-center animate-on-scroll">Prochain <span>événement</span></h2>
+            <div className="mt-8 md:mt-10"><EventCard event={nextEvent} compact /></div>
+            {later.length > 0 && (
+              <p className="mt-4 text-center">
+                <Link to="/evenements" className="link-arrow">Voir tous les événements</Link>
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Demander un événement */}
+      <section className="section-padding bg-white !pt-0">
+        <div className="container-custom">
+          <div className="plate px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
+            <div>
+              <h2 className="font-display uppercase text-3xl md:text-4xl">Votre événement <span className="text-glow">chez nous</span></h2>
+              <p className="mt-3 max-w-xl text-lg">Mariage, anniversaire, cérémonie ou concert&nbsp;: réservez sur WhatsApp, nous préparons et publions votre affiche.</p>
+            </div>
+            <Link to="/evenements" className="btn-brand shrink-0">Voir et réserver</Link>
+          </div>
         </div>
       </section>
 

@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 import { events } from './src/data/events'
 import { site } from './src/data/site'
 import { dateText } from './src/lib/poster'
-import { photoWidths, posterSizes, variant } from './src/lib/photo'
+import { photoWidths, posterSizes, variant, wideSizes } from './src/lib/photo'
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -51,20 +51,21 @@ const lightPhotos = () => {
   }
 }
 
-/* L'affiche du prochain événement se télécharge dès l'ouverture de la page, avant même le code du site. */
-const posterPreload = () => ({
-  name: 'poster-preload',
+/* La photo d'accueil, ou l'affiche sur les pages Événements, se télécharge dès l'ouverture, avant même le code du site. */
+const photoPreload = () => ({
+  name: 'photo-preload',
   apply: 'build',
   transformIndexHtml() {
+    const srcSet = (src) => photoWidths.map((w) => `${variant(src, w)} ${w}w`).join(', ')
     const list = events.filter((e) => e.poster?.endsWith('.jpg'))
       .sort((a, b) => a.date.localeCompare(b.date))
-      .map((e) => [e.id, e.endDate ?? e.date, photoWidths.map((w) => `${variant(e.poster, w)} ${w}w`).join(', ')])
-    if (!list.length) return []
-    const script = `(function(l,p,t,e,k){if(p!=='/'&&p.indexOf('/evenements'))return;l=l.filter(function(x){return x[1]>=t});e=l.filter(function(x){return p.split('/')[2]===x[0]})[0]||l[0];if(!e)return;k=document.createElement('link');k.rel='preload';k.as='image';k.fetchPriority='high';k.imageSrcset=e[2];k.imageSizes=${JSON.stringify(posterSizes)};document.head.appendChild(k)})(${JSON.stringify(list).replace(/</g, '\\u003c')},location.pathname,new Date().toISOString().slice(0,10))`
+      .map((e) => [e.id, e.endDate ?? e.date, srcSet(e.poster)])
+    const js = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
+    const script = `(function(l,p,t){function charge(s,z){var k=document.createElement('link');k.rel='preload';k.as='image';k.fetchPriority='high';k.imageSrcset=s;k.imageSizes=z;document.head.appendChild(k)}if(p==='/')return charge(${js(srcSet('/images/nabele/piscine-nuit.jpg'))},${js(wideSizes)});if(p.indexOf('/evenements'))return;l=l.filter(function(x){return x[1]>=t});var e=l.filter(function(x){return p.split('/')[2]===x[0]})[0]||l[0];if(e)charge(e[2],${js(posterSizes)})})(${js(list)},location.pathname,new Date().toISOString().slice(0,10))`
     return [{ tag: 'script', children: script, injectTo: 'head' }]
   },
 })
 
 export default defineConfig({
-  plugins: [react(), posterPreload(), eventPages(), lightPhotos()],
+  plugins: [react(), photoPreload(), eventPages(), lightPhotos()],
 })

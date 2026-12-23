@@ -6,7 +6,7 @@ import webpush from 'web-push';
 import { getStore } from '@netlify/blobs';
 
 const VAPID_EMAIL  = 'mailto:joellajoiekoivogui@gmail.com';
-const SITE_URL     = process.env.URL || 'https://residence-guizima.vercel.app';
+const SITE_URL     = process.env.URL || 'https://complexenabeleplus.vercel.app';
 
 const MESSAGES = [
   { title: 'Complexe Nabélé Plus', body: 'Hôtel, restaurant, piscine et lounge réunis en un seul lieu.' },
