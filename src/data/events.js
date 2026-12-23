@@ -27,7 +27,7 @@ export const events = [
     date: '2026-12-31',
     time: '16:00',
     description: "Une nouvelle ère, un espace d'excellence pour tous\u00a0!\n\nVenez découvrir le Complexe Nabélé Plus\u00a0: hôtellerie, restaurant et prestations de services divers. Présenté par DJ Souza et DJ Baya. Réservé aux 18\u00a0ans et plus.",
-    poster: '/images/evenements/inauguration-nabele-plus.jpg',
+    poster: '/images/evenements/inauguration-31-decembre.jpg',
   },
   {
     id: 'formation-skills-ia',
