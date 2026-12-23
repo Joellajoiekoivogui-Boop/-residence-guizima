@@ -2,6 +2,29 @@
 <html lang="fr" style="color-scheme: light">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Ouvert pendant une mise en ligne, le site peut recevoir un fichier incomplet : on le redemande, puis on recharge.
+      (function () {
+        var fait = false;
+        function reprendre(url) {
+          if (fait || !url || url.indexOf('/assets/') < 0) return;
+          fait = true;
+          var n = 0;
+          try { n = +sessionStorage.getItem('reprise') || 0; sessionStorage.setItem('reprise', n + 1); } catch (_) { return; }
+          if (n > 5) return;
+          setTimeout(function () {
+            fetch(url, { cache: 'reload' }).catch(function () {}).then(function () { location.reload(); });
+          }, n * 1500);
+        }
+        addEventListener('error', function (e) { reprendre(e.target && (e.target.src || e.target.href)); }, true);
+        // Une feuille de styles remplacée par une page ne déclenche pas d'erreur : on vérifie qu'elle contient des règles.
+        addEventListener('load', function () {
+          document.querySelectorAll('link[rel=stylesheet]').forEach(function (l) {
+            if (!l.sheet || !l.sheet.cssRules.length) reprendre(l.href);
+          });
+        });
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Complexe Nabélé Plus : hôtel, restaurant, piscine et boîte américaine en Guinée. Restaurant ouvert tous les jours de 12h à 4h." />
@@ -15,7 +38,7 @@
     <meta name="theme-color" content="#ffffff">
     <meta property="og:image" content="https://residence-guizima.vercel.app/images/nabele/piscine-nuit.jpg">
     <title>Complexe Nabélé Plus — Hôtel, restaurant, piscine</title>
-  </head>
+    </head>
   <body>
     <div id="root"></div>
     <!-- Formulaire caché pour Netlify Forms (détection statique) -->
