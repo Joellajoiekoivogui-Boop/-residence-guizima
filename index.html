@@ -16,7 +16,18 @@
             fetch(url, { cache: 'reload' }).catch(function () {}).then(function () { location.reload(); });
           }, n * 1500);
         }
-        addEventListener('error', function (e) { reprendre(e.target && (e.target.src || e.target.href)); }, true);
+        // Réseau instable : une photo qui n'arrive pas est redemandée, trois fois au plus.
+        function redemander(photo) {
+          var n = +photo.dataset.essai || 0;
+          if (n > 2) return;
+          photo.dataset.essai = n + 1;
+          setTimeout(function () { photo.src = photo.src; }, 800 * (n + 1));
+        }
+        addEventListener('error', function (e) {
+          var x = e.target;
+          if (x && x.tagName === 'IMG') redemander(x);
+          else reprendre(x && (x.src || x.href));
+        }, true);
         // Une feuille de styles remplacée par une page ne déclenche pas d'erreur : on vérifie qu'elle contient des règles.
         addEventListener('load', function () {
           document.querySelectorAll('link[rel=stylesheet]').forEach(function (l) {
