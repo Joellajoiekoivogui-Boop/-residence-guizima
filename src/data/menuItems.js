@@ -70,7 +70,7 @@ export const menuItems = [
   { id: 43, category: "jus", name: "Play", price: 10000 },
   /* Vins & Liqueurs */
   { id: 44, category: "liqueurs", name: "Chenet simple", price: 150000 },
-  { id: 45, category: "liqueurs", name: "Chenet mouchant", price: 200000 },
+  { id: 45, category: "liqueurs", name: "Chenet mousseux", price: 200000 },
   { id: 46, category: "liqueurs", name: "Chenet French XO", price: 170000 },
   { id: 47, category: "liqueurs", name: "Chenet grand", price: 400000 },
   { id: 48, category: "liqueurs", name: "Champomy", price: 100000 },
