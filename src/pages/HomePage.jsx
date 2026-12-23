@@ -46,7 +46,8 @@ const dishes = ['Poisson braisé', 'Poulet entier', 'Shawarma viande', 'Foufou b
 
 export default function HomePage() {
   useScrollAnimation();
-  const [nextEvent, ...later] = upcomingEvents();
+  const events = upcomingEvents();
+  const nextEvents = events.slice(0, 2);
   useEffect(() => {
     document.title = `${site.name} — Hôtel, restaurant, piscine et boîte américaine`;
   }, []);
@@ -114,13 +115,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Prochain événement */}
-      {nextEvent && (
+      {/* Les deux prochains événements */}
+      {nextEvents.length > 0 && (
         <section className="section-padding bg-white !pt-0">
           <div className="container-custom">
-            <h2 className="section-title text-center animate-on-scroll">Prochain <span>événement</span></h2>
-            <div className="mt-8 md:mt-10"><EventCard event={nextEvent} compact /></div>
-            {later.length > 0 && (
+            <h2 className="section-title text-center animate-on-scroll">{nextEvents.length > 1 ? 'Prochains' : 'Prochain'} <span>{nextEvents.length > 1 ? 'événements' : 'événement'}</span></h2>
+            <div className="mt-8 md:mt-10 space-y-8 md:space-y-12">
+              {nextEvents.map((e) => <EventCard key={e.id} event={e} compact />)}
+            </div>
+            {events.length > nextEvents.length && (
               <p className="mt-4 text-center">
                 <Link to="/evenements" className="link-arrow">Voir tous les événements</Link>
               </p>

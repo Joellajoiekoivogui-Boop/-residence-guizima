@@ -1,3 +1,5 @@
+import { site } from './site';
+
 /* ÉVÉNEMENTS PUBLIÉS SUR LE SITE — à remplir par le développeur.
 
    Pour publier un événement, ajouter un bloc dans la liste ci-dessous :
@@ -20,6 +22,15 @@
    Sur une affiche dessinée par le site, garder la description à 140 caractères au plus.
    Un événement passé disparaît tout seul le lendemain de son dernier jour. */
 export const events = [
+  {
+    id: 'fete-fin-annee-2026',
+    type: 'Événement',
+    name: "Fête de fin d'année",
+    date: '2026-12-28',
+    endDate: '2026-12-31',
+    description: `Célébrons ensemble la fin d'année dans un cadre exceptionnel\u00a0!\n\nPiscine, bar et lounge, espace VIP, hébergement et restaurant vous attendent à Nabélé Plus. Réservez dès maintenant au ${site.phone} ou sur WhatsApp au ${site.whatsappDisplay}.`,
+    poster: '/images/evenements/fete-fin-annee-2026.jpg',
+  },
   {
     id: 'inauguration-nabele-plus',
     type: 'Inauguration',
