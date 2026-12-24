@@ -9,13 +9,12 @@ export default function PoolPage() {
 
   const tarifs = [
     { label: "Piscine en journée",        hours: "10h – 18h",  price: "50 000 GNF",  icon: Sun },
-    { label: "Bain de nuit",           hours: "19h – 1h",  price: "75 000 GNF",  icon: Moon },
+    { label: "Bain de nuit",           hours: "19h – 1h",  price: "70 000 GNF",  icon: Moon },
     { label: "Anniversaire", hours: "Sur réservation", price: "500 000 GNF", icon: Cake },
     { label: "Cérémonie ou événement",  hours: "6h – 19h",   price: "700 000 GNF", icon: PartyPopper },
   ];
 
   const regles = [
-    "Être logé(e) au Complexe Nabélé Plus",
     "Paiement avant l'accès à la piscine",
     "Maillot de bain obligatoire dans l'eau",
     "Sacs fouillés à l'entrée",
