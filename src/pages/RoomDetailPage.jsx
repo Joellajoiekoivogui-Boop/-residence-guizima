@@ -3,7 +3,7 @@ import { smallSizes } from '../lib/photo';
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Users, Check, DoorOpen, ArrowRight } from 'lucide-react';
-import { rooms, nightFrom } from '../data/rooms';
+import { rooms, nightPrice } from '../data/rooms';
 import { useScrollAnimation } from '../hooks/useScroll';
 
 export default function RoomDetailPage() {
@@ -62,7 +62,7 @@ export default function RoomDetailPage() {
               <h1 className="section-title mb-4">{room.name.split(' ')[0]} <span>{room.name.split(' ').slice(1).join(' ')}</span></h1>
 
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="price-pill">{nightFrom}</span>
+                <span className="price-pill">{nightPrice(room)}</span>
               </div>
 
               <p className="text-dark-600 leading-relaxed mb-8">{room.description}</p>

@@ -32,6 +32,40 @@ export const rooms = [
     description: "Décor moderne et coloré, lit double, climatisation, télévision et salle d'eau attenante.",
     amenities: ['Lit double', 'Climatisation', 'Télévision', "Salle d'eau attenante"],
   },
+  // stayId : formule propre à la chambre (ici, la nuitée avec piscine).
+  {
+    id: 4,
+    name: 'Chambre Rouge',
+    slug: 'chambre-rouge',
+    capacity: 2,
+    stayId: 'nuitee-piscine',
+    image: `${dir}/chambre-rouge.jpg`,
+    images: [`${dir}/chambre-rouge.jpg`, `${dir}/chambre-rouge-lit.jpg`, `${dir}/chambre-rouge-tv.jpg`],
+    description: "Grand lit en bois, rideaux rouges et fleuris, climatisation et télévision. La nuitée comprend l'accès à la piscine.",
+    amenities: ['Lit double', 'Climatisation', 'Télévision', 'Accès à la piscine'],
+  },
+  {
+    id: 5,
+    name: 'Chambre Bleue',
+    slug: 'chambre-bleue',
+    capacity: 2,
+    stayId: 'nuitee-piscine',
+    image: `${dir}/chambre-bleue.jpg`,
+    images: [`${dir}/chambre-bleue.jpg`],
+    description: "Grand lit en bois, rideaux bleus et fleuris, climatisation. La nuitée comprend l'accès à la piscine.",
+    amenities: ['Lit double', 'Climatisation', 'Accès à la piscine'],
+  },
+  {
+    id: 6,
+    name: 'Chambre Prune',
+    slug: 'chambre-prune',
+    capacity: 2,
+    stayId: 'nuitee-piscine',
+    image: `${dir}/chambre-prune.jpg`,
+    images: [`${dir}/chambre-prune.jpg`],
+    description: "Grand lit en bois avec chevets, plafond lumineux, climatisation. La nuitée comprend l'accès à la piscine.",
+    amenities: ['Lit double', 'Climatisation', 'Accès à la piscine'],
+  },
 ];
 
 // Tarifs de l'affiche « Chambres de passage » (GNF).
@@ -45,4 +79,10 @@ export const stays = [
 
 // Espace insécable normale : l'espace fine de fr-FR est illisible en gras penché.
 export const gnf = (n) => `${n.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}\u00a0GNF`;
-export const nightFrom = `Nuitée dès ${gnf(Math.min(...stays.filter((s) => s.perNight).map((s) => s.price)))}`;
+const nightFrom = `Nuitée dès ${gnf(Math.min(...stays.filter((s) => s.perNight).map((s) => s.price)))}`;
+
+// Prix de la nuit : celui de la chambre si elle a sa formule, sinon « dès » le plus bas.
+export const nightPrice = (room) => {
+  const own = stays.find((s) => s.id === room.stayId);
+  return own ? `Nuitée ${gnf(own.price)}` : nightFrom;
+};

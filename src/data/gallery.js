@@ -25,6 +25,10 @@ export const galleryImages = [
   { id: 23, src: `${dir}/chambre-turquoise.jpg`, alt: 'Chambre Turquoise', category: 'chambres' },
   { id: 24, src: `${dir}/chambre-orange.jpg`, alt: 'Chambre Orange', category: 'chambres' },
   { id: 25, src: `${dir}/chambre-rose.jpg`, alt: 'Chambre Rose', category: 'chambres' },
+  { id: 26, src: `${dir}/chambre-rouge.jpg`, alt: 'Chambre Rouge', category: 'chambres' },
+  { id: 27, src: `${dir}/chambre-rouge-lit.jpg`, alt: 'Chambre Rouge, côté fenêtre', category: 'chambres' },
+  { id: 28, src: `${dir}/chambre-bleue.jpg`, alt: 'Chambre Bleue', category: 'chambres' },
+  { id: 29, src: `${dir}/chambre-prune.jpg`, alt: 'Chambre Prune', category: 'chambres' },
 ];
 
 export const galleryCategories = [
