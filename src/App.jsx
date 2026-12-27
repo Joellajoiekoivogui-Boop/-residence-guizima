@@ -22,8 +22,15 @@ import ReceiptPage from './pages/ReceiptPage';
 
 function PageTransition({ children }) {
   const { pathname } = useLocation();
-  const [start] = useState(pathname); // la première page s'affiche d'un coup, sans fondu
-  return <div key={pathname} className={`flex-1 ${pathname === start ? '' : 'page-in'}`}>{children}</div>;
+  const [page, setPage] = useState({ pathname, turn: 0 });
+  if (page.pathname !== pathname) setPage({ pathname, turn: page.turn + 1 });
+  if (!page.turn) return <div className="flex-1">{children}</div>; // la première page s'affiche d'un coup
+  return (
+    <>
+      <div key={page.turn} className="flex-1 page-in">{children}</div>
+      <span key={`volet-${page.turn}`} className="volet" aria-hidden="true" />
+    </>
+  );
 }
 
 export default function App() {

@@ -70,7 +70,7 @@ export default function PoolPage() {
 
           <div className="grid lg:grid-cols-12 gap-14 lg:gap-20">
             <div className="lg:col-span-7">
-              <h2 className="section-title">Tarifs</h2>
+              <h2 className="section-title animate-on-scroll">Tarifs</h2>
               <ul className="board stagger mt-6">
                 {tarifs.map((t) => (
                   <li key={t.label} className="animate-on-scroll flex items-center gap-3 sm:gap-4 py-4 md:py-5">
@@ -85,7 +85,7 @@ export default function PoolPage() {
               </ul>
             </div>
             <div className="lg:col-span-5">
-              <h2 className="section-title">Règlement</h2>
+              <h2 className="section-title animate-on-scroll">Règlement</h2>
               <ul className="stagger mt-6 space-y-4 text-dark-700">
                 {regles.map((r) => (
                   <li key={r} className="animate-on-scroll flex items-start gap-3">

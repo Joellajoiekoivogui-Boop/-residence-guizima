@@ -99,8 +99,8 @@ export default function Navbar({ onSubscribe }) {
                 aria-expanded={isMenuOpen}
               >
                 {isMenuOpen
-                  ? <X className="w-6 h-6" strokeWidth={2} />
-                  : <Menu className="w-6 h-6" strokeWidth={2} />}
+                  ? <X key="x" className="tick-in w-6 h-6" strokeWidth={2} />
+                  : <Menu key="menu" className="tick-in w-6 h-6" strokeWidth={2} />}
               </button>
             </div>
           </div>

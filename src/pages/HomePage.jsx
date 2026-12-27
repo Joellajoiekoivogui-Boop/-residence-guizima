@@ -73,7 +73,7 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mt-2 mb-6 text-lg md:text-xl">Hôtel, restaurant, piscine et boîte américaine</p>
-            <a href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2">
+            <a href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand btn-live gap-2">
               <MessageCircle className="w-5 h-5" strokeWidth={2.5} /> Écrire sur WhatsApp
             </a>
           </div>
@@ -150,7 +150,7 @@ export default function HomePage() {
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
           <h2 className="section-title text-center animate-on-scroll">Nos <span>chambres</span></h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8 md:mt-10">
+          <div className="rows-3 grid grid-cols-1 md:grid-cols-3 gap-5 mt-8 md:mt-10">
             {rooms.map((room) => <RoomCard key={room.id} room={room} />)}
           </div>
           <div className="mt-8 md:mt-10"><StayPrices /></div>

@@ -12,7 +12,8 @@ export function useScrollAnimation() {
         });
       },
       // Marge haute immense : ce qu'un défilement rapide a sauté s'affiche aussi.
-      { rootMargin: '100000px 0px 0px 0px' }
+      // Marge basse : le mouvement part quand l'élément est vraiment à l'écran.
+      { rootMargin: '100000px 0px -7% 0px' }
     );
 
     // Seul ce qui est sous l'écran attend son tour.

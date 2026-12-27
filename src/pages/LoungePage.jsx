@@ -40,7 +40,7 @@ export default function LoungePage() {
                 <Photo src={`${dir}/${s.img}.jpg`} alt={s.title} loading="lazy" className="parallax w-full h-full object-cover" />
               </div>
               <div className="animate-on-scroll lg:col-span-4">
-                <h2 className="section-title">{s.title.split(' ')[0]} <span>{s.title.split(' ').slice(1).join(' ')}</span></h2>
+                <h2 className="section-title animate-on-scroll">{s.title.split(' ')[0]} <span>{s.title.split(' ').slice(1).join(' ')}</span></h2>
                 <p className="mt-4 text-lg text-dark-600">{s.desc}</p>
               </div>
             </div>
@@ -50,7 +50,7 @@ export default function LoungePage() {
 
       <section id="boissons" className="section-padding bg-white !pt-0">
         <div className="container-custom max-w-5xl">
-          <h2 className="section-title text-center">Nos <span>boissons</span></h2>
+          <h2 className="section-title text-center animate-on-scroll">Nos <span>boissons</span></h2>
           <p className="mt-3 text-center text-lg text-dark-600">Touchez une boisson pour voir les prix.</p>
           <DrinkWheel />
         </div>
@@ -58,10 +58,10 @@ export default function LoungePage() {
 
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
-          <h2 className="section-title text-center">Les salons <span>privés</span></h2>
+          <h2 className="section-title text-center animate-on-scroll">Les salons <span>privés</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 mt-8 md:mt-12">
             {salons.map(([file, label, span]) => (
-              <figure key={file} className={`card ${span}`}>
+              <figure key={file} className={`animate-on-scroll card ${span}`}>
                 <div className="img-zoom overflow-hidden h-64 md:h-80">
                   <Photo src={`${dir}/${file}.jpg`} alt={label} className={`w-full h-full object-cover ${file === 'salon-labe' ? 'object-top' : ''}`} loading="lazy" />
                 </div>

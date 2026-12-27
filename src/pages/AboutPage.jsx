@@ -69,9 +69,9 @@ export default function AboutPage() {
       <section className="section-padding bg-white">
         <div className="container-custom mx-auto">
           <div className="mb-8 md:mb-12 text-center animate-on-scroll">
-            <h2 className="section-title">Ce qui <span>nous définit</span></h2>
+            <h2 className="section-title animate-on-scroll">Ce qui <span>nous définit</span></h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="rows-3 grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               { title: "Qualité", desc: "Fraîcheur, saveur et qualité, de la cuisine au service." },
               { title: "Hospitalité", desc: "Une équipe qui vous accueille et vous répond." },

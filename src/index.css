@@ -30,6 +30,7 @@
 
 :root {
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.34, 1.45, 0.5, 1); /* dépasse un peu, puis se pose */
   --brand: #1594e6;
   --brand-light: #35b4fb;
   --brand-dark: #0a76c4;
@@ -159,13 +160,56 @@ h1, h2, h3, h4, .font-display {
    ============================ */
 /* Tout est visible d'office. Ce qui se trouve plus bas attend légèrement décalé (`attend`,
    posé par useScroll.js) et reprend sa place en entrant à l'écran : jamais de photo masquée. */
-.animate-on-scroll { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-.attend { transform: translateY(20px); }
+.animate-on-scroll { transition: transform 0.7s var(--ease) var(--d, 0s), translate 0.3s var(--ease), box-shadow 0.3s; }
+.attend { transform: translateY(32px); }
+
+/* Titres : les deux couleurs arrivent chacune de leur côté et s'assemblent */
+.section-title.animate-on-scroll { transition: transform 0.7s var(--ease), opacity 0.4s; }
+.section-title.animate-on-scroll span { display: inline-block; transition: transform 0.8s var(--ease) 0.08s; }
+.attend.section-title { opacity: 0; transform: translateX(-28px); }
+.attend.section-title span { transform: translateX(56px); }
+
+/* Cartes : posées comme des photos sur une table, avec un léger rebond */
+.card.animate-on-scroll { transition-timing-function: var(--spring), var(--ease), ease; transition-duration: 0.75s, 0.3s, 0.3s; }
+.attend.card { transform: translateY(44px) rotate(-2deg) scale(0.95); }
+.attend.card:nth-child(even) { transform: translateY(44px) rotate(2deg) scale(0.95); }
+
+/* Prix : sautent juste après leur carte ou leur ligne */
+.price-pill { transition: transform 0.5s var(--spring) calc(var(--d, 0s) + 0.18s), background-color 0.2s; }
+.attend .price-pill { transform: scale(0.6); }
+.board > .attend { transform: translateX(-24px); }
+
+/* Reflet : traverse le bandeau d'une carte quand elle se pose, et un bouton au survol */
+.card-label, .btn-brand { position: relative; overflow: hidden; }
+.card-label::after, .btn-brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(31, 227, 255, 0.5) 50%, transparent 62%);
+  transform: translateX(100%);
+  transition: transform 0.9s ease-in-out calc(var(--d, 0s) + 0.25s);
+}
+.attend .card-label::after { transform: translateX(-100%); }
+.btn-brand::after {
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%);
+  transform: translateX(-100%);
+  transition: none;
+}
+.btn-live::after { animation: sheen 6s ease-in-out 2.5s infinite; }
+@keyframes sheen { 0% { transform: translateX(-100%); } 18%, 100% { transform: translateX(100%); } }
+
+@media (hover: hover) {
+  .btn-brand:hover::after { animation: none; transform: translateX(100%); transition: transform 0.6s ease-in-out; }
+  a.card:hover { translate: 0 -6px; box-shadow: 0 18px 30px -14px rgba(11, 47, 176, 0.55); }
+}
+a.card { scale: 1; }
+a.card:active { scale: 0.98; }
 .attend.from-left { transform: translateX(-30px); }
 .attend.from-right { transform: translateX(30px); }
 
 @media (max-width: 480px) {
-  .attend.from-left, .attend.from-right { transform: translateY(20px); }
+  .attend.from-left, .attend.from-right { transform: translateY(32px); }
 }
 
 /* ============================
@@ -179,22 +223,30 @@ h1, h2, h3, h4, .font-display {
 
 /* ============================
    MOTION DESIGN
-   Une seule courbe (--ease) et deux gestes : le texte qui monte, les lumières de boîte sur l'accueil.
+   Deux courbes (--ease, --spring) et un geste repris des affiches et des vidéos : la diagonale
+   (volet entre les pages, photos de l'accueil, reflets). Les lumières de boîte balaient l'accueil.
    Aucune animation ne cache une photo : elles s'affichent toutes dès qu'elles arrivent.
    ============================ */
 .hero-stage {
-  @apply relative overflow-hidden rounded-[28px] border-4 border-brand-700 h-[44svh] min-h-[300px] md:h-[60svh] md:max-h-[600px] bg-dark-100;
+  @apply relative isolate overflow-hidden rounded-[28px] border-4 border-brand-700 h-[44svh] min-h-[300px] md:h-[60svh] md:max-h-[600px] bg-dark-100;
 }
 .hero-slide {
   @apply absolute inset-0 w-full h-full object-cover;
   opacity: 0;
   transform: scale(1.12);
-  transition: opacity 1.2s ease, transform 7s linear;
+  transition: transform 7s linear;
 }
-.hero-slide.is-active { opacity: 1; transform: scale(1); }
+.hero-slide.is-prev { opacity: 1; transform: scale(1); }
+.hero-slide.is-active { z-index: 1; opacity: 1; transform: scale(1); }
+.hero-slide.wipe { animation: wipe 0.9s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+@keyframes wipe {
+  from { clip-path: polygon(-30% 0, 0 0, -30% 100%, -60% 100%); }
+  to { clip-path: polygon(-30% 0, 130% 0, 100% 100%, -60% 100%); }
+}
 .hero-light {
   position: absolute;
   inset: -40%;
+  z-index: 2;
   pointer-events: none;
   mix-blend-mode: screen;
 }
@@ -229,20 +281,56 @@ h1, h2, h3, h4, .font-display {
 .hero-rise { animation: rise 0.5s var(--ease) backwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .page-in { animation: fade 0.2s ease backwards; }
+
+/* Volet entre deux pages : une bande aux couleurs du complexe traverse l'écran. La page est déjà là, dessous. */
+.volet { position: fixed; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+.volet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -75vw;
+  width: 55vw;
+  background: linear-gradient(90deg, #ffd90a 0 5%, #0b2fb0 5% 30%, #1277f5 82%, #1fe3ff 82% 92%, #ffd90a 92%);
+  animation: volet 0.6s cubic-bezier(0.5, 0, 0.5, 1) both;
+}
+@keyframes volet { from { transform: skewX(-12deg); } to { transform: translateX(205vw) skewX(-12deg); } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Légère profondeur au défilement, sans JavaScript (navigateurs récents) */
 @supports (animation-timeline: view()) {
   .parallax { animation: depth linear both; animation-timeline: view(); }
+  /* Les photos des cartes se posent doucement pendant qu'on descend */
+  .img-zoom img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+  /* Avancement dans la page, sous le menu */
+  #main-navbar::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0b2fb0, #1277f5 60%, #1fe3ff);
+    transform-origin: left;
+    animation: fill linear both;
+    animation-timeline: scroll(root);
+  }
 }
+@keyframes settle { from { scale: 1.16; } to { scale: 1; } }
 @keyframes depth { from { transform: scale(1.14) translateY(-4%); } to { transform: scale(1.14) translateY(4%); } }
 
 /* Cascades */
-.stagger > *:nth-child(2), .stagger > *:nth-child(2) .pop { transition-delay: 90ms; }
-.stagger > *:nth-child(3), .stagger > *:nth-child(3) .pop { transition-delay: 180ms; }
-.stagger > *:nth-child(4), .stagger > *:nth-child(4) .pop { transition-delay: 270ms; }
-.stagger > *:nth-child(n+5), .stagger > *:nth-child(n+5) .pop { transition-delay: 360ms; }
-.pop { transition: transform 0.6s var(--ease); }
+.stagger > *:nth-child(2) { --d: 90ms; }
+.stagger > *:nth-child(3) { --d: 180ms; }
+.stagger > *:nth-child(4) { --d: 270ms; }
+.stagger > *:nth-child(n+5) { --d: 360ms; }
+/* En grille, le décalage repart de zéro à chaque rangée */
+@media (max-width: 1023px) {
+  .stagger.grid-cols-2 > *:nth-child(odd) { --d: 0s; }
+  .stagger.grid-cols-2 > *:nth-child(even) { --d: 90ms; }
+}
+.rows-3 > *:nth-child(3n+2) { --d: 90ms; }
+.rows-3 > *:nth-child(3n) { --d: 180ms; }
+@media (max-width: 767px) { .rows-3 > * { --d: 0s !important; } }
+.pop { transition: transform 0.6s var(--spring) var(--d, 0s); }
 .attend .pop { transform: scale(0) rotate(-90deg); }
 .list-in > * { animation: rise 0.6s var(--ease) backwards; }
 .list-in > *:nth-child(2) { animation-delay: 70ms; }
@@ -413,6 +501,13 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
 /* ============================
    PULSE DOT FOR WHATSAPP
    ============================ */
+/* Le combiné s'agite un instant, toutes les 7 secondes */
+.pulse-dot svg { animation: ring 7s ease-in-out infinite; }
+@keyframes ring { 0%, 90%, 100% { transform: none; } 92%, 96% { transform: rotate(-14deg); } 94%, 98% { transform: rotate(14deg); } }
+/* Icône du menu : pivote en changeant */
+.tick-in { animation: tick 0.3s var(--spring); }
+@keyframes tick { from { transform: rotate(-90deg) scale(0.6); } to { transform: none; } }
+
 .pulse-dot {
   animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
@@ -444,7 +539,8 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
   html { scroll-behavior: auto; }
   .drink-turn { transition: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .attend, .attend.from-left, .attend.from-right, .attend .pop, .attend .day-bar { transform: none; }
-  .attend .day-now { opacity: 1; }
+  .attend, .attend *, .attend.section-title, .attend.card { transform: none !important; }
+  .attend .day-now, .attend.section-title { opacity: 1; }
+  .volet { display: none; }
   .hero-light { display: none; }
 }

@@ -5,12 +5,14 @@ import PageHero from '../components/PageHero';
 import EventCard from '../components/EventCard';
 import { eventTypes, upcomingEvents } from '../data/events';
 import { today, useToday } from '../hooks/useToday';
+import { useScrollAnimation } from '../hooks/useScroll';
 import { dateParts, formatTime } from '../lib/poster';
 import { site, whatsappLink } from '../data/site';
 
 const empty = { type: 'Mariage', name: '', date: '', time: '', guests: '', description: '', contact: '', phone: '' };
 
 export default function EventsPage() {
+  useScrollAnimation();
   const [form, setForm] = useState(empty);
   const [sent, setSent] = useState('');
   const [asking, setAsking] = useState(false);
@@ -66,7 +68,7 @@ export default function EventsPage() {
 
       <section id="reserver" className="section-padding bg-white !pt-0">
         <div className="container-custom max-w-4xl">
-          <h2 className="section-title text-center">Réservez <span>votre événement</span></h2>
+          <h2 className="section-title text-center animate-on-scroll">Réservez <span>votre événement</span></h2>
           <p className="mt-4 mx-auto max-w-2xl text-center text-lg text-dark-600">
             Envoyez-nous votre demande sur WhatsApp. Nous préparons l'affiche, puis nous la publions sur ce site et sur notre page Facebook.
           </p>
