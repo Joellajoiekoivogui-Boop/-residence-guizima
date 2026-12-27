@@ -73,13 +73,19 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mt-2 mb-6 text-lg md:text-xl">Hôtel, restaurant, piscine et boîte américaine</p>
-            <a href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand btn-live gap-2">
+            <a href={whatsappLink('Bonjour ! Je souhaite avoir des informations sur le Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2">
               <MessageCircle className="w-5 h-5" strokeWidth={2.5} /> Écrire sur WhatsApp
             </a>
           </div>
           <QuickBooking />
         </div>
       </section>
+
+      {/* Grands mots liés au défilement */}
+      <div className="drift pt-14 md:pt-20" aria-hidden="true">
+        <p className="text-dark-900">Hôtel <span className="text-brand-500">Restaurant</span> Piscine <span className="text-brand-500">Boîte américaine</span> Hôtel <span className="text-brand-500">Restaurant</span></p>
+        <p>Dormir Manger Nager Danser Dormir Manger Nager Danser Dormir Manger</p>
+      </div>
 
       {/* Services */}
       <section className="section-padding bg-white">

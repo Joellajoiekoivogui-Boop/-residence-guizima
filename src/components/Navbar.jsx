@@ -109,12 +109,8 @@ export default function Navbar({ onSubscribe }) {
 
       {/* Menu mobile — hors du header pour éviter le containing-block du backdrop-filter */}
       <div
-        className={`xl:hidden fixed left-0 right-0 z-40 bg-white transition-all duration-300 overflow-y-auto ${
-          isMenuOpen
-            ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 -translate-y-4 pointer-events-none'
-        }`}
-        style={{ top: '80px', maxHeight: 'calc(100dvh - 80px)' }}
+        className={`xl:hidden fixed left-0 right-0 z-40 bg-white overflow-y-auto menu-sheet ${isMenuOpen ? 'is-open' : 'pointer-events-none'}`}
+        style={{ top: '80px', height: 'calc(100dvh - 80px)' }}
         aria-hidden={!isMenuOpen}
       >
         <div className="flex flex-col p-6 gap-1 pb-safe">
@@ -122,15 +118,14 @@ export default function Navbar({ onSubscribe }) {
             <Link
               key={link.path}
               to={link.path}
-              className={`px-4 py-3 rounded-full font-display text-2xl transition-colors duration-200 ${
+              className={`px-4 py-3 rounded-full font-display text-2xl transition-[transform,color,background-color] duration-500 ease-out ${
                 isCurrentPath(location.pathname, link.path)
                   ? 'text-brand-500 bg-brand-500/10'
                   : 'text-dark-700 hover:text-brand-500 hover:bg-brand-500/5 active:bg-brand-500/10'
               }`}
               style={{
                 transitionDelay: isMenuOpen ? `${i * 40}ms` : '0ms',
-                transform: isMenuOpen ? 'translateX(0)' : 'translateX(-16px)',
-                opacity: isMenuOpen ? 1 : 0,
+                transform: isMenuOpen ? 'none' : 'translateY(40px)',
               }}
             >
               {link.label}

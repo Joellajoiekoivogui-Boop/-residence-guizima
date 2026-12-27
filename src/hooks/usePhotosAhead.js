@@ -1,10 +1,8 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 
 /* Dès que le premier écran est affiché, toutes les autres photos de la page se chargent d'avance :
    elles sont déjà là quand on descend. Sauf si le téléphone est en mode économie de données. */
-export function usePhotosAhead() {
-  const { pathname } = useLocation();
+export function usePhotosAhead(pathname) {
   useEffect(() => {
     if (navigator.connection?.saveData) return undefined;
     const stop = new AbortController();

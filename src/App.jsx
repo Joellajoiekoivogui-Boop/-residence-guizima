@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -7,6 +7,7 @@ import ScrollToTop from './components/ScrollToTop';
 import SubscriptionModal from './components/SubscriptionModal';
 import { getSubscription, startNotificationService, registerServiceWorker } from './hooks/useNotifications';
 import { usePhotosAhead } from './hooks/usePhotosAhead';
+import { usePageTransition } from './hooks/usePageTransition';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import RoomsPage from './pages/RoomsPage';
@@ -20,22 +21,10 @@ import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 import ReceiptPage from './pages/ReceiptPage';
 
-function PageTransition({ children }) {
-  const { pathname } = useLocation();
-  const [page, setPage] = useState({ pathname, turn: 0 });
-  if (page.pathname !== pathname) setPage({ pathname, turn: page.turn + 1 });
-  if (!page.turn) return <div className="flex-1">{children}</div>; // la première page s'affiche d'un coup
-  return (
-    <>
-      <div key={page.turn} className="flex-1 page-in">{children}</div>
-      <span key={`volet-${page.turn}`} className="volet" aria-hidden="true" />
-    </>
-  );
-}
-
 export default function App() {
   const [showModal, setShowModal] = useState(false);
-  usePhotosAhead();
+  const { location, className } = usePageTransition(); // la page affichée
+  usePhotosAhead(location.pathname);
 
   /* Reprendre le service de notifications si déjà abonné */
   useEffect(() => {
@@ -46,12 +35,12 @@ export default function App() {
 
   return (
     <>
-      <ScrollToTop />
+      <ScrollToTop location={location} />
       <div className="min-h-screen flex flex-col">
         <div className="min-h-screen flex flex-col bg-white text-dark-900 transition-colors duration-300">
           <Navbar onSubscribe={() => setShowModal(true)} />
-          <PageTransition>
-            <Routes>
+          <div key={location.pathname} className={`flex-1 ${className}`}>
+            <Routes location={location}>
               <Route path="/" element={<HomePage />} />
               <Route path="/a-propos" element={<AboutPage />} />
               <Route path="/chambres" element={<RoomsPage />} />
@@ -66,7 +55,7 @@ export default function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/recu" element={<ReceiptPage />} />
             </Routes>
-          </PageTransition>
+          </div>
           <Footer />
           <WhatsAppButton />
           {showModal && <SubscriptionModal onClose={() => setShowModal(false)} />}

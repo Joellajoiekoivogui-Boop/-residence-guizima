@@ -44,7 +44,7 @@ export default function RoomDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Images */}
             <div className="animate-on-scroll from-left">
-              <div className="frame mb-4 img-zoom">
+              <div className="photo-key frame mb-4 img-zoom">
                 <Photo src={room.images[activeImg]} alt={room.name} className="w-full aspect-[4/3] object-cover" />
               </div>
               {room.images.length > 1 && <div className="grid grid-cols-3 gap-3">

@@ -14,7 +14,7 @@ const slides = [
 const DURATION = 5000;
 const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Diaporama d'accueil : volet en diagonale, lent mouvement de caméra et lumières de boîte qui balaient la photo. */
+/* Diaporama d'accueil : glissement en profondeur, lent mouvement de caméra et lumières de boîte qui balaient la photo. */
 export default function HeroSlides({ priority = true }) {
   const [{ active, prev }, setView] = useState({ active: 0, prev: null });
   const [playing, setPlaying] = useState(true);
@@ -41,7 +41,7 @@ export default function HeroSlides({ priority = true }) {
   }, [playing, active]);
 
   return (
-    <div className={`hero-stage ${playing ? '' : 'is-paused'}`}>
+    <div className={`photo-key hero-stage ${playing ? '' : 'is-paused'}`}>
       {slides.map((s, i) => seen.includes(i) && (
         <Photo key={s.img} src={`${dir}/${s.img}.jpg`} alt={i === active ? s.label : ''} aria-hidden={i !== active}
           sizes={wideSizes} fetchPriority={i === 0 && priority ? 'high' : 'low'}
