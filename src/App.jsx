@@ -18,6 +18,7 @@ import LoungePage from './pages/LoungePage';
 import EventsPage from './pages/EventsPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
+import ReceiptPage from './pages/ReceiptPage';
 
 function PageTransition({ children }) {
   const { pathname } = useLocation();
@@ -56,6 +57,7 @@ export default function App() {
               <Route path="/evenements/:id?" element={<EventsPage />} />
               <Route path="/galerie" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/recu" element={<ReceiptPage />} />
             </Routes>
           </PageTransition>
           <Footer />
