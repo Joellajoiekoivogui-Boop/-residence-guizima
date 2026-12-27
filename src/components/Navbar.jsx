@@ -46,10 +46,10 @@ export default function Navbar({ onSubscribe }) {
             <div className="flex-1 flex justify-start min-w-0">
               <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink min-w-0">
                 <span className="shrink-0 flex items-center">
-                  <img src="/images/nabele/logo-mk.webp" alt="" className="h-9 sm:h-12 w-auto" />
+                  <img src="/images/nabele/logo-mk.webp" alt="" className="h-[clamp(1.6rem,10vw,2.25rem)] sm:h-12 w-auto" />
                 </span>
                 <span className="flex flex-col justify-center gap-[3px] min-w-0">
-                  <span className={`font-display text-[17px] sm:text-[20px] leading-none transition-colors truncate text-dark-900`}>
+                  <span className={`font-display text-[clamp(0.9rem,5.4vw,1.125rem)] sm:text-xl !leading-none leading-none transition-colors truncate text-dark-900`}>
                     Nabélé Plus
                   </span>
                   <span className={`order-first text-xs font-semibold leading-none transition-colors text-brand-600`}>
@@ -65,7 +65,7 @@ export default function Navbar({ onSubscribe }) {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-3 py-2 rounded-full text-[15px] font-semibold leading-none transition-colors duration-300 ${
+                  className={`px-3 py-2 rounded-full text-sm font-semibold leading-none transition-colors duration-300 ${
                     isCurrentPath(location.pathname, link.path)
                       ? 'text-brand-700 bg-brand-100'
                       : 'text-dark-700 hover:text-brand-600'
@@ -77,9 +77,9 @@ export default function Navbar({ onSubscribe }) {
             </div>
 
             {/* Actions — zone droite */}
-            <div className="flex-1 flex items-center justify-end gap-1 sm:gap-2 shrink-0">
+            <div className="xl:flex-1 flex items-center justify-end gap-1 sm:gap-2 shrink-0">
               <button onClick={onSubscribe} className={iconBtn} aria-label="S'abonner aux notifications" title="Notifications">
-                <Bell className="w-[19px] h-[19px]" strokeWidth={1.75} />
+                <Bell className="w-5 h-5" strokeWidth={1.75} />
               </button>
 
               <Link
@@ -110,7 +110,7 @@ export default function Navbar({ onSubscribe }) {
       {/* Menu mobile — hors du header pour éviter le containing-block du backdrop-filter */}
       <div
         className={`xl:hidden fixed left-0 right-0 z-40 bg-white overflow-y-auto menu-sheet ${isMenuOpen ? 'is-open' : 'pointer-events-none'}`}
-        style={{ top: '80px', height: 'calc(100dvh - 80px)' }}
+        style={{ top: '5rem', height: 'calc(100dvh - 5rem)' }}
         aria-hidden={!isMenuOpen}
       >
         <div className="flex flex-col p-6 gap-1 pb-safe">
@@ -147,7 +147,7 @@ export default function Navbar({ onSubscribe }) {
         className={`xl:hidden fixed inset-0 z-30 bg-dark-950/50 transition-opacity duration-300 ${
           isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
-        style={{ top: '80px' }}
+        style={{ top: '5rem' }}
         onClick={() => setIsMenuOpen(false)}
         aria-hidden="true"
       />

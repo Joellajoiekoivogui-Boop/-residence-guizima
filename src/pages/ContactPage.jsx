@@ -110,7 +110,7 @@ export default function ContactPage() {
                     <label className="block text-sm font-medium text-dark-700 mb-1.5">Message *</label>
                     <textarea rows="5" required value={form.message} onChange={e => update('message', e.target.value)} className="input-luxury resize-none" placeholder="Votre message..." />
                   </div>
-                  <button type="submit" className="btn-brand w-full gap-2 text-lg">
+                  <button type="submit" className="btn-brand w-full gap-2">
                     Envoyer sur WhatsApp
                     <Send className="w-4 h-4" strokeWidth={2} />
                   </button>

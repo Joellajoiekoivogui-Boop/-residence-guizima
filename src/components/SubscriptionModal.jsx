@@ -206,7 +206,7 @@ export default function SubscriptionModal({ onClose }) {
             <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center">
               <Icon className="w-5 h-5 text-brand-600" strokeWidth={1.75} />
             </div>
-            <span className="text-[10px] text-dark-500 font-medium">{label}</span>
+            <span className="text-xs text-dark-500 font-medium">{label}</span>
           </div>
         ))}
       </div>
@@ -240,7 +240,7 @@ export default function SubscriptionModal({ onClose }) {
           />
         </div>
 
-        <p className="text-[11px] text-dark-500 text-center">
+        <p className="text-xs text-dark-500 text-center">
           En vous abonnant, vous acceptez de recevoir des notifications du {site.name}.
         </p>
 

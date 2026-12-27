@@ -90,7 +90,7 @@ export default function EventCard({ event, compact = false, priority = false }) 
   };
 
   return (
-    <article ref={card} className="panel overflow-hidden grid md:grid-cols-2">
+    <article ref={card} className="panel overflow-hidden grid grid-cols-1 md:grid-cols-2">
       <Countdown event={event} />
       <div className="flex items-center bg-brand-50">
         {src
@@ -99,10 +99,10 @@ export default function EventCard({ event, compact = false, priority = false }) 
               className="w-full h-auto" />
           : <div className="w-full aspect-[9/16]" aria-hidden="true" />}
       </div>
-      <div className="flex flex-col items-start justify-center gap-4 p-6 md:p-10">
-        <div className={`flex flex-col items-start gap-4 ${compact ? 'max-md:hidden' : ''}`}>
+      <div className="event-text min-w-0 flex flex-col items-start justify-center gap-4 p-5 sm:p-6 lg:p-10">
+        <div className={`w-full flex flex-col items-start gap-4 ${compact ? 'max-md:hidden' : ''}`}>
         <span className="price-pill">{event.type}</span>
-        <h3 className="font-display uppercase text-3xl md:text-5xl text-dark-900">{event.name}</h3>
+        <h3 className="event-name font-display uppercase text-dark-900">{event.name}</h3>
         <EventDate event={event} />
         <p className="flex items-start gap-2 text-lg font-semibold text-dark-900">
           <MapPin className="w-6 h-6 shrink-0 text-brand-500" strokeWidth={2.5} aria-hidden="true" /> {event.place ?? site.address}
@@ -175,11 +175,11 @@ function EventDate({ event }) {
       <p className="font-display text-brand-500">
         <span className="sr-only">{dateText(event)}</span>
         <span aria-hidden="true">
-          <span className="flex items-baseline gap-2 md:gap-4 text-xl md:text-3xl uppercase">
-            du <span className="text-[clamp(3.5rem,19vw,8rem)] leading-none">{d.day}</span>
-            au <span className="text-[clamp(3.5rem,19vw,8rem)] leading-none">{end.day}</span>
+          <span className="flex items-baseline gap-2 lg:gap-4 text-xl lg:text-3xl uppercase">
+            du <span className="event-day">{d.day}</span>
+            au <span className="event-day">{end.day}</span>
           </span>
-          <span className="block mt-1 uppercase text-3xl md:text-5xl text-dark-900">{d.month} {d.year}</span>
+          <span className="event-month block mt-1 uppercase text-dark-900">{d.month} {d.year}</span>
           {event.time && <span className="block text-xl md:text-2xl">à {formatTime(event.time)}</span>}
         </span>
       </p>
@@ -188,10 +188,10 @@ function EventDate({ event }) {
 
   return (
     <p className="flex items-center gap-4 font-display text-brand-500">
-      <span className="text-[6rem] md:text-[8rem] leading-none">{d.day}</span>
+      <span className="event-day">{d.day}</span>
       <span className="uppercase leading-tight">
         <span className="block text-xl md:text-2xl">{end ? 'du' : d.weekday}</span>
-        <span className="block text-3xl md:text-5xl text-dark-900">{d.month}</span>
+        <span className="event-month block text-dark-900">{d.month}</span>
         <span className="block text-xl md:text-2xl normal-case">
           {end ? `au ${end.day} ${end.month} ${end.year}` : d.year}{event.time && ` à ${formatTime(event.time)}`}
         </span>

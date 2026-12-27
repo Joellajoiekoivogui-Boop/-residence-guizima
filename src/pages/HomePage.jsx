@@ -142,7 +142,7 @@ export default function HomePage() {
       {/* Demander un événement */}
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
-          <div className="plate px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
+          <div className="plate px-4 sm:px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
             <div>
               <h2 className="font-display uppercase text-3xl md:text-4xl">Votre événement <span className="text-glow">chez nous</span></h2>
               <p className="mt-3 max-w-xl text-lg">Mariage, anniversaire, cérémonie ou concert&nbsp;: réservez sur WhatsApp, nous préparons et publions votre affiche.</p>
@@ -156,7 +156,7 @@ export default function HomePage() {
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
           <h2 className="section-title text-center animate-on-scroll">Nos <span>chambres</span></h2>
-          <div className="rows-3 grid grid-cols-1 md:grid-cols-3 gap-5 mt-8 md:mt-10">
+          <div className="rows-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8 md:mt-10">
             {rooms.map((room) => <RoomCard key={room.id} room={room} />)}
           </div>
           <div className="mt-8 md:mt-10"><StayPrices /></div>
@@ -176,7 +176,7 @@ export default function HomePage() {
         <h2 className="section-title text-center px-4 animate-on-scroll">Nos <span>salons</span></h2>
         <ul className="snap-row animate-on-scroll mt-8 md:mt-10" tabIndex={0} aria-label="Photos des salons">
           {salons.map(([file, label]) => (
-            <li key={file} className="card snap-start shrink-0 w-[78vw] sm:w-[400px]">
+            <li key={file} className="card snap-start shrink-0 w-[78vw] sm:w-[25rem]">
               <Photo src={`${dir}/${file}.jpg`} alt="" className="w-full aspect-[4/3] object-cover" loading="lazy" />
               <p className="card-label">{label}</p>
             </li>
@@ -189,7 +189,7 @@ export default function HomePage() {
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
           <h2 className="section-title text-center animate-on-scroll">Notre <span>restaurant</span></h2>
-          <div className="mt-8 md:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-8 items-center">
+          <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-8 items-center">
             <div className="animate-on-scroll grid grid-cols-2 gap-3 md:gap-4">
               <Photo src={`${dir}/poulet.jpg`} alt="Poulet et attiéké" className="col-span-2 w-full aspect-[2/1] object-cover frame" loading="lazy" />
               <Photo sizes={smallSizes} src={`${dir}/poisson-braise.jpg`} alt="Poisson braisé et frites" className="w-full aspect-square object-cover frame" loading="lazy" />
@@ -215,7 +215,7 @@ export default function HomePage() {
       <section className="section-padding bg-white !pt-0">
         <div className="container-custom">
           <h2 className="section-title text-center animate-on-scroll">Venez <span>nous voir</span></h2>
-          <div className="mt-8 md:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-8 items-stretch">
+          <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-8 items-stretch">
             <div className="frame overflow-hidden aspect-[5/4]"><Photo src={`${dir}/entree.jpg`} alt="Entrée du Complexe Nabélé Plus avec son enseigne lumineuse" className="w-full h-full object-cover object-[center_35%]" loading="lazy" /></div>
             <div className="plate w-full flex flex-col items-center justify-center gap-5 px-5 py-10 text-lg md:text-xl">
               <p className="flex items-center gap-3"><MapPin className="w-6 h-6 text-glow shrink-0" strokeWidth={2} /> {site.address}</p>

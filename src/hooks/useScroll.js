@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 
 export function useScrollAnimation() {
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

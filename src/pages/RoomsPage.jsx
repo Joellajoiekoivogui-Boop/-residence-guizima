@@ -11,7 +11,7 @@ export default function RoomsPage() {
     <main>
       <PageHero image="/images/nabele/chambre-turquoise.jpg" title="Nos" accent="chambres" text="À l'heure, à la journée ou pour la nuit." />
       <section className="section-padding bg-white">
-        <div className="container-custom rows-3 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="container-custom rows-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {rooms.map((room) => <RoomCard key={room.id} room={room} />)}
         </div>
       </section>

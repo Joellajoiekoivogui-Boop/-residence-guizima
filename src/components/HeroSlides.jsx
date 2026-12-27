@@ -50,7 +50,7 @@ export default function HeroSlides({ priority = true }) {
       <span className="hero-light hero-light-a" aria-hidden="true" />
       <span className="hero-light hero-light-b" aria-hidden="true" />
 
-      <div className="absolute z-[3] inset-x-3 top-3 md:inset-x-4 md:top-4 flex items-start justify-between gap-3">
+      <div className="absolute z-[3] inset-x-3 top-3 md:inset-x-4 md:top-4 flex flex-wrap items-start justify-between gap-2">
         <div className="flex items-center gap-1 rounded-full bg-white/95 p-1 pr-3 shadow-sm">
           <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Mettre le diaporama en pause' : 'Lancer le diaporama'}
             className="w-9 h-9 rounded-full flex items-center justify-center text-dark-900 hover:bg-dark-100">
@@ -65,7 +65,7 @@ export default function HeroSlides({ priority = true }) {
             </button>
           ))}
         </div>
-        <span key={active} className="hero-caption rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-dark-900 shadow-sm">{slides[active].label}</span>
+        <span key={active} className="hero-caption ml-auto whitespace-nowrap rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-dark-900 shadow-sm">{slides[active].label}</span>
       </div>
     </div>
   );

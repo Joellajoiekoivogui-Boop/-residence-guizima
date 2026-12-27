@@ -47,7 +47,7 @@ export default function DrinkWheel() {
 
   return (
     <div>
-      <div className="relative mx-auto mt-10 md:mt-14 w-full max-w-[340px] md:max-w-[520px] aspect-square">
+      <div className="relative mx-auto mt-10 md:mt-14 w-full max-w-[21.25rem] md:max-w-[32.5rem] aspect-square">
         <div aria-hidden="true" className="absolute inset-[14%] rounded-full border-4 border-dotted border-brand-300" />
         <div className="drink-turn absolute inset-0" style={{ transform: `rotate(${-step * angle}deg)` }}>
           {drinks.map((d, i) => (

@@ -18,7 +18,7 @@ export default function QuickBooking() {
   };
 
   return (
-    <form onSubmit={submit} className="panel hero-rise mt-8 grid gap-4 p-5 md:grid-cols-[1.4fr_1fr_auto_auto] md:items-end md:gap-5 md:p-6">
+    <form onSubmit={submit} className="panel hero-rise mt-8 grid grid-cols-1 gap-4 p-5 md:grid-cols-[1.4fr_1fr_auto_auto] md:items-end md:gap-5 md:p-6">
       <label className="block">
         <span className="block mb-1.5 font-semibold text-dark-900">Formule</span>
         <select value={stayId} onChange={(e) => setStayId(e.target.value)} className="input-luxury">

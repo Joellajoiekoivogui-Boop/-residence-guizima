@@ -70,7 +70,7 @@ export default function LoungePage() {
             ))}
           </div>
           <RulesPanel />
-          <div className="plate mt-14 md:mt-20 flex flex-col md:flex-row items-center justify-between gap-6 px-6 py-9 md:px-12">
+          <div className="plate mt-14 md:mt-20 flex flex-col md:flex-row items-center justify-between gap-6 px-4 sm:px-6 py-9 md:px-12">
             <p className="font-display text-2xl md:text-3xl">Un salon vous plaît&nbsp;? Réservez-le.</p>
             <a href={whatsappLink('Bonjour, je souhaite réserver un salon au Complexe Nabélé Plus.')} target="_blank" rel="noopener noreferrer" className="btn-brand gap-2 shrink-0">
               <MessageCircle className="w-5 h-5" strokeWidth={2} /> Réserver sur WhatsApp

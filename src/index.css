@@ -52,8 +52,10 @@
 }
 
 html {
+  /* Grands écrans : textes, cadres et espaces grandissent ensemble à partir de 1440 px */
+  font-size: clamp(100%, 50% + 0.5556vw, 150%);
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 5rem;
   overflow-x: hidden;
 }
 
@@ -77,8 +79,10 @@ h1, h2, h3, h4, .font-display {
   font-style: italic;
   letter-spacing: -0.01em;
   line-height: 1.12;
-  text-wrap: balance;
 }
+h1, h2, h3, h4, .card-label { text-wrap: balance; }
+/* Dans une grille, seule l'image de <picture> doit prendre une place */
+picture > source { display: none; }
 
 :focus-visible {
   outline: 3px solid #1277f5;
@@ -191,10 +195,11 @@ a.card:active { scale: 0.97; }
    PHOTOS EN TÊTE DE PAGE
    ============================ */
 .hero-name {
-  font-size: clamp(3.1rem, 9.4vw, 7.4rem);
+  font-size: clamp(2.5rem, 13.5vw, 3.6rem);
   letter-spacing: -0.02em;
   line-height: 1.02;
 }
+@media (min-width: 640px) { .hero-name { font-size: clamp(3.6rem, 9.4vw, 7.4rem); } }
 
 /* ============================
    MOTION DESIGN
@@ -203,7 +208,7 @@ a.card:active { scale: 0.97; }
    Aucune animation ne cache une photo : elles s'affichent toutes dès qu'elles arrivent.
    ============================ */
 .hero-stage {
-  @apply relative isolate overflow-hidden rounded-[28px] border-4 border-brand-700 h-[44svh] min-h-[300px] md:h-[60svh] md:max-h-[600px] bg-dark-100;
+  @apply relative isolate overflow-hidden rounded-[28px] border-4 border-brand-700 h-[44svh] min-h-[18.75rem] md:h-[60svh] md:max-h-[37.5rem] bg-dark-100;
 }
 .hero-slide {
   @apply absolute inset-0 w-full h-full object-cover;
@@ -316,7 +321,7 @@ a.card:active { scale: 0.97; }
 }
 .rows-3 > *:nth-child(3n+2) { --d: 90ms; }
 .rows-3 > *:nth-child(3n) { --d: 180ms; }
-@media (max-width: 767px) { .rows-3 > * { --d: 0s !important; } }
+@media (max-width: 1023px) { .rows-3 > * { --d: 0s !important; } }
 .pop { transition: transform 0.6s var(--ease) var(--d, 0s); }
 .attend .pop { transform: scale(0) rotate(-90deg); }
 .list-in > * { animation: rise 0.6s var(--ease) backwards; }
@@ -359,8 +364,10 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
    (hidden, w-full, variantes responsives…) puissent les surcharger. */
 @layer components {
   .btn-brand, .btn-outline-brand {
-    @apply inline-flex items-center justify-center px-6 sm:px-7 py-3.5 min-h-[48px]
-           font-display text-lg rounded-full text-center transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97];
+    font-size: clamp(1rem, 0.92rem + 0.36vw, 1.1875rem);
+    padding: 0.8rem clamp(0.75rem, 4.4vw, 1.75rem);
+    @apply inline-flex items-center justify-center min-h-[48px]
+           font-display leading-snug rounded-full text-center transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97];
   }
   .btn-brand { @apply bg-sun-400 text-dark-950 hover:bg-sun-300; }
   .btn-outline-brand {
@@ -377,10 +384,23 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
   .board > * + * { @apply border-t-[3px] border-dotted border-brand-300; }
   .card { @apply flex flex-col overflow-hidden rounded-[24px] border-4 border-brand-700 bg-white; }
   .card-label {
-    @apply block px-3 py-2.5 text-center text-xl md:text-2xl font-display text-white;
+    @apply block px-2 py-2.5 text-center text-xl md:text-2xl font-display text-white;
     background: linear-gradient(#0b2fb0, #050f4d);
   }
-  .price-pill { @apply inline-block shrink-0 whitespace-nowrap rounded-full bg-sun-400 px-4 md:px-6 py-2 font-display text-base md:text-xl text-dark-900 transition-colors; }
+  .price-pill { @apply inline-block shrink-0 whitespace-nowrap rounded-full bg-sun-400 px-3 sm:px-4 lg:px-6 py-2 font-display text-base lg:text-xl text-dark-900 transition-colors; }
+  /* Écritures réglées sur la largeur de leur carte, pas de l'écran (cqi = 1 % de cette largeur) */
+  .event-name, .event-month { @apply text-3xl; }
+  .event-day { @apply text-6xl leading-none; }
+  @supports (container-type: inline-size) {
+    .card, .event-text { container-type: inline-size; }
+    .card > .card-label { font-size: clamp(1rem, 9cqi, 1.6rem); }
+    .card .price-pill { font-size: clamp(0.9375rem, 6cqi, 1.3125rem); padding-inline: clamp(0.75rem, 5cqi, 1.5rem); }
+    .event-name { font-size: clamp(1.4rem, 10.5cqi, 3.1rem); }
+    .event-month { font-size: clamp(1.25rem, 9.5cqi, 3.1rem); }
+    .event-day { font-size: clamp(2.6rem, 25cqi, 8rem); }
+  }
+  /* Le bandeau remplit la carte quand la voisine a un nom plus long */
+  .card > .card-label:last-child { @apply flex flex-1 items-center justify-center; }
   .plate {
     @apply relative mx-auto overflow-hidden rounded-[32px] md:rounded-[44px] border-4 border-white text-center text-white;
     background: linear-gradient(#0b2fb0, #050f4d);
@@ -516,7 +536,7 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
   html { scroll-behavior: auto; }
   .drink-turn { transition: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .attend, .attend * { transform: none !important; }
+  .attend, .attend .pop, .attend .day-bar { transform: none !important; }
   .attend .day-now { opacity: 1; }
   .section-title.animate-on-scroll { mask: none; }
   .hero-light { display: none; }

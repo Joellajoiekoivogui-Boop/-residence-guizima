@@ -147,7 +147,7 @@ export default function BookingPage() {
 
               <fieldset>
                 <legend className="block text-sm font-medium text-dark-700 mb-2">Formule *</legend>
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {stays.map(st => (
                     <label key={st.id} className="stay-option">
                       <input type="radio" name="formule" required value={st.id} checked={form.stayId === st.id} onChange={() => pickStay(st)} className="mt-1.5 accent-brand-600" />

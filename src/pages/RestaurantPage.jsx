@@ -78,14 +78,14 @@ export default function RestaurantPage() {
 
           {/* Menu items */}
           <div key={activeCategory} className={drink ? 'grid md:grid-cols-[200px_1fr] gap-6 md:gap-10 items-start' : ''}>
-          {drink && <Photo sizes={smallSizes} src={drink.src} alt={drink.alt} className="mx-auto h-52 md:h-[380px] w-auto object-contain md:sticky md:top-28" />}
+          {drink && <Photo sizes={smallSizes} src={drink.src} alt={drink.alt} className="mx-auto h-52 md:h-[23.75rem] w-auto object-contain md:sticky md:top-28" />}
           <div className="list-in board">
             {filtered.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-4 py-4 md:py-5"
+                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 md:py-5"
               >
-                <div className="flex-1">
+                <div className="flex-[1_1_7rem]">
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-display text-xl md:text-2xl text-dark-900">
                       {item.name}
@@ -110,7 +110,7 @@ export default function RestaurantPage() {
 
       {/* Reservation CTA */}
       <section className="px-4 md:px-8 pb-16 md:pb-24 bg-white">
-        <div className="plate container-custom px-6 py-9 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
+        <div className="plate container-custom px-4 sm:px-6 py-9 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:text-left">
           <div><h2 className="font-display uppercase text-3xl md:text-4xl mb-3">Réservez <span className="text-glow">votre table</span></h2>
           <p className="max-w-lg text-lg">
             Réservez votre table dès maintenant par WhatsApp ou par téléphone.

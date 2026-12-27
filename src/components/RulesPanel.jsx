@@ -23,12 +23,12 @@ export default function RulesPanel() {
       <h2 className="section-title animate-on-scroll">Ce qui est <span className="!text-red-600">interdit</span></h2>
       <ul className="mt-8 mx-auto max-w-4xl flex flex-wrap justify-center gap-x-[4%] md:gap-x-[3%] gap-y-6 rounded-[24px] border-4 border-red-600 bg-white px-3 py-7 md:px-6 md:py-9">
         <li className={item}>
-          <span aria-hidden="true" className="flex aspect-square w-full max-w-[120px] items-center justify-center rounded-full border-[9px] md:border-[11px] border-[#e80000] font-display text-4xl md:text-5xl !not-italic text-dark-900">-18</span>
+          <span aria-hidden="true" className="flex aspect-square w-full max-w-[7.5rem] items-center justify-center rounded-full border-[9px] md:border-[11px] border-[#e80000] font-display text-4xl md:text-5xl !not-italic text-dark-900">-18</span>
           <span className={label}>Moins de 18&nbsp;ans</span>
         </li>
         {forbidden.map(([file, text]) => (
           <li key={file} className={item}>
-            <img src={`/images/interdits/${file}.webp`} alt="" width="240" height="240" loading="lazy" decoding="async" className="w-full max-w-[120px] h-auto" />
+            <img src={`/images/interdits/${file}.webp`} alt="" width="240" height="240" loading="lazy" decoding="async" className="w-full max-w-[7.5rem] h-auto" />
             <span className={label}>{text}</span>
           </li>
         ))}

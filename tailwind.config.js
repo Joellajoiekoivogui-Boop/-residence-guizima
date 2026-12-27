@@ -55,22 +55,21 @@ export default {
         display: ['Kanit', 'system-ui', 'sans-serif'],
         body: ['Kanit', 'system-ui', 'sans-serif'],
       },
-      /* Échelle typographique fluide : chaque taille interpole entre
-         un rendu mobile (~375px) et un rendu desktop (~1280px) via clamp().
-         Toutes les classes text-* existantes deviennent responsive
-         automatiquement, sans toucher aux composants. */
+      /* Échelle typographique fluide : chaque taille grandit avec l'écran, de 320 px à 1280 px.
+         Au-delà de 1440 px, c'est tout le site qui grandit (taille de `html` dans index.css).
+         Jamais moins de 13 px, et 16 px pour le texte courant. */
       fontSize: {
-        xs:   ['clamp(0.72rem, 0.71rem + 0.05vw, 0.75rem)',   { lineHeight: '1.6' }],
-        sm:   ['clamp(0.82rem, 0.80rem + 0.10vw, 0.875rem)',  { lineHeight: '1.6' }],
-        base: ['clamp(0.95rem, 0.93rem + 0.09vw, 1rem)',      { lineHeight: '1.65' }],
-        lg:   ['clamp(1.05rem, 1.02rem + 0.13vw, 1.125rem)',  { lineHeight: '1.6' }],
-        xl:   ['clamp(1.13rem, 1.08rem + 0.21vw, 1.25rem)',   { lineHeight: '1.55' }],
-        '2xl':['clamp(1.30rem, 1.22rem + 0.35vw, 1.5rem)',    { lineHeight: '1.4' }],
-        '3xl':['clamp(1.55rem, 1.42rem + 0.57vw, 1.875rem)',  { lineHeight: '1.25' }],
-        '4xl':['clamp(1.80rem, 1.61rem + 0.80vw, 2.25rem)',   { lineHeight: '1.2' }],
-        '5xl':['clamp(2.20rem, 1.87rem + 1.41vw, 3rem)',      { lineHeight: '1.12' }],
-        '6xl':['clamp(2.60rem, 2.12rem + 2.03vw, 3.75rem)',   { lineHeight: '1.08' }],
-        '7xl':['clamp(3.00rem, 2.38rem + 2.65vw, 4.5rem)',    { lineHeight: '1.05' }],
+        xs:   ['clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem)',  { lineHeight: '1.5' }],
+        sm:   ['clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem)', { lineHeight: '1.55' }],
+        base: ['clamp(1rem, 0.98rem + 0.11vw, 1.0625rem)',     { lineHeight: '1.6' }],
+        lg:   ['clamp(1.0625rem, 1.02rem + 0.21vw, 1.1875rem)', { lineHeight: '1.55' }],
+        xl:   ['clamp(1.125rem, 1.06rem + 0.32vw, 1.3125rem)', { lineHeight: '1.45' }],
+        '2xl':['clamp(1.25rem, 1.15rem + 0.52vw, 1.5625rem)',  { lineHeight: '1.3' }],
+        '3xl':['clamp(1.45rem, 1.28rem + 0.83vw, 1.95rem)',    { lineHeight: '1.2' }],
+        '4xl':['clamp(1.65rem, 1.40rem + 1.25vw, 2.4rem)',     { lineHeight: '1.15' }],
+        '5xl':['clamp(1.95rem, 1.57rem + 1.92vw, 3.1rem)',     { lineHeight: '1.1' }],
+        '6xl':['clamp(2.25rem, 1.70rem + 2.75vw, 3.9rem)',     { lineHeight: '1.08' }],
+        '7xl':['clamp(2.60rem, 1.93rem + 3.33vw, 4.6rem)',     { lineHeight: '1.05' }],
         '8xl':['clamp(3.60rem, 2.60rem + 4.24vw, 6rem)',      { lineHeight: '1.03' }],
         '9xl':['clamp(4.50rem, 3.05rem + 6.19vw, 8rem)',      { lineHeight: '1' }],
       },

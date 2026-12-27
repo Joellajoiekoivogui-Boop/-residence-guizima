@@ -109,13 +109,13 @@ export default function EventsPage() {
                 </div>
               </fieldset>
               <Field label="Nom de l'événement *"><input type="text" required maxLength={60} {...field('name')} className="input-luxury" placeholder="Exemple : Mariage de Fatou et Ibrahima" /></Field>
-              <div className="grid sm:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <Field label="Date *"><input type="date" required min={today()} {...field('date')} className="input-luxury" /></Field>
                 <Field label="Heure"><input type="time" {...field('time')} className="input-luxury" /></Field>
                 <Field label="Nombre d'invités"><input type="number" min="1" inputMode="numeric" {...field('guests')} className="input-luxury" /></Field>
               </div>
               <Field label="Description"><textarea rows="3" maxLength={500} {...field('description')} className="input-luxury resize-none" placeholder="Programme, artistes, tenue, vos souhaits…" /></Field>
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <Field label="Votre nom *"><input type="text" required autoComplete="name" {...field('contact')} className="input-luxury" /></Field>
                 <Field label="Votre téléphone *"><input type="tel" required autoComplete="tel" {...field('phone')} className="input-luxury" placeholder="+224 6XX XX XX XX" /></Field>
               </div>
