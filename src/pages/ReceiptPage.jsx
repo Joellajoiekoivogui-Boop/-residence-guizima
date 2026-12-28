@@ -75,7 +75,7 @@ export default function ReceiptPage() {
             <span className="text-lg">Total payé</span>
             <span className="whitespace-nowrap text-2xl md:text-3xl">{gnf(total)}</span>
           </p>
-          <p className="mt-5 text-center text-dark-600">{site.name}, {site.address}<br />Téléphone : {site.phone}</p>
+          <p className="mt-5 text-center text-dark-600">{site.name}, {site.address}<br />Téléphone : {r.contact?.phone ?? site.phone}{r.contact?.whatsapp && <><br />WhatsApp : {r.contact.whatsapp}</>}</p>
         </div>
       </div>
     </main>
