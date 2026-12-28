@@ -35,18 +35,25 @@ export default function ReceiptPage() {
   }
 
   const r = state.receipt;
-  const total = r.price * r.days.length;
+  // Deux formes de reçu : un prix par jour (`price`, `days`) ou une liste de prestations (`items`).
+  const total = r.items ? r.items.reduce((sum, i) => sum + i.amount, 0) : r.price * r.days.length;
+  const details = r.items
+    ? r.items.map((i) => [<>{i.label}<span className="block text-sm">{i.detail}</span></>, gnf(i.amount)])
+    : [
+      ['Désignation', r.label],
+      ['Jours', r.days.map((d) => <span key={d} className="block">{d}</span>)],
+      ['Prix par jour', gnf(r.price)],
+      ['Nombre de jours', r.days.length],
+    ];
   const rows = [
     ['Date', r.date],
+    ['Client', r.client],
     ['Téléphone', r.phone],
     ['Chambre', r.room],
-    ['Désignation', r.label],
-    ['Jours', r.days.map((d) => <span key={d} className="block">{d}</span>)],
-    ['Prix par jour', gnf(r.price)],
-    ['Nombre de jours', r.days.length],
+    ...details,
     ['Paiement', r.payment],
     ['Caissier', r.cashier],
-  ];
+  ].filter(([, value]) => value);
 
   return (
     <main className="px-4 pt-28 pb-16 md:pt-32 md:pb-24">
@@ -57,10 +64,10 @@ export default function ReceiptPage() {
             <Check className="h-5 w-5" strokeWidth={2.5} /> Payé
           </p>
           <dl className="mt-5">
-            {rows.map(([name, value]) => (
-              <div key={name} className="flex justify-between gap-5 border-b-2 border-dotted border-brand-300 py-3">
-                <dt className="shrink-0 text-dark-600">{name}</dt>
-                <dd className="text-right font-semibold text-dark-900">{value}</dd>
+            {rows.map(([name, value], i) => (
+              <div key={i} className="flex justify-between gap-5 border-b-2 border-dotted border-brand-300 py-3">
+                <dt className="text-dark-600">{name}</dt>
+                <dd className="shrink-0 max-w-[65%] text-right font-semibold text-dark-900">{value}</dd>
               </div>
             ))}
           </dl>
