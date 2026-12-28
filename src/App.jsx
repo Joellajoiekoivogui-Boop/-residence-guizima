@@ -26,6 +26,7 @@ const CashPage = lazy(() => import('./pages/CashPage')); // chargée seulement p
 export default function App() {
   const [showModal, setShowModal] = useState(false);
   const { location, className } = usePageTransition(); // la page affichée
+  const cash = location.pathname.startsWith('/caisse'); // application à part : ni menu, ni pied de page
   usePhotosAhead(location.pathname);
 
   /* Reprendre le service de notifications si déjà abonné */
@@ -40,7 +41,7 @@ export default function App() {
       <ScrollToTop location={location} />
       <div className="min-h-screen flex flex-col">
         <div className="min-h-screen flex flex-col bg-white text-dark-900 transition-colors duration-300">
-          <Navbar onSubscribe={() => setShowModal(true)} />
+          {!cash && <Navbar onSubscribe={() => setShowModal(true)} />}
           <div key={location.pathname} className={`flex-1 ${className}`}>
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
@@ -59,8 +60,8 @@ export default function App() {
               <Route path="/caisse" element={<Suspense fallback={<main className="min-h-screen" />}><CashPage /></Suspense>} />
             </Routes>
           </div>
-          <Footer />
-          {location.pathname !== '/caisse' && <WhatsAppButton />}
+          {!cash && <Footer />}
+          {!cash && <WhatsAppButton />}
           {showModal && <SubscriptionModal onClose={() => setShowModal(false)} />}
         </div>
       </div>

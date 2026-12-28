@@ -9,7 +9,7 @@ export const site = {
   // Adresse À CONFIRMER : reprise de l'ancien site.
   whatsapp: '224627943908',
   whatsappDisplay: '+224 627 94 39 08',
-  phone: '+224 611 73 28 41',
+  phone: '+224 622 27 21 23',
   email: 'joellakoivogui@gmail.com',
   address: 'Kassogna Chinoiya Carrefour',
 

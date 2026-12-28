@@ -1,0 +1,17 @@
+{
+  "id": "/caisse",
+  "name": "Caisse Nabélé Plus",
+  "short_name": "Caisse Nabélé",
+  "description": "Créer les reçus du Complexe Nabélé Plus",
+  "lang": "fr",
+  "start_url": "/caisse",
+  "scope": "/caisse",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/caisse-icones/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/caisse-icones/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/caisse-icones/512-plein.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

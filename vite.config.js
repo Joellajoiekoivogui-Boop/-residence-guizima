@@ -86,6 +86,17 @@ const readyPages = () => {
         writeFileSync(`${outDir}${path}/index.html`, page)
       }
 
+      // La caisse s'installe comme une application : son propre nom, sa propre icône.
+      mkdirSync(`${outDir}/caisse`, { recursive: true })
+      writeFileSync(`${outDir}/caisse/index.html`, shell
+        .replace(/<title>[^<]*/, '<title>Caisse Nabélé')
+        .replace('</head>', () => `  <meta name="robots" content="noindex, nofollow">
+    <link rel="manifest" href="/caisse.webmanifest">
+    <link rel="apple-touch-icon" href="/caisse-icones/180.png">
+    <meta name="apple-mobile-web-app-title" content="Caisse Nabélé">
+    <script>addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.installPrompt = e; dispatchEvent(new Event('installable')); });</script>
+  </head>`))
+
       paths.forEach((path) => write(path))
       for (const event of events) {
         const title = escape(`${event.type} : ${event.name}`)

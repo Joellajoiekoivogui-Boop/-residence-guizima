@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Download, Loader2, MessageCircle, Plus, Send, Trash2 } from 'lucide-react';
+import { ChevronDown, Download, Loader2, MessageCircle, Plus, Send, Smartphone, Trash2 } from 'lucide-react';
 import { gnf, stays } from '../data/rooms';
 import { poolPrices } from '../data/pool';
 import { today } from '../hooks/useToday';
+import { keepOffline } from '../lib/cashOffline';
 import { drawReceipt, openCash, receiptLink, toPdf, validKey } from '../lib/cash';
 
 /* Caisse : crée les reçus. Page sans lien dans le site ; il faut le lien privé (outils/cle-caisse.mjs). */
@@ -15,7 +16,8 @@ const signers = [
   { id: 'massa', name: 'Massa', prefix: 'MS-', first: 1 },
 ];
 const price = (id) => stays.find((s) => s.id === id).price;
-const presets = [
+// Prix de départ. Chacun les change ensuite dans « Mes prix » ; ils restent sur le téléphone.
+const sitePrices = [
   ['Chambre avec accès à la piscine', price('nuitee-piscine')],
   ['Chambre, nuitée', price('nuitee')],
   ['Chambre, journée', price('journee')],
@@ -23,7 +25,7 @@ const presets = [
   ['Chambre VIP, 1 heure', price('vip-1h')],
   ...poolPrices.map((p) => [p.label, p.price]),
   ["Accès à la piscine et découpage du gâteau d'anniversaire", 250000],
-];
+].map(([label, unit]) => ({ label, unit }));
 const payments = ['Orange Money', 'Mobile Money', 'Espèces'];
 
 const load = (name, fallback) => { try { return JSON.parse(localStorage.getItem(`caisse-${name}`)) ?? fallback; } catch { return fallback; } };
@@ -32,6 +34,7 @@ const save = (name, value) => { try { localStorage.setItem(`caisse-${name}`, JSO
 const nextNumber = ({ id, prefix, first }) => prefix + String(load(`numero-${id}`, first)).padStart(3, '0');
 const line = (label = '', unit = '') => ({ id: crypto.randomUUID(), label, from: '', to: '', count: 1, unit });
 const totalOf = (items) => items.reduce((sum, i) => sum + (Number(i.count) || 0) * (Number(i.unit) || 0), 0);
+const grouped = (n) => (n === '' ? '' : Number(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0'));
 const digits = (s) => s.replace(/\D/g, '');
 const spaced = (phone) => {
   const d = digits(phone).replace(/^(00)?224(?=\d{9}$)/, '');
@@ -48,8 +51,11 @@ export default function CashPage() {
   const navigate = useNavigate();
   const [key, setKey] = useState(undefined); // undefined : vérification, null : refusé
 
+  const [link, setLink] = useState('');
+
   useEffect(() => {
-    document.title = 'Caisse — Complexe Nabélé Plus';
+    document.title = 'Caisse Nabélé';
+    keepOffline();
     const fresh = hash.slice(1);
     const code = validKey(fresh) ? fresh : load('cle', '');
     openCash(code).then((opened) => {
@@ -61,9 +67,15 @@ export default function CashPage() {
 
   if (key) return <Cash signingKey={key} />;
   return (
-    <main className="px-4 pt-32 pb-24 text-center">
+    <main className="mx-auto max-w-md px-4 pt-16 pb-24 text-center">
       <h1 className="section-title">{key === null ? 'Accès réservé' : 'Ouverture…'}</h1>
-      {key === null && <p className="mt-4 text-dark-600">Ouvrez la caisse avec le lien privé donné par le responsable.</p>}
+      {key === null && (
+        <form className="mt-6 grid gap-4" onSubmit={(e) => { e.preventDefault(); navigate(`/caisse#${link.trim().split('#').at(-1)}`, { replace: true }); }}>
+          <Field label="Collez ici le lien privé de la caisse"><input required autoComplete="off" value={link} onChange={(e) => setLink(e.target.value)} className="input-luxury" /></Field>
+          {hash && <p role="alert" className="font-semibold text-red-700">Ce lien ne fonctionne pas. Demandez-le au responsable.</p>}
+          <button type="submit" className="btn-brand">Ouvrir la caisse</button>
+        </form>
+      )}
     </main>
   );
 }
@@ -72,6 +84,7 @@ function Cash({ signingKey }) {
   const [form, setForm] = useState(() => blank(signers.find((s) => s.id === load('signataire', '')) ?? signers[0]));
   const [editing, setEditing] = useState(null); // numéro du reçu rouvert
   const [history, setHistory] = useState(() => load('recus', []));
+  const [prices, setPrices] = useState(() => load('prix', sitePrices));
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -90,13 +103,15 @@ function Cash({ signingKey }) {
   };
 
   const addPreset = (e) => {
-    const preset = presets[e.target.value];
+    const preset = prices[e.target.value];
     e.target.value = '';
     setForm((f) => {
       const filled = f.items.filter((i) => i.label.trim() || i.unit !== '');
-      return { ...f, items: [...filled, preset ? { ...line(...preset), from: filled.at(-1)?.from ?? '' } : line()] };
+      return { ...f, items: [...filled, preset ? { ...line(preset.label, preset.unit), from: filled.at(-1)?.from ?? '' } : line()] };
     });
   };
+
+  const changePrices = (next) => { setPrices(next); save('prix', next); };
 
   const restart = () => {
     setForm(blank(signers.find((s) => s.id === form.signer)));
@@ -154,8 +169,11 @@ function Cash({ signingKey }) {
   };
 
   return (
-    <main className="px-4 pt-28 pb-16 md:pt-32 md:pb-24">
+    <main className="px-4 pt-5 pb-16 md:pb-24">
       <div className="mx-auto max-w-2xl">
+        <div className="mb-8 flex items-center justify-center gap-3 font-display text-lg text-brand-700">
+          <img src="/images/nabele/logo.png" alt="Complexe Nabélé Plus" width="520" height="407" className="h-20 w-auto" />
+        </div>
         <h1 className="section-title text-center">{editing && !result ? <>Corriger <span>n° {editing}</span></> : <>Nouveau <span>reçu</span></>}</h1>
 
         <form onSubmit={submit} className="panel mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5 p-4 sm:p-7">
@@ -184,7 +202,7 @@ function Cash({ signingKey }) {
                 <Field label="Le / du" className="max-[359px]:col-span-2"><input type="date" value={i.from} onChange={setItem(i.id, 'from')} className="input-luxury !px-3" /></Field>
                 <Field label="Au (facultatif)" className="max-[359px]:col-span-2"><input type="date" min={i.from} value={i.to} onChange={setItem(i.id, 'to')} className="input-luxury !px-3" /></Field>
                 <Field label="Nombre"><input type="number" inputMode="numeric" required min="1" max="999" value={i.count} onChange={setItem(i.id, 'count')} className="input-luxury !px-3" /></Field>
-                <Field label="Prix (GNF)"><input type="number" inputMode="numeric" required min="0" max="99999999" step="1" value={i.unit} onChange={setItem(i.id, 'unit')} className="input-luxury !px-3" /></Field>
+                <Field label="Prix (GNF)"><PriceInput required value={i.unit} onChange={setItem(i.id, 'unit')} /></Field>
                 {form.items.length > 1 && (
                   <button type="button" onClick={() => setForm((f) => ({ ...f, items: f.items.filter((x) => x.id !== i.id) }))}
                     className="col-span-2 inline-flex min-h-[44px] items-center gap-2 justify-self-start font-semibold text-red-700"><Trash2 className="h-5 w-5" /> Retirer</button>
@@ -196,7 +214,7 @@ function Cash({ signingKey }) {
                 <Plus className="h-5 w-5" strokeWidth={2.5} /> Ajouter une prestation
                 <select defaultValue="" onChange={addPreset} aria-label="Ajouter une prestation" className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
                   <option value="" disabled>Choisir…</option>
-                  {presets.map(([label, cost], n) => <option key={label} value={n}>{label} ({gnf(cost)})</option>)}
+                  {prices.map((p, n) => p.label.trim() && <option key={n} value={n}>{p.label}{p.unit !== '' && ` (${gnf(Number(p.unit))})`}</option>)}
                   <option value="autre">Autre…</option>
                 </select>
               </label>
@@ -218,6 +236,9 @@ function Cash({ signingKey }) {
         {result && <Result ref={output} result={result} onRestart={restart} />}
         {!result && editing && <p className="mt-4 text-center"><button type="button" onClick={restart} className="link-arrow min-h-[44px]">Annuler et faire un nouveau reçu</button></p>}
 
+        <PriceList prices={prices} onChange={changePrices} />
+        <InstallApp />
+
         {history.length > 0 && (
           <section className="mt-14">
             <h2 className="font-display text-2xl text-dark-900">Reçus faits sur ce téléphone</h2>
@@ -233,6 +254,72 @@ function Cash({ signingKey }) {
         )}
       </div>
     </main>
+  );
+}
+
+/* Prix tapé avec ses espaces : 350 000. */
+function PriceInput({ value, onChange, ...props }) {
+  return (
+    <input inputMode="numeric" autoComplete="off" value={grouped(value)} className="input-luxury !px-3"
+      onChange={(e) => onChange({ target: { value: digits(e.target.value).slice(0, 8) } })} {...props} />
+  );
+}
+
+function PriceList({ prices, onChange }) {
+  const set = (n, name) => (e) => onChange(prices.map((p, i) => (i === n ? { ...p, [name]: e.target.value } : p)));
+  return (
+    <details className="group panel mt-10 p-4 sm:p-6">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 font-display text-2xl text-dark-900 [&::-webkit-details-marker]:hidden">
+        Mes prix <ChevronDown className="h-6 w-6 text-brand-700 transition-transform group-open:rotate-180" strokeWidth={2.5} aria-hidden="true" />
+      </summary>
+      <p className="mt-2 text-dark-600">Changez, ajoutez ou retirez vos prix. Ils sont enregistrés tout de suite sur ce téléphone, sans changer les prix affichés sur le site.</p>
+      <ul className="mt-5 space-y-4">
+        {prices.map((p, n) => (
+          <li key={n} className="grid grid-cols-[minmax(0,1fr)_44px] items-end gap-x-3 gap-y-2 border-b-2 border-dotted border-brand-300 pb-4 sm:grid-cols-[minmax(0,1fr)_10rem_44px]">
+            <input aria-label={`Nom de la prestation ${n + 1}`} placeholder="Nom de la prestation" maxLength={90} value={p.label} onChange={set(n, 'label')} className="input-luxury !px-3 max-sm:col-span-2" />
+            <PriceInput aria-label={`Prix de la prestation ${n + 1}`} placeholder="Prix (GNF)" value={p.unit} onChange={set(n, 'unit')} />
+            <button type="button" aria-label={`Retirer ${p.label || 'cette prestation'}`} onClick={() => onChange(prices.filter((_, i) => i !== n))}
+              className="flex h-[54px] items-center justify-center text-red-700"><Trash2 className="h-5 w-5" /></button>
+          </li>
+        ))}
+      </ul>
+      <button type="button" onClick={() => onChange([...prices, { label: '', unit: '' }])} className="btn-outline-brand mt-5 w-full gap-2"><Plus className="h-5 w-5" strokeWidth={2.5} /> Ajouter un prix</button>
+    </details>
+  );
+}
+
+function InstallApp() {
+  const [prompt, setPrompt] = useState(() => window.installPrompt ?? null);
+  const [installed, setInstalled] = useState(() => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true);
+
+  useEffect(() => {
+    const ready = () => setPrompt(window.installPrompt);
+    const done = () => setInstalled(true);
+    window.addEventListener('installable', ready);
+    window.addEventListener('appinstalled', done);
+    return () => { window.removeEventListener('installable', ready); window.removeEventListener('appinstalled', done); };
+  }, []);
+
+  if (installed) return null;
+  const apple = /iPhone|iPad/.test(navigator.userAgent);
+  const install = async () => {
+    await prompt.prompt();
+    window.installPrompt = null; // le navigateur n'accepte la demande qu'une fois
+    setPrompt(null);
+  };
+  return (
+    <section className="panel mt-6 p-4 sm:p-6">
+      <h2 className="flex items-center gap-3 font-display text-2xl text-dark-900"><Smartphone className="h-6 w-6 text-brand-700" strokeWidth={2.5} aria-hidden="true" /> Installer la caisse</h2>
+      {prompt
+        ? <button type="button" onClick={install} className="btn-brand mt-4 w-full">Installer l'application</button>
+        : (
+          <p className="mt-2 text-dark-600">
+            {apple
+              ? "Copiez d'abord le lien privé. Dans Safari, touchez Partager, puis « Sur l'écran d'accueil ». À la première ouverture, collez le lien privé."
+              : "Ouvrez cette page dans Chrome, touchez le menu ⋮ en haut à droite, puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."}
+          </p>
+        )}
+    </section>
   );
 }
 
