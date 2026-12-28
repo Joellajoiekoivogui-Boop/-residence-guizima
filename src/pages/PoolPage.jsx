@@ -2,17 +2,15 @@ import Photo from '../components/Photo';
 import { Link } from 'react-router-dom';
 import { Sun, Moon, Cake, PartyPopper, Check, X, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
+import { poolPrices } from '../data/pool';
+import { gnf } from '../data/rooms';
 import { useScrollAnimation } from '../hooks/useScroll';
 
 export default function PoolPage() {
   useScrollAnimation();
 
-  const tarifs = [
-    { label: "Piscine en journée",        hours: "10h – 18h",  price: "50 000 GNF",  icon: Sun },
-    { label: "Bain de nuit",           hours: "19h – 1h",  price: "70 000 GNF",  icon: Moon },
-    { label: "Anniversaire", hours: "Sur réservation", price: "500 000 GNF", icon: Cake },
-    { label: "Cérémonie ou événement",  hours: "6h – 19h",   price: "700 000 GNF", icon: PartyPopper },
-  ];
+  const icons = { jour: Sun, nuit: Moon, anniversaire: Cake, ceremonie: PartyPopper };
+  const tarifs = poolPrices.map((t) => ({ ...t, price: gnf(t.price), icon: icons[t.id] }));
 
   const regles = [
     "Paiement avant l'accès à la piscine",

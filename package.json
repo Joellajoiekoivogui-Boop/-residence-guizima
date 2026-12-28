@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@netlify/blobs": "^10.7.4",
+    "fflate": "^0.8.4",
     "lucide-react": "^1.41.0",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.5.0",

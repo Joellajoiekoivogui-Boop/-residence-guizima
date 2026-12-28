@@ -19,6 +19,11 @@
   font-style: italic;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Mr Dafoe'; /* signature des reçus : téléchargée seulement par la caisse */
+  src: url('/fonts/mr-dafoe-400-normal.woff2') format('woff2');
+  font-display: block;
+}
 
 @tailwind base;
 @tailwind components;
@@ -541,3 +546,7 @@ li:nth-child(3) .day-bar { transition-delay: 0.7s; }
   .section-title.animate-on-scroll { mask: none; }
   .hero-light { display: none; }
 }
+
+/* Champs de nombre : sans les petites flèches, qui cachent la fin du prix */
+input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+input[type='number']::-webkit-inner-spin-button { appearance: none; margin: 0; }

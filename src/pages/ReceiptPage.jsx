@@ -38,7 +38,7 @@ export default function ReceiptPage() {
   // Deux formes de reçu : un prix par jour (`price`, `days`) ou une liste de prestations (`items`).
   const total = r.items ? r.items.reduce((sum, i) => sum + i.amount, 0) : r.price * r.days.length;
   const details = r.items
-    ? r.items.map((i) => [<>{i.label}<span className="block text-sm">{i.detail}</span></>, gnf(i.amount)])
+    ? r.items.map((i) => [<>{i.label}{i.detail && <span className="block text-sm">{i.detail}</span>}</>, gnf(i.amount)])
     : [
       ['Désignation', r.label],
       ['Jours', r.days.map((d) => <span key={d} className="block">{d}</span>)],

@@ -23,3 +23,6 @@ export const site = {
 
 export const whatsappLink = (text) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
+// Numéros imprimés sur les reçus de la caisse.
+export const receiptContact = { phone: '622 27 21 23', whatsapp: '627 94 39 08' };

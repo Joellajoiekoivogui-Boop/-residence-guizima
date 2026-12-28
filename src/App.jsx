@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -20,6 +20,8 @@ import EventsPage from './pages/EventsPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 import ReceiptPage from './pages/ReceiptPage';
+
+const CashPage = lazy(() => import('./pages/CashPage')); // chargée seulement par les caissiers
 
 export default function App() {
   const [showModal, setShowModal] = useState(false);
@@ -54,10 +56,11 @@ export default function App() {
               <Route path="/galerie" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/recu" element={<ReceiptPage />} />
+              <Route path="/caisse" element={<Suspense fallback={<main className="min-h-screen" />}><CashPage /></Suspense>} />
             </Routes>
           </div>
           <Footer />
-          <WhatsAppButton />
+          {location.pathname !== '/caisse' && <WhatsAppButton />}
           {showModal && <SubscriptionModal onClose={() => setShowModal(false)} />}
         </div>
       </div>
