@@ -62,7 +62,7 @@ export default function RoomDetailPage() {
               <h1 className="section-title mb-4">{room.name.split(' ')[0]} <span>{room.name.split(' ').slice(1).join(' ')}</span></h1>
 
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="price-pill">{nightPrice(room)}</span>
+                <span className="price-pill">{nightPrice}</span>
               </div>
 
               <p className="text-dark-600 leading-relaxed mb-8">{room.description}</p>

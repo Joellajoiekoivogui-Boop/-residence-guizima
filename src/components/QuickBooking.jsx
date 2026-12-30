@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { stays, gnf } from '../data/rooms';
+import { stays, night, gnf } from '../data/rooms';
 import { useToday } from '../hooks/useToday';
 
 /* Réservation rapide de l'accueil : la formule et la date sont reprises dans le formulaire. */
 export default function QuickBooking() {
   const navigate = useNavigate();
-  const [stayId, setStayId] = useState('nuitee');
+  const [stayId, setStayId] = useState(night.id);
   const today = useToday();
   const [chosen, setChosen] = useState(null);
   const date = chosen ?? today;

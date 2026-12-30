@@ -19,7 +19,6 @@ const price = (id) => stays.find((s) => s.id === id).price;
 // Prix de départ. Chacun les change ensuite dans « Mes prix » ; ils restent sur le téléphone.
 const sitePrices = [
   ['Chambre avec accès à la piscine', price('nuitee-piscine')],
-  ['Chambre, nuitée', price('nuitee')],
   ['Chambre, journée', price('journee')],
   ['Chambre simple, 1 heure', price('simple-1h')],
   ['Chambre VIP, 1 heure', price('vip-1h')],

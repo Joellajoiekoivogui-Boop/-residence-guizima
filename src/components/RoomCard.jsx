@@ -11,7 +11,7 @@ export default function RoomCard({ room }) {
       <h3 className="card-label">{room.name}</h3>
       <span className="flex flex-1 flex-col items-center justify-between gap-4 p-5 text-center">
         <span className="text-dark-600">{room.amenities.map((a, i) => (i ? a.toLowerCase() : a)).join(', ')}</span>
-        <span className="price-pill">{nightPrice(room)}</span>
+        <span className="price-pill">{nightPrice}</span>
       </span>
     </Link>
   );

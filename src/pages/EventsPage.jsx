@@ -8,6 +8,8 @@ import { today, useToday } from '../hooks/useToday';
 import { useScrollAnimation } from '../hooks/useScroll';
 import { dateParts, formatTime } from '../lib/poster';
 import { site, whatsappLink } from '../data/site';
+import { poolPrices } from '../data/pool';
+import { gnf } from '../data/rooms';
 
 const empty = { type: 'Mariage', name: '', date: '', time: '', guests: '', description: '', contact: '', phone: '' };
 
@@ -27,6 +29,7 @@ export default function EventsPage() {
   useEffect(() => {
     if (asking) formRef.current?.scrollIntoView({ block: 'start' });
   }, [asking]);
+  const price = poolPrices.find((p) => p.label === form.type)?.price;
   const field = (key) => ({ value: form[key], onChange: (e) => setForm((f) => ({ ...f, [key]: e.target.value })) });
 
   const submit = (e) => {
@@ -107,6 +110,7 @@ export default function EventsPage() {
                     </label>
                   ))}
                 </div>
+                {price && <p className="mt-3 text-dark-600">Prix&nbsp;: <span className="price-pill">{gnf(price)}</span></p>}
               </fieldset>
               <Field label="Nom de l'événement *"><input type="text" required maxLength={60} {...field('name')} className="input-luxury" placeholder="Exemple : Mariage de Fatou et Ibrahima" /></Field>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">

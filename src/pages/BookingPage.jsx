@@ -5,7 +5,7 @@ import { MessageCircle, Check } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { useScrollAnimation } from '../hooks/useScroll';
 import { whatsappLink } from '../data/site';
-import { rooms, stays, gnf } from '../data/rooms';
+import { rooms, stays, night, gnf } from '../data/rooms';
 
 /* Une nuitée se termine au plus tôt le lendemain de l'arrivée. */
 const nextDay = (date) => {
@@ -19,7 +19,7 @@ export default function BookingPage() {
   const [params] = useSearchParams();
   const askedRoom = rooms.find(r => r.slug === params.get('chambre'));
   const preselected = askedRoom?.id ?? '';
-  const firstStay = stays.find(s => s.id === params.get('formule'))?.id ?? askedRoom?.stayId ?? '';
+  const firstStay = stays.find(s => s.id === params.get('formule'))?.id ?? (askedRoom ? night.id : '');
   const today = new Date().toISOString().split('T')[0];
   const dateParam = params.get('date') ?? '';
   const firstDate = /^\d{4}-\d{2}-\d{2}$/.test(dateParam) && dateParam >= today ? dateParam : '';
@@ -70,16 +70,8 @@ export default function BookingPage() {
 
   const update = (key, val) => setForm(prev => ({ ...prev, [key]: val }));
 
-  /* Une chambre qui a sa propre nuitée ne peut pas être demandée au prix d'une autre nuitée. */
-  const pickRoom = (roomId) => setForm(prev => {
-    const own = rooms.find(r => r.id === Number(roomId))?.stayId;
-    const current = stays.find(s => s.id === prev.stayId);
-    return { ...prev, roomId, stayId: own && (!current || current.perNight) ? own : prev.stayId };
-  });
-  const pickStay = (next) => setForm(prev => {
-    const own = rooms.find(r => r.id === Number(prev.roomId))?.stayId;
-    return { ...prev, stayId: next.id, roomId: own && next.perNight && next.id !== own ? '' : prev.roomId };
-  });
+  /* Choisir une chambre propose la nuitée, sauf si une formule est déjà cochée. */
+  const pickRoom = (roomId) => setForm(prev => ({ ...prev, roomId, stayId: prev.stayId || (roomId && night.id) }));
 
   if (submitted) {
     return (
@@ -150,7 +142,7 @@ export default function BookingPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {stays.map(st => (
                     <label key={st.id} className="stay-option">
-                      <input type="radio" name="formule" required value={st.id} checked={form.stayId === st.id} onChange={() => pickStay(st)} className="mt-1.5 accent-brand-600" />
+                      <input type="radio" name="formule" required value={st.id} checked={form.stayId === st.id} onChange={() => update('stayId', st.id)} className="mt-1.5 accent-brand-600" />
                       <span className="flex-1">
                         <span className="block font-semibold text-dark-900">{st.name}</span>
                         <span className="block text-sm text-dark-600">{st.detail}</span>
